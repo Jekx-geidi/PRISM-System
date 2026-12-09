@@ -1,0 +1,2 @@
+# Paste into Claude Code
+Read CLAUDE.md, README.md and all docs. Inspect the repository. Summarize the MVP, identify conflicts and blockers, propose compatible dependency versions and a milestone M0 plan. Do not implement deferred features or use real data. After I approve the plan, implement M0, run checks, update PROGRESS.md and report actual results. Continue milestone by milestone only after review. Never push or deploy without permission.
