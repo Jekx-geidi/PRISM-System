@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MyProfileController;
 use App\Http\Controllers\Staff\HouseholdController;
 use App\Http\Controllers\Staff\ResidencyDecisionController;
@@ -10,7 +11,9 @@ use Illuminate\Support\Facades\Route;
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('home', [HomeController::class, 'show'])->name('home.show');
+    Route::redirect('dashboard', '/home');
+    Route::inertia('more', 'more')->name('more');
 
     Route::get('profile', [MyProfileController::class, 'show'])->name('profile.show');
 

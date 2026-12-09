@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\Role;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -27,21 +29,50 @@ class HandleInertiaRequests extends Middleware
     }
 
     /**
-     * Define the props that are shared by default.
-     *
-     * @see https://inertiajs.com/shared-data
+     * Shared props. Frontend.md: minimal user data and capabilities only; the server stays the
+     * authority (capabilities only decide what to show, never what is allowed).
      *
      * @return array<string, mixed>
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user === null ? null : $this->userSummary($user),
+                'can' => $user === null ? null : $this->capabilities($user),
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function userSummary(User $user): array
+    {
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'email_verified_at' => $user->email_verified_at?->toIso8601String(),
+            'two_factor_enabled' => $user->two_factor_confirmed_at !== null,
+            'roles' => array_map(fn (Role $r) => $r->value, $user->roleNames()),
+            'is_staff' => $user->isStaff(),
+            'residency_status' => $user->resident()->value('residency_status'),
+        ];
+    }
+
+    /**
+     * @return array<string, bool>
+     */
+    private function capabilities(User $user): array
+    {
+        return [
+            'manageRegistry' => $user->hasRole(Role::Secretary),
+            'manageAccounts' => $user->hasRole(Role::Admin),
         ];
     }
 }
