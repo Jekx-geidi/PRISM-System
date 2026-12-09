@@ -3,6 +3,7 @@ import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
@@ -27,21 +28,28 @@ export default function Register({ passwordRules }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="given_name">Given name</Label>
                                 <Input
-                                    id="name"
+                                    id="given_name"
                                     type="text"
                                     required
                                     autoFocus
-                                    tabIndex={1}
-                                    autoComplete="name"
-                                    name="name"
-                                    placeholder="Full name"
+                                    autoComplete="given-name"
+                                    name="given_name"
                                 />
-                                <InputError
-                                    message={errors.name}
-                                    className="mt-2"
+                                <InputError message={errors.given_name} />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="family_name">Family name</Label>
+                                <Input
+                                    id="family_name"
+                                    type="text"
+                                    required
+                                    autoComplete="family-name"
+                                    name="family_name"
                                 />
+                                <InputError message={errors.family_name} />
                             </div>
 
                             <div className="grid gap-2">
@@ -50,7 +58,6 @@ export default function Register({ passwordRules }: Props) {
                                     id="email"
                                     type="email"
                                     required
-                                    tabIndex={2}
                                     autoComplete="email"
                                     name="email"
                                     placeholder="email@example.com"
@@ -63,7 +70,6 @@ export default function Register({ passwordRules }: Props) {
                                 <PasswordInput
                                     id="password"
                                     required
-                                    tabIndex={3}
                                     autoComplete="new-password"
                                     name="password"
                                     placeholder="Password"
@@ -79,7 +85,6 @@ export default function Register({ passwordRules }: Props) {
                                 <PasswordInput
                                     id="password_confirmation"
                                     required
-                                    tabIndex={4}
                                     autoComplete="new-password"
                                     name="password_confirmation"
                                     placeholder="Confirm password"
@@ -90,10 +95,44 @@ export default function Register({ passwordRules }: Props) {
                                 />
                             </div>
 
+                            <section
+                                aria-labelledby="privacy-heading"
+                                className="grid gap-3 rounded-xl border p-4 text-sm"
+                            >
+                                <h2
+                                    id="privacy-heading"
+                                    className="font-semibold"
+                                >
+                                    Privacy notice (DRAFT — pending approval)
+                                </h2>
+                                <p className="text-muted-foreground">
+                                    Barangay Paknaan staff will use your name
+                                    and contact details to verify residency and
+                                    process your requests. The approved notice,
+                                    retention periods and your data rights will
+                                    be published here before real data is
+                                    collected. This pilot uses synthetic
+                                    accounts only.
+                                </p>
+                                <div className="flex items-start gap-3">
+                                    <Checkbox
+                                        id="privacy_acknowledged"
+                                        name="privacy_acknowledged"
+                                        required
+                                        className="mt-0.5"
+                                    />
+                                    <Label htmlFor="privacy_acknowledged">
+                                        I have read the privacy notice
+                                    </Label>
+                                </div>
+                                <InputError
+                                    message={errors.privacy_acknowledged}
+                                />
+                            </section>
+
                             <Button
                                 type="submit"
                                 className="mt-2 w-full"
-                                tabIndex={5}
                                 data-test="register-user-button"
                             >
                                 {processing && <Spinner />}
