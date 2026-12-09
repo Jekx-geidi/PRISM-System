@@ -7,7 +7,6 @@ use App\Models\CertificateRequest;
 use App\Models\Resident;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
 /**
@@ -26,14 +25,35 @@ class HomeDashboardTest extends TestCase
 
         $this->actingAs($resident->user)->get(route('home.show'))
             ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('home')
-                ->where('resident.residency_status', Resident::VERIFIED)
-                ->has('recentRequests', 3)
-                ->has('recentRequests.0', fn (AssertableInertia $row) => $row
-                    ->hasAll(['id', 'reference', 'type', 'status', 'created_at']))
-                ->where('queues', [])
-                ->where('accounts', null));
+            ->assertViewIs('home.resident')
+            ->assertViewHas('resident.residency_status', Resident::VERIFIED)
+            ->assertViewHas('recentRequests', fn (array $rows) => count($rows) === 3
+                && array_keys($rows[0]) === ['id', 'reference', 'type', 'status', 'created_at'])
+            ->assertViewHas('queues', [])
+            ->assertViewHas('accounts', null)
+            ->assertSee('Paknaan PRISMS')
+            ->assertSee('View history');
+    }
+
+    public function test_resident_never_sees_another_residents_request(): void
+    {
+        $resident = Resident::factory()->withAccount()->verified()->create();
+        $other = CertificateRequest::factory()->create();
+
+        $this->actingAs($resident->user)->get(route('home.show'))
+            ->assertOk()
+            ->assertDontSee($other->reference)
+            ->assertSee('No existing document requests');
+    }
+
+    public function test_pending_resident_sees_the_verification_card(): void
+    {
+        $resident = Resident::factory()->withAccount()->create();
+
+        $this->actingAs($resident->user)->get(route('home.show'))
+            ->assertOk()
+            ->assertSee('Residency verification')
+            ->assertSee($resident->reference);
     }
 
     public function test_secretary_sees_queue_counts_and_no_resident_requests(): void
@@ -42,9 +62,12 @@ class HomeDashboardTest extends TestCase
 
         $this->actingAs(User::factory()->withRole(Role::Secretary)->withTwoFactor()->create())
             ->get(route('home.show'))
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->where('recentRequests', [])
-                ->where('queues.1', ['key' => 'certificates_submitted', 'count' => 2]));
+            ->assertOk()
+            ->assertViewIs('home.staff')
+            ->assertViewHas('recentRequests', [])
+            ->assertViewHas('queues', fn (array $queues) => $queues[1] === ['key' => 'certificates_submitted', 'count' => 2])
+            ->assertSee('Requests to review')
+            ->assertSee('Barangay Secretary');
     }
 
     public function test_captain_sees_the_approval_queue(): void
@@ -53,8 +76,8 @@ class HomeDashboardTest extends TestCase
 
         $this->actingAs(User::factory()->withRole(Role::Captain)->withTwoFactor()->create())
             ->get(route('home.show'))
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->where('queues', [['key' => 'certificates_under_review', 'count' => 1]]));
+            ->assertViewHas('queues', [['key' => 'certificates_under_review', 'count' => 1]])
+            ->assertSee('Awaiting your approval');
     }
 
     public function test_admin_sees_account_counts_only(): void
@@ -64,19 +87,19 @@ class HomeDashboardTest extends TestCase
         CertificateRequest::factory()->create();
 
         $this->actingAs($admin)->get(route('home.show'))
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->where('queues', [])
-                ->where('recentRequests', [])
-                ->where('accounts.disabled', 1)
-                ->has('accounts.staff'));
+            ->assertViewHas('queues', [])
+            ->assertViewHas('recentRequests', [])
+            ->assertViewHas('accounts.disabled', 1)
+            ->assertViewHas('accounts.staff')
+            ->assertSee('Manage accounts');
     }
 
     public function test_councilor_has_no_queues_yet(): void
     {
         $this->actingAs(User::factory()->withRole(Role::Councilor)->withTwoFactor()->create())
             ->get(route('home.show'))
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->where('queues', [])
-                ->where('accounts', null));
+            ->assertViewHas('queues', [])
+            ->assertViewHas('accounts', null)
+            ->assertSee('No assigned work yet');
     }
 }

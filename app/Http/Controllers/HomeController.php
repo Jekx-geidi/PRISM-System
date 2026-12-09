@@ -6,9 +6,9 @@ use App\Enums\Role;
 use App\Models\CertificateRequest;
 use App\Models\User;
 use App\Support\StaffQueues;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\Support\Carbon;
 
 /**
  * UIS /home dashboard. Resident: verification status and own latest requests. Staff: queue counts
@@ -16,7 +16,7 @@ use Inertia\Response;
  */
 class HomeController extends Controller
 {
-    public function show(Request $request): Response
+    public function show(Request $request): View
     {
         $user = $request->user();
         $resident = $user->hasRole(Role::Resident)
@@ -34,16 +34,53 @@ class HomeController extends Controller
                 'reference' => $r->reference,
                 'type' => $r->type->name,
                 'status' => $r->status,
-                'created_at' => $r->created_at?->toIso8601String(),
+                'created_at' => $r->created_at,
             ])
             ->all();
 
-        return Inertia::render('home', [
+        $staff = $user->isStaff();
+
+        return view($staff ? 'home.staff' : 'home.resident', [
             'resident' => $resident?->only(['reference', 'residency_status']),
             'recentRequests' => $recent,
             'queues' => StaffQueues::for($user),
             'accounts' => $user->hasRole(Role::Admin) ? self::accountCounts() : null,
+            'isCouncilor' => $user->hasRole(Role::Councilor),
+            'greeting' => self::greeting(),
+            'firstName' => explode(' ', $user->name)[0],
+            'roleLabel' => self::roleLabel($user),
         ]);
+    }
+
+    private static function greeting(): string
+    {
+        $hour = Carbon::now((string) config('prism.display_timezone'))->hour;
+
+        return match (true) {
+            $hour < 12 => 'Good morning',
+            $hour < 18 => 'Good afternoon',
+            default => 'Good evening',
+        };
+    }
+
+    private static function roleLabel(User $user): string
+    {
+        $labels = [
+            'captain' => 'Barangay Captain',
+            'secretary' => 'Barangay Secretary',
+            'councilor' => 'Councilor',
+            'admin' => 'System Administrator',
+            'resident' => 'Resident',
+        ];
+        $roles = array_map(fn (Role $role) => $role->value, $user->roleNames());
+
+        foreach ($labels as $role => $label) {
+            if (in_array($role, $roles, true)) {
+                return $label;
+            }
+        }
+
+        return 'Resident';
     }
 
     /**

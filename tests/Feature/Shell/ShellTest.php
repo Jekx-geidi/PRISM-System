@@ -21,7 +21,7 @@ class ShellTest extends TestCase
         $resident = Resident::factory()->withAccount()->create();
 
         $this->actingAs($resident->user)
-            ->get(route('home.show'))
+            ->get(route('profile.show'))
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->where('auth.user.id', $resident->user->id)
                 ->where('auth.user.roles', ['resident'])
@@ -40,7 +40,7 @@ class ShellTest extends TestCase
         $secretary = User::factory()->withRole(Role::Secretary)->withTwoFactor()->create();
 
         $this->actingAs($secretary)
-            ->get(route('home.show'))
+            ->get(route('staff.work'))
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->where('auth.can.manageRegistry', true)
                 ->where('auth.can.reviewCertificates', true)

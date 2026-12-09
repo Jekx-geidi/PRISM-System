@@ -6,13 +6,13 @@ use App\Enums\Role;
 use App\Models\User;
 
 /**
- * UIS navigation. Resident: Home, Services, Requests, Profile, More. Staff: Home, Work, More.
+ * UIS navigation. Resident: Home, Bookings, Reports, AI Chat, Account. Staff: Home, Work, More.
  * Items appear as their milestone ships; the server still enforces every route.
  */
 final class Navigation
 {
     /**
-     * @return list<array{label: string, href: string, icon: string, match: list<string>}>
+     * @return list<array{label: string, href: ?string, icon: string, match: list<string>, unavailable?: string}>
      */
     public static function for(User $user): array
     {
@@ -33,12 +33,14 @@ final class Navigation
             return $items;
         }
 
+        // Resident portal. Bookings, Reports and AI Chat are shown as "coming soon" (not links)
+        // until their milestones ship.
         return [
             $home,
-            ['label' => 'Services', 'href' => '/services', 'icon' => 'layout-grid', 'match' => ['/services']],
-            ['label' => 'Requests', 'href' => '/certificates', 'icon' => 'file-text', 'match' => ['/certificates']],
-            ['label' => 'Profile', 'href' => '/profile', 'icon' => 'user-round', 'match' => ['/profile']],
-            $more,
+            ['label' => 'Bookings', 'href' => null, 'icon' => 'calendar-days', 'match' => [], 'unavailable' => 'Appointment booking is not available in this pilot yet.'],
+            ['label' => 'Reports', 'href' => null, 'icon' => 'file-warning', 'match' => [], 'unavailable' => 'Concern reporting is not available in this pilot yet.'],
+            ['label' => 'AI Chat', 'href' => null, 'icon' => 'bot', 'match' => [], 'unavailable' => 'PRISMS AI is not available in this pilot yet.'],
+            ['label' => 'Account', 'href' => '/profile', 'icon' => 'user-round', 'match' => ['/profile']],
         ];
     }
 

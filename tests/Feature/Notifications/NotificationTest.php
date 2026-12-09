@@ -130,7 +130,7 @@ class NotificationTest extends TestCase
         $this->returnRequest($request);
 
         $this->actingAs($request->resident->user)->get(route('home.show'))
-            ->assertInertia(fn (AssertableInertia $page) => $page->where('auth.unreadNotifications', 1));
+            ->assertSee('Notifications, 1 unread');
     }
 
     public function test_notifications_page_renders(): void

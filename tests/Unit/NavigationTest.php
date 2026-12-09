@@ -25,9 +25,18 @@ class NavigationTest extends TestCase
         return array_column(Navigation::for($user), 'label');
     }
 
-    public function test_residents_get_home_services_requests_profile_more(): void
+    public function test_residents_get_the_portal_navigation(): void
     {
-        $this->assertSame(['Home', 'Services', 'Requests', 'Profile', 'More'], $this->labels(Role::Resident));
+        $this->assertSame(['Home', 'Bookings', 'Reports', 'AI Chat', 'Account'], $this->labels(Role::Resident));
+    }
+
+    public function test_resident_features_not_in_the_pilot_are_not_links(): void
+    {
+        $user = User::factory()->withRole(Role::Resident)->create();
+        $unavailable = array_filter(Navigation::for($user), fn ($i) => isset($i['unavailable']));
+
+        $this->assertSame(['Bookings', 'Reports', 'AI Chat'], array_values(array_column($unavailable, 'label')));
+        $this->assertSame([null, null, null], array_values(array_column($unavailable, 'href')));
     }
 
     public function test_secretary_and_captain_get_work_hub(): void
@@ -42,7 +51,7 @@ class NavigationTest extends TestCase
         $items = Navigation::for($user);
 
         $this->assertSame(['Home', 'Accounts', 'More'], array_column($items, 'label'));
-        $this->assertEmpty(array_filter($items, fn ($i) => str_starts_with($i['href'], '/staff')));
+        $this->assertEmpty(array_filter($items, fn ($i) => str_starts_with((string) $i['href'], '/staff')));
     }
 
     public function test_is_current_matches_prefix_and_children_but_not_lookalikes(): void
