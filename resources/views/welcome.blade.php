@@ -27,11 +27,11 @@
             </div>
         </div>
 
-        <header class="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
+        <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-white/10 dark:bg-[#0a120e]/95">
             <div class="mx-auto flex min-h-18 max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
                 <a href="#home" class="flex items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none">
                     <x-brand-mark :size="40" />
-                    <span class="grid leading-tight"><strong class="text-base tracking-tight">PRISMS</strong><span class="text-[11px] font-medium text-slate-500 uppercase">Barangay Paknaan</span></span>
+                    <span class="grid leading-tight"><strong class="text-base tracking-tight">PRISMS</strong><span class="text-[11px] font-medium text-slate-500 uppercase dark:text-slate-400">Barangay Paknaan</span></span>
                 </a>
                 <nav aria-label="Primary navigation" class="ml-auto hidden items-center gap-5 text-sm font-medium lg:flex">
                     <a href="#home" class="hover:text-brand-green">Home</a><a href="#services" class="hover:text-brand-green">Services</a><a href="#how-it-works" class="hover:text-brand-green">How It Works</a><a href="#announcements" class="hover:text-brand-green">Announcements</a><a href="#about" class="hover:text-brand-green">About</a>
@@ -39,31 +39,37 @@
                 @auth
                     <a href="{{ route('home.show') }}" class="ml-auto inline-flex min-h-11 items-center rounded-lg bg-brand-green px-4 text-sm font-semibold text-white hover:bg-green-800 lg:ml-2">Go to Home</a>
                 @else
-                    <a href="{{ route('login') }}" class="ml-auto hidden min-h-11 items-center px-3 text-sm font-semibold text-slate-700 hover:text-brand-green sm:inline-flex lg:ml-2">Sign In</a>
+                    <a href="{{ route('login') }}" class="ml-auto hidden min-h-11 items-center px-3 text-sm font-semibold text-slate-700 hover:text-brand-green dark:text-slate-200 sm:inline-flex lg:ml-2">Sign In</a>
                     <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center rounded-lg bg-brand-green px-4 text-sm font-semibold text-white hover:bg-green-800 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:outline-none">Get Started <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a>
                 @endauth
+                <button type="button" data-theme-toggle class="grid size-11 place-items-center rounded-lg text-slate-700 hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none dark:text-slate-100 dark:hover:bg-white/10" aria-label="Switch to dark mode">
+                    <x-lucide-sun data-theme-icon="sun" class="size-5 dark:hidden" aria-hidden="true" />
+                    <x-lucide-moon data-theme-icon="moon" class="hidden size-5 dark:block" aria-hidden="true" />
+                </button>
                 <details class="relative lg:hidden">
-                    <summary class="grid size-11 cursor-pointer place-items-center rounded-lg border"><span class="sr-only">Open navigation</span><x-lucide-menu class="size-5" aria-hidden="true" /></summary>
-                    <nav aria-label="Mobile navigation" class="absolute right-0 mt-2 grid w-56 gap-1 rounded-xl border bg-white p-2 shadow-lg"><a href="#services" class="rounded-lg px-3 py-2 hover:bg-emerald-50">Services</a><a href="#how-it-works" class="rounded-lg px-3 py-2 hover:bg-emerald-50">How It Works</a><a href="#announcements" class="rounded-lg px-3 py-2 hover:bg-emerald-50">Announcements</a><a href="#about" class="rounded-lg px-3 py-2 hover:bg-emerald-50">About</a></nav>
+                    <summary class="grid size-11 cursor-pointer place-items-center rounded-lg border border-slate-200 dark:border-white/15"><span class="sr-only">Open navigation</span><x-lucide-menu class="size-5" aria-hidden="true" /></summary>
+                    <nav aria-label="Mobile navigation" class="absolute right-0 mt-2 grid w-56 gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#101b14]"><a href="#services" class="rounded-lg px-3 py-2 hover:bg-emerald-50 dark:hover:bg-white/10">Services</a><a href="#how-it-works" class="rounded-lg px-3 py-2 hover:bg-emerald-50 dark:hover:bg-white/10">How It Works</a><a href="#announcements" class="rounded-lg px-3 py-2 hover:bg-emerald-50 dark:hover:bg-white/10">Announcements</a><a href="#about" class="rounded-lg px-3 py-2 hover:bg-emerald-50 dark:hover:bg-white/10">About</a></nav>
                 </details>
             </div>
         </header>
 
-        <section id="home" class="overflow-hidden bg-[#f0f7f0]">
+        <section id="home" class="relative isolate overflow-hidden bg-[#052e16] text-white">
+            <img src="/images/barangay-hall.jpg" alt="" aria-hidden="true" class="absolute inset-0 -z-20 size-full object-cover opacity-35 dark:opacity-25">
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-[#052e16] via-[#052e16]/90 to-[#052e16]/55 dark:from-[#030806] dark:via-[#030806]/92 dark:to-[#030806]/70"></div>
             <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1fr_0.8fr] lg:px-8 lg:py-24">
                 <div class="max-w-2xl">
-                    <p class="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-brand-green uppercase"><x-lucide-landmark class="size-4" aria-hidden="true" /> Your digital barangay</p>
-                    <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-[#052e16] sm:text-5xl lg:text-6xl">Serbisyo nga mas duol sa matag Paknaanon.</h1>
+                    <p class="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-lime-300 uppercase"><x-lucide-landmark class="size-4" aria-hidden="true" /> Your digital barangay</p>
+                    <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Serbisyo nga mas duol sa matag Paknaanon.</h1>
                     <p class="mt-5 max-w-xl text-lg leading-8 text-slate-600">Book barangay services, report community concerns, and stay informed — all in one convenient platform.</p>
                     <div class="mt-8 flex flex-wrap gap-3">
                         @auth <a href="{{ route('home.show') }}" class="inline-flex min-h-12 items-center rounded-xl bg-brand-green px-5 font-semibold text-white shadow-sm hover:bg-green-800">Go to Home <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a>
                         @else <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center rounded-xl bg-brand-green px-5 font-semibold text-white shadow-sm hover:bg-green-800">Get Started <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a> @endauth
-                        <a href="#services" class="inline-flex min-h-12 items-center rounded-xl border border-green-800/20 bg-white px-5 font-semibold text-brand-green hover:bg-emerald-50">Explore Services</a>
+                        <a href="#services" class="inline-flex min-h-12 items-center rounded-xl border border-white/25 bg-white/10 px-5 font-semibold text-white backdrop-blur-sm hover:bg-white/20">Explore Services</a>
                     </div>
-                    <p class="mt-5 inline-flex items-center gap-2 text-sm text-slate-500"><x-lucide-smartphone class="size-4 text-brand-green" aria-hidden="true" /> Accessible on any device. No app download required.</p>
+                    <p class="mt-5 inline-flex items-center gap-2 text-sm text-white/75"><x-lucide-smartphone class="size-4 text-lime-300" aria-hidden="true" /> Accessible on any device. No app download required.</p>
                 </div>
                 <div class="relative mx-auto w-full max-w-sm">
-                    <div aria-hidden="true" class="absolute -inset-6 rounded-full bg-emerald-200/60 blur-3xl"></div>
+                    <div aria-hidden="true" class="absolute -inset-6 rounded-full bg-emerald-300/25 blur-3xl"></div>
                     <img src="/images/resident-portal-preview.png" alt="Paknaan PRISMS Resident Homepage shown on an iPhone" width="724" height="1536" class="relative mx-auto h-auto w-full drop-shadow-2xl" fetchpriority="high">
                 </div>
             </div>
