@@ -24,6 +24,14 @@ class ResetUserPassword implements ResetsUserPasswords
 
         $user->forceFill([
             'password' => $input['password'],
-        ])->save();
+        ]);
+
+        // The reset link was delivered to this mailbox, so using it proves ownership.
+        // This is how invited staff accounts (no initial password) become verified.
+        if ($user->email_verified_at === null) {
+            $user->email_verified_at = now();
+        }
+
+        $user->save();
     }
 }

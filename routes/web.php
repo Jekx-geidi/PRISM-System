@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\MyProfileController;
 use App\Http\Controllers\Staff\HouseholdController;
 use App\Http\Controllers\Staff\ResidencyDecisionController;
@@ -28,6 +29,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('residents/{resident}/verify', [ResidencyDecisionController::class, 'verify'])->name('residents.verify');
         Route::post('residents/{resident}/reject', [ResidencyDecisionController::class, 'reject'])->name('residents.reject');
         Route::post('residents/{resident}/link', [ResidencyDecisionController::class, 'link'])->name('residents.link');
+    });
+
+    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::post('users', [UserController::class, 'store'])->name('users.store');
+        Route::patch('users/{user}', [UserController::class, 'update'])->name('users.update');
     });
 });
 
