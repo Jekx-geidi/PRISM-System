@@ -23,12 +23,22 @@ function auth(
 }
 
 describe('bottomNavFor', () => {
-    it('gives residents Home, Profile and More', () => {
+    it('gives residents Home, Services, Requests, Profile and More', () => {
         expect(bottomNavFor(auth({})).map((i) => i.label)).toEqual([
             'Home',
+            'Services',
+            'Requests',
             'Profile',
             'More',
         ]);
+    });
+
+    it('marks Requests current on a request detail page', () => {
+        const requests = bottomNavFor(auth({})).find(
+            (i) => i.label === 'Requests',
+        )!;
+
+        expect(isCurrent(requests, '/certificates/abc')).toBe(true);
     });
 
     it('gives the secretary a Work entry to the registry', () => {

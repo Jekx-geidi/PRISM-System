@@ -1,6 +1,8 @@
 import {
     Briefcase,
+    FileText,
     Home,
+    LayoutGrid,
     Menu,
     UserRound,
     type LucideIcon,
@@ -58,6 +60,18 @@ export function bottomNavFor(auth: Auth): BottomNavItem[] {
 
     return [
         home,
+        {
+            label: 'Services',
+            href: '/services',
+            icon: LayoutGrid,
+            match: ['/services'],
+        },
+        {
+            label: 'Requests',
+            href: '/certificates',
+            icon: FileText,
+            match: ['/certificates'],
+        },
         {
             label: 'Profile',
             href: '/profile',

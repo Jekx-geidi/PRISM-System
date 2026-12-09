@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Actions\Certificates;
+
+use App\Models\CertificateRequest;
+use App\Models\Resident;
+use App\Support\Audit;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Certificate request transitions (UF.md). Each locks the row, checks the expected state and
+ * version (409 when stale), bumps the version and records an audit event.
+ */
+final class CertificateWorkflow
+{
+    public function submit(Resident $resident, string $typeId, string $purpose): CertificateRequest
+    {
+        return DB::transaction(function () use ($resident, $typeId, $purpose) {
+            $request = new CertificateRequest(['certificate_type_id' => $typeId, 'purpose' => $purpose]);
+            $request->resident_id = $resident->id;
+            $request->save();
+
+            Audit::record('certificate_request.submitted', 'certificate_request', $request->id, to: CertificateRequest::SUBMITTED);
+
+            return $request;
+        });
+    }
+
+    public function resubmit(CertificateRequest $request, int $version, string $purpose): void
+    {
+        $this->transition($request, $version, CertificateRequest::NEEDS_CORRECTION, CertificateRequest::SUBMITTED, 'certificate_request.resubmitted', function (CertificateRequest $locked) use ($purpose) {
+            $locked->purpose = $purpose;
+            $locked->reason = null;
+        });
+    }
+
+    /**
+     * @param  (callable(CertificateRequest): void)|null  $mutate
+     */
+    private function transition(CertificateRequest $request, int $version, string $from, string $to, string $action, ?callable $mutate = null, ?string $reasonCode = null): CertificateRequest
+    {
+        return DB::transaction(function () use ($request, $version, $from, $to, $action, $mutate, $reasonCode) {
+            $locked = CertificateRequest::query()->whereKey($request->id)->lockForUpdate()->firstOrFail();
+
+            if ($locked->status !== $from || $locked->version !== $version) {
+                abort(409, __('This request has changed since you opened it. Refresh and try again.'));
+            }
+
+            if ($mutate !== null) {
+                $mutate($locked);
+            }
+            $locked->status = $to;
+            $locked->version = $locked->version + 1;
+            $locked->save();
+
+            Audit::record($action, 'certificate_request', $locked->id, from: $from, to: $to, reasonCode: $reasonCode);
+
+            return $locked;
+        });
+    }
+}

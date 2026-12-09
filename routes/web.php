@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MyProfileController;
+use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\Staff\HouseholdController;
 use App\Http\Controllers\Staff\ResidencyDecisionController;
 use App\Http\Controllers\Staff\ResidentController;
@@ -16,6 +18,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('more', 'more')->name('more');
 
     Route::get('profile', [MyProfileController::class, 'show'])->name('profile.show');
+
+    Route::get('services', [ServicesController::class, 'index'])->name('services.index');
+
+    // Resident certificate requests (own only; policy returns 404 for others).
+    Route::get('certificates', [CertificateRequestController::class, 'index'])->name('certificates.index');
+    Route::get('certificates/create', [CertificateRequestController::class, 'create'])->name('certificates.create');
+    Route::post('certificates', [CertificateRequestController::class, 'store'])->name('certificates.store');
+    Route::get('certificates/{certificateRequest}', [CertificateRequestController::class, 'show'])->name('certificates.show');
+    Route::post('certificates/{certificateRequest}/resubmit', [CertificateRequestController::class, 'resubmit'])->name('certificates.resubmit');
 
     // Staff registry. List/create pages are role-gated (403); object routes use policies (404).
     Route::prefix('staff')->name('staff.')->middleware('staff.mfa')->group(function () {
