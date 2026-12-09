@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Append-only. Never store descriptions, names or other personal content here.
@@ -19,7 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $to_status
  * @property string|null $reason_code
  * @property string $correlation_id
- * @property Carbon $created_at
+ * @property CarbonImmutable $created_at
  */
 class AuditEvent extends Model
 {

@@ -1,11 +1,34 @@
 <?php
 
+use App\Http\Controllers\MyProfileController;
+use App\Http\Controllers\Staff\HouseholdController;
+use App\Http\Controllers\Staff\ResidencyDecisionController;
+use App\Http\Controllers\Staff\ResidentController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
+    Route::get('profile', [MyProfileController::class, 'show'])->name('profile.show');
+
+    // Staff registry. List/create pages are role-gated (403); object routes use policies (404).
+    Route::prefix('staff')->name('staff.')->group(function () {
+        Route::middleware('role:secretary')->group(function () {
+            Route::get('residents', [ResidentController::class, 'index'])->name('residents.index');
+            Route::get('residents/create', [ResidentController::class, 'create'])->name('residents.create');
+            Route::post('residents', [ResidentController::class, 'store'])->name('residents.store');
+            Route::get('households', [HouseholdController::class, 'index'])->name('households.index');
+            Route::post('households', [HouseholdController::class, 'store'])->name('households.store');
+        });
+
+        Route::get('residents/{resident}', [ResidentController::class, 'show'])->name('residents.show');
+        Route::patch('residents/{resident}', [ResidentController::class, 'update'])->name('residents.update');
+        Route::post('residents/{resident}/verify', [ResidencyDecisionController::class, 'verify'])->name('residents.verify');
+        Route::post('residents/{resident}/reject', [ResidencyDecisionController::class, 'reject'])->name('residents.reject');
+        Route::post('residents/{resident}/link', [ResidencyDecisionController::class, 'link'])->name('residents.link');
+    });
 });
 
 require __DIR__.'/settings.php';

@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use App\Support\Reference;
+use Carbon\CarbonImmutable;
 use Database\Factories\ResidentFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * @property string $id
@@ -17,12 +17,12 @@ use Illuminate\Support\Carbon;
  * @property string $reference
  * @property string $given_name
  * @property string $family_name
- * @property Carbon|null $birth_date
+ * @property CarbonImmutable|null $birth_date
  * @property string $residency_status
  * @property string|null $verified_by
- * @property Carbon|null $verified_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $verified_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  */
 class Resident extends Model
 {

@@ -3,20 +3,20 @@
 namespace App\Models;
 
 use App\Support\Reference;
+use Carbon\CarbonImmutable;
 use Database\Factories\HouseholdFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 
 /**
  * @property string $id
  * @property string $reference
  * @property string $purok
  * @property string $address
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  */
 class Household extends Model
 {
