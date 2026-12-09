@@ -3,6 +3,7 @@
 namespace App\Actions\Certificates;
 
 use App\Enums\CertificateAction;
+use App\Jobs\SendInAppNotification;
 use App\Models\Certificate;
 use App\Models\CertificateRequest;
 use App\Models\Resident;
@@ -51,6 +52,20 @@ final class CertificateWorkflow
                 $certificate->save();
             }
         }, $action->reasonCode());
+
+        self::notifyOwner($request, $action->toStatus());
+    }
+
+    /**
+     * PRD R12: tell the requesting resident about a staff status change. Queued after commit.
+     */
+    public static function notifyOwner(CertificateRequest $request, string $status): void
+    {
+        $userId = Resident::query()->whereKey($request->resident_id)->value('user_id');
+
+        if (is_string($userId)) {
+            SendInAppNotification::dispatch($userId, 'certificate_request.'.$status, 'certificate_request', $request->id);
+        }
     }
 
     /**

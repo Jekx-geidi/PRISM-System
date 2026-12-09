@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { Bell } from 'lucide-react';
 import type { ReactNode } from 'react';
 import BottomNav from '@/components/bottom-nav';
 import OfflineBanner from '@/components/offline-banner';
@@ -29,9 +30,30 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     >
                         PRISM
                     </Link>
-                    <span className="max-w-[50%] truncate text-sm text-muted-foreground">
-                        {auth.user.name}
-                    </span>
+                    <div className="flex min-w-0 items-center gap-2">
+                        <span className="truncate text-sm text-muted-foreground">
+                            {auth.user.name}
+                        </span>
+                        <Link
+                            href="/notifications"
+                            className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
+                            aria-label={
+                                auth.unreadNotifications > 0
+                                    ? `Notifications, ${auth.unreadNotifications} unread`
+                                    : 'Notifications'
+                            }
+                        >
+                            <Bell aria-hidden="true" className="size-5" />
+                            {auth.unreadNotifications > 0 && (
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute top-1 right-1 min-w-5 rounded-full bg-red-700 px-1 text-center text-xs font-semibold text-white"
+                                >
+                                    {auth.unreadNotifications}
+                                </span>
+                            )}
+                        </Link>
+                    </div>
                 </div>
             </header>
             <main id="main" tabIndex={-1} className="pb-24 outline-none">

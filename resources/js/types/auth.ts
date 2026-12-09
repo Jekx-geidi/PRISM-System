@@ -20,6 +20,7 @@ export type Capabilities = {
 export type Auth = {
     user: User;
     can: Capabilities;
+    unreadNotifications: number;
 };
 
 export type TwoFactorSetupData = {

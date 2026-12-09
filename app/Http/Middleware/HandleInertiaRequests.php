@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Enums\Role;
+use App\Http\Controllers\Api\NotificationController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -44,6 +45,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $user === null ? null : $this->userSummary($user),
                 'can' => $user === null ? null : $this->capabilities($user),
+                'unreadNotifications' => $user === null ? 0 : NotificationController::unreadCount($user),
             ],
         ];
     }

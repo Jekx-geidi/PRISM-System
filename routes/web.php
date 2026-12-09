@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\CertificateDownloadController;
 use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\HomeController;
@@ -28,6 +29,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('more', 'more')->name('more');
 
     Route::get('profile', [MyProfileController::class, 'show'])->name('profile.show');
+
+    Route::inertia('notifications', 'notifications')->name('notifications.index');
+
+    // JSON endpoints (decision 2): session auth and CSRF, error contract from bootstrap/app.php.
+    Route::prefix('api')->name('api.')->group(function () {
+        Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->whereUuid('notification')->name('notifications.read');
+    });
 
     Route::get('services', [ServicesController::class, 'index'])->name('services.index');
 

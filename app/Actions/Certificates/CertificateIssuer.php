@@ -65,6 +65,7 @@ final class CertificateIssuer
                 $locked->save();
 
                 Audit::record($action->auditAction(), 'certificate_request', $locked->id, from: $action->fromStatus(), to: $action->toStatus());
+                CertificateWorkflow::notifyOwner($locked, $action->toStatus());
             });
         } catch (Throwable $e) {
             $disk->delete($key);

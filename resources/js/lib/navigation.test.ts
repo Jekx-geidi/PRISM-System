@@ -24,6 +24,7 @@ function auth(
             manageAccounts: false,
             ...can,
         },
+        unreadNotifications: 0,
     };
 }
 
