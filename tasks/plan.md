@@ -18,6 +18,20 @@ Exit gate: build and test baseline passing locally.
 | M0-8 | CI config | Pipeline with Postgres service, composer audit, npm audit (GitLab CI) | DONE (verified locally in same image; no GitLab remote yet) |
 | M0-9 | Records | docs/adr/0001-stack-and-tooling.md; PROGRESS.md with actual commands/results | DONE |
 
+## M1 — Auth, roles, registry, audit, mobile shell
+Exit gate: R01/R02/R09/R10 tests.
+
+| # | Task | Acceptance | Status |
+|---|---|---|---|
+| M1-1 | Roles and disabling | Role tables, role middleware, disabled accounts lose access | DONE |
+| M1-2 | Audit log | Append-only in DB; correlation ID; no personal content | DONE |
+| M1-3 | Registry schema and registration | Pending resident created with account | DONE |
+| M1-4 | Registry UI | Secretary CRUD/search/link; verify/reject under lock; own profile only | DONE |
+| M1-5 | Admin accounts | Invite, roles, disable; last-admin guard | DONE |
+| M1-6 | Staff MFA | Staff routes require confirmed 2FA | DONE |
+| M1-7 | Shell and PWA | 360px shell, offline banner, SW public-only cache, logout clears caches | DONE |
+| M1-8 | Seeder and e2e | Synthetic seed; Playwright role/offline/logout | DONE |
+
 ## Decisions (approved by user 2026-12-09: "yes everything")
 - Conflict 1: registration creates pending resident row with given/family name (proposed).
 - Conflict 2: Inertia page actions + /api JSON only for AI, notifications, insights, job polling (proposed).

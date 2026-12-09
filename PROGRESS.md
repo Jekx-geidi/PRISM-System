@@ -90,3 +90,50 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - Open spec decisions in docs/DECISIONS.md still block real data, issuance and production.
 
 ### Next: M1 (after review) — auth, roles, registry, audit, mobile shell (R01/R02/R09/R10).
+
+## M1 — Auth, roles, registry, audit, mobile shell (R01/R02/R09/R10)
+
+### 2026-12-09 — Slices (all DONE)
+| Slice | Commit | What |
+|---|---|---|
+| 1 Roles and disabling | 0a6ae29 | `roles`/`user_roles` tables, Role enum, `role:` middleware; disabled accounts rejected at login and logged out mid-session |
+| 2 Audit | 1399ea1 | Append-only `audit_events` (Postgres triggers block UPDATE/DELETE/TRUNCATE); correlation ID middleware and `X-Correlation-Id`; IDs and codes only, no personal content |
+| 3 Registry schema and registration | 9aa31e1 | households/residents with status check constraints; registration creates user, resident role and a pending resident in one transaction (Conflict 1) |
+| 4 Registry UI | fa9ea64 | Secretary: search/create/edit residents, households, verify/reject/link under `lockForUpdate` (409 when not pending); resident sees own profile only; non-owners get 404 |
+| 5 Admin | 5e9e3c3 | Invite staff (reset link after commit), change staff roles, disable/enable; last-active-admin guard; multi-role requires documented approval |
+| 6 Staff MFA | b43d935, 16f2755 | Staff routes require confirmed 2FA (`staff.mfa`, Conflict 3) |
+| 7 Shell and PWA | 3397f39 | Mobile shell with skip link and bottom nav, offline banner, manifest, service worker caching public assets only, cache clear on logout, Inertia error pages |
+| 8 Seeder and e2e | bcc6e37, f61e036 | Synthetic demo seeder (refuses production); Playwright role/offline/logout tests; CI reseeds before e2e |
+
+### Commands and actual results (2026-12-09, local, Windows 11, Docker Postgres 18.7)
+- `php artisan migrate:fresh --seed` → seeded; `User::count()` = 6 (synthetic `@prism.test` accounts only).
+- `composer ci:check` first run → **FAILED**: Larastan `larastan.noEnvCallsOutsideOfConfig` at DatabaseSeeder.php:29. Fixed by moving `SEED_PASSWORD` to `config/prism.php` (commit f61e036).
+- `composer ci:check` rerun → vp check passed (72 files linted), tsc 0 errors, Vitest 3 files / 10 tests passed, build OK, Pint passed, Larastan 0 errors.
+- `php artisan test` → 117 passed, 394 assertions.
+- `npm run e2e` (mobile-360, axe) → 9 passed.
+
+### Acceptance coverage (automated)
+- R01: registration → pending resident; email verification; staff invite; disabled accounts lose access; cannot self-assign roles (roles never read from the request on registration). Tests: `Auth/RegistrationTest`, `Identity/*`, `Admin/UserAdministrationTest`.
+- R02: secretary create/search/link; resident sees own profile only; IDOR returns 404. Tests: `Registry/*`.
+- R09: 360px shell, axe checks, offline banner and form blocking, offline fallback page, no private pages cached. Tests: `tests/e2e/shell.spec.ts`, `offline-banner.test.tsx`.
+- R10: audit rows for registry views and mutations, append-only enforced in the DB, private storage not served. Tests: `Audit/AuditLogTest`, `PrivateStorageTest`. Upload validation is covered with attachments in M3.
+
+### NOT RUN / not verified
+- UAT TC-01, TC-02, TC-09, TC-10 with real users: NOT RUN.
+- PWA install on a real Android/iOS device over HTTPS: NOT RUN (manifest and SW verified in desktop Chromium only).
+- GitLab pipeline on a real runner: NOT RUN (no remote).
+
+### Deviations
+- Backend.md suggests an `app/Domain/*` layout; standard Laravel folders (`app/Actions`, `app/Policies`, `app/Http/...`) used instead to stay close to the starter kit. No behavioural difference.
+- Bottom nav shows only built features; Services/Requests/AI/Concerns/Projects/Insights entries arrive with their milestones.
+- Cebuano/Filipino strings on `offline.html` and the privacy notice on registration are DRAFT and need review by a native speaker and the Data Protection Officer.
+
+### Remaining risks
+- Inline theme script (blade layout) and inline `onclick` in offline.html need a CSP nonce or refactor (M5).
+- `SESSION_SECURE_COOKIE=false` in `.env.example` for local dev; add a production boot guard (M5).
+- Staff flows past the 2FA redirect are covered by PHP feature tests, not browser tests.
+- Placeholder icons; `logos/` left untracked pending branding decision.
+
+## M1 exit gate: MET locally (R01/R02/R09/R10 automated tests passing). Real-device and UAT items NOT RUN.
+
+### Next: M2 — certificates, PDF, public verification, notifications (R03/R11/R12).
