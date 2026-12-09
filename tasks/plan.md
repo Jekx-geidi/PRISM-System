@@ -15,7 +15,7 @@ Exit gate: build and test baseline passing locally.
 | M0-5 | Adapt kit to contracts | UUID users/sessions; pgsql default; self-service account deletion removed; database queue; private storage; secure cookies; UTC app timezone | DONE |
 | M0-6 | Tooling and scripts | `composer ci:check` = vp check (fmt+lint), tsc, Vitest, build, Pint, Larastan, PHPUnit; `npm run e2e` Playwright smoke at 360px with axe (PHPUnit kept instead of Pest) | DONE |
 | M0-7 | Baseline tests | /up health; tests fail if not on PostgreSQL; auth tests pass with UUIDs; one component a11y test | DONE |
-| M0-8 | CI config | Pipeline with Postgres service, composer audit, npm audit (GitLab CI) | TODO |
+| M0-8 | CI config | Pipeline with Postgres service, composer audit, npm audit (GitLab CI) | DONE (verified locally in same image; no GitLab remote yet) |
 | M0-9 | Records | docs/adr/0001-stack.md; PROGRESS.md with actual commands/results | TODO |
 
 ## Decisions (approved by user 2026-12-09: "yes everything")

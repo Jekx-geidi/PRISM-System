@@ -1,0 +1,44 @@
+# PRISM CI: quality gate + dependency audit. No deploy jobs (deployment requires explicit approval).
+stages:
+    - test
+
+default:
+    image: php:8.4.22-cli-bookworm
+    before_script:
+        - bash scripts/ci/setup-toolchain.sh
+
+variables:
+    # Ephemeral service container, reachable only inside the job network; no password needed.
+    POSTGRES_DB: prism_test
+    POSTGRES_USER: prism
+    POSTGRES_HOST_AUTH_METHOD: trust
+    DB_HOST: postgres
+    DB_DATABASE: prism_test
+    DB_USERNAME: prism
+    COMPOSER_ALLOW_SUPERUSER: '1'
+    CI: 'true'
+
+checks:
+    stage: test
+    services:
+        - name: postgres:18.7-alpine
+          alias: postgres
+    script:
+        - bash scripts/ci/prepare-app.sh
+        # vp check (fmt+lint), tsc, Vitest, build, Pint, Larastan, PHPUnit
+        - composer ci:check
+        - npx playwright install --with-deps chromium
+        - npm run e2e
+    artifacts:
+        when: on_failure
+        expire_in: 7 days
+        paths:
+            - test-results/
+            - storage/logs/
+
+audit:
+    stage: test
+    script:
+        - composer install --no-interaction --no-progress --prefer-dist --no-scripts
+        - composer audit
+        - npm audit --audit-level=high
