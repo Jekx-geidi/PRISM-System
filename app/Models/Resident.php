@@ -18,6 +18,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $given_name
  * @property string $family_name
  * @property CarbonImmutable|null $birth_date
+ * @property string|null $sitio
+ * @property string|null $block
+ * @property string|null $address_detail
  * @property string $residency_status
  * @property string|null $verified_by
  * @property CarbonImmutable|null $verified_at
@@ -35,7 +38,7 @@ class Resident extends Model
 
     public const REJECTED = 'rejected';
 
-    protected $fillable = ['given_name', 'family_name', 'birth_date', 'household_id'];
+    protected $fillable = ['given_name', 'family_name', 'birth_date', 'household_id', 'sitio', 'block', 'address_detail'];
 
     protected static function booted(): void
     {

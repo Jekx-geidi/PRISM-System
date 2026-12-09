@@ -7,6 +7,7 @@ use App\Models\AuditEvent;
 use App\Models\Resident;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
@@ -33,6 +34,9 @@ class RegistrationTest extends TestCase
         return [
             'given_name' => 'Maria',
             'family_name' => 'Santos',
+            'sitio' => config('prism.sitios')[0],
+            'block' => 'Block 4',
+            'address_detail' => 'Lot 12, near the chapel (synthetic)',
             'email' => 'maria.santos@example.test',
             'password' => 'password',
             'password_confirmation' => 'password',
@@ -43,7 +47,43 @@ class RegistrationTest extends TestCase
 
     public function test_registration_screen_can_be_rendered(): void
     {
-        $this->get(route('register'))->assertOk();
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('auth/register')
+                ->where('sitios', config('prism.sitios')));
+    }
+
+    public function test_registration_stores_where_the_resident_lives_in_the_barangay(): void
+    {
+        $this->post(route('register.store'), $this->validInput());
+
+        $resident = Resident::query()->sole();
+        $this->assertSame(config('prism.sitios')[0], $resident->sitio);
+        $this->assertSame('Block 4', $resident->block);
+        $this->assertSame('Lot 12, near the chapel (synthetic)', $resident->address_detail);
+    }
+
+    public function test_sitio_must_be_one_of_the_barangay_sitios(): void
+    {
+        $this->post(route('register.store'), $this->validInput(['sitio' => 'Somewhere else']))
+            ->assertSessionHasErrors('sitio');
+
+        $this->assertGuest();
+    }
+
+    public function test_specific_location_is_required(): void
+    {
+        $this->post(route('register.store'), $this->validInput(['address_detail' => '']))
+            ->assertSessionHasErrors('address_detail');
+    }
+
+    public function test_block_is_optional(): void
+    {
+        $this->post(route('register.store'), $this->validInput(['block' => '']));
+
+        $this->assertAuthenticated();
+        $this->assertNull(Resident::query()->sole()->block);
     }
 
     public function test_new_resident_can_register(): void

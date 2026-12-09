@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Support\Audit;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 /**
@@ -28,6 +29,9 @@ class CreateNewUser implements CreatesNewUsers
         $data = Validator::make($input, [
             'given_name' => ['required', 'string', 'max:100'],
             'family_name' => ['required', 'string', 'max:100'],
+            'sitio' => ['required', 'string', Rule::in(config('prism.sitios'))],
+            'block' => ['nullable', 'string', 'max:30'],
+            'address_detail' => ['required', 'string', 'max:255'],
             'email' => $this->emailRules(),
             'password' => $this->passwordRules(),
             'privacy_acknowledged' => ['accepted'],
@@ -44,6 +48,9 @@ class CreateNewUser implements CreatesNewUsers
             $resident = new Resident([
                 'given_name' => $data['given_name'],
                 'family_name' => $data['family_name'],
+                'sitio' => $data['sitio'],
+                'block' => $data['block'] ?? null,
+                'address_detail' => $data['address_detail'],
             ]);
             $resident->user_id = $user->id;
             $resident->save();
