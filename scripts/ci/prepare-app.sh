@@ -14,4 +14,4 @@ sed -i \
 composer install --no-interaction --no-progress --prefer-dist
 npm ci --no-audit --no-fund
 php artisan key:generate --no-interaction
-php artisan migrate --force --no-interaction
+php artisan migrate --force --seed --no-interaction  # synthetic demo data only

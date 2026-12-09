@@ -28,6 +28,8 @@ checks:
         # vp check (fmt+lint), tsc, Vitest, build, Pint, Larastan, PHPUnit
         - composer ci:check
         - npx playwright install --with-deps chromium
+        # PHPUnit refreshed the shared test database; reseed synthetic data for browser tests.
+        - php artisan migrate:fresh --seed --force --no-interaction
         - npm run e2e
     artifacts:
         when: on_failure
