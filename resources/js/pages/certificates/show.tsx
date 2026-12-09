@@ -1,5 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import CertificateRequestController from '@/actions/App/Http/Controllers/CertificateRequestController';
+import CertificateDownload from '@/components/certificate-download';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import RequestTimeline from '@/components/request-timeline';
@@ -87,11 +88,15 @@ export default function CertificateShow({
                     </section>
                 )}
 
-                {request.status === 'rejected' && request.reason && (
-                    <p className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-                        {request.reason}
-                    </p>
-                )}
+                {(request.status === 'rejected' ||
+                    request.status === 'revoked') &&
+                    request.reason && (
+                        <p className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+                            {request.reason}
+                        </p>
+                    )}
+
+                <CertificateDownload request={request} />
 
                 <section
                     aria-labelledby="timeline-heading"

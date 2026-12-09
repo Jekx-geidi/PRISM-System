@@ -1,5 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import CertificateReviewController from '@/actions/App/Http/Controllers/Staff/CertificateReviewController';
+import CertificateDownload from '@/components/certificate-download';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import RequestTimeline from '@/components/request-timeline';
@@ -35,6 +36,17 @@ const ACTIONS: Record<string, ActionCopy> = {
         reasonLabel: 'Reason shown to the resident',
         destructive: true,
         confirm: 'Reject this request? The resident will see your reason.',
+    },
+    issue: {
+        label: 'Issue certificate (generate PDF)',
+        confirm: 'Issue this certificate now?',
+    },
+    revoke: {
+        label: 'Revoke certificate',
+        reasonLabel: 'Reason for revocation',
+        destructive: true,
+        confirm:
+            'Revoke this certificate? Verification will show it as not valid.',
     },
 };
 
@@ -154,6 +166,8 @@ export default function StaffCertificateShow({
                         ))}
                     </section>
                 )}
+
+                <CertificateDownload request={request} />
 
                 <section
                     aria-labelledby="timeline-heading"

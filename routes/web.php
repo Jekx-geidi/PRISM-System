@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\CertificateDownloadController;
 use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MyProfileController;
@@ -10,9 +11,16 @@ use App\Http\Controllers\Staff\HouseholdController;
 use App\Http\Controllers\Staff\ResidencyDecisionController;
 use App\Http\Controllers\Staff\ResidentController;
 use App\Http\Controllers\Staff\WorkController;
+use App\Http\Controllers\VerifyCertificateController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+// PRD R11: public certificate verification. Token is 32 random bytes, base64url (43 chars).
+Route::get('verify/{token}', [VerifyCertificateController::class, 'show'])
+    ->where('token', '[A-Za-z0-9_-]{43}')
+    ->middleware('throttle:verify')
+    ->name('verify.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('home', [HomeController::class, 'show'])->name('home.show');
@@ -29,6 +37,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('certificates', [CertificateRequestController::class, 'store'])->name('certificates.store');
     Route::get('certificates/{certificateRequest}', [CertificateRequestController::class, 'show'])->name('certificates.show');
     Route::post('certificates/{certificateRequest}/resubmit', [CertificateRequestController::class, 'resubmit'])->name('certificates.resubmit');
+    Route::get('certificates/{certificateRequest}/download', [CertificateDownloadController::class, 'show'])->middleware('staff.mfa')->name('certificates.download');
 
     // Staff registry. List/create pages are role-gated (403); object routes use policies (404).
     Route::prefix('staff')->name('staff.')->middleware('staff.mfa')->group(function () {

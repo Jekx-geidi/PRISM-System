@@ -3,6 +3,7 @@
 namespace App\Actions\Certificates;
 
 use App\Enums\CertificateAction;
+use App\Models\Certificate;
 use App\Models\CertificateRequest;
 use App\Models\Resident;
 use App\Support\Audit;
@@ -42,6 +43,13 @@ final class CertificateWorkflow
     {
         $this->transition($request, $version, $action->fromStatus(), $action->toStatus(), $action->auditAction(), function (CertificateRequest $locked) use ($action, $reason) {
             $locked->reason = $action->requiresReason() ? $reason : null;
+
+            if ($action === CertificateAction::Revoke) {
+                $certificate = Certificate::query()->where('request_id', $locked->id)->lockForUpdate()->firstOrFail();
+                $certificate->revoked_at = now();
+                $certificate->revoked_reason = $reason;
+                $certificate->save();
+            }
         }, $action->reasonCode());
     }
 

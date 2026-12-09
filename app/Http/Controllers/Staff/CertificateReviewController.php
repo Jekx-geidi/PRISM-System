@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Staff;
 
+use App\Actions\Certificates\CertificateIssuer;
 use App\Actions\Certificates\CertificateWorkflow;
 use App\Enums\CertificateAction;
 use App\Enums\Role;
@@ -82,7 +83,7 @@ class CertificateReviewController extends Controller
         ]);
     }
 
-    public function transition(TransitionCertificateRequest $request, CertificateRequest $certificateRequest, CertificateWorkflow $workflow): RedirectResponse
+    public function transition(TransitionCertificateRequest $request, CertificateRequest $certificateRequest, CertificateWorkflow $workflow, CertificateIssuer $issuer): RedirectResponse
     {
         $action = $request->action();
         $user = $request->user();
@@ -95,8 +96,12 @@ class CertificateReviewController extends Controller
         $data = $request->validated();
 
         Idempotency::run($user, 'staff.certificates.transition', $request->header(Idempotency::HEADER), $data + ['id' => $certificateRequest->id],
-            function () use ($workflow, $certificateRequest, $action, $data) {
-                $workflow->apply($certificateRequest, $action, (int) $data['version'], $data['reason'] ?? null);
+            function () use ($workflow, $issuer, $user, $certificateRequest, $action, $data) {
+                if ($action === CertificateAction::Issue) {
+                    $issuer->issue($certificateRequest, (int) $data['version'], $user);
+                } else {
+                    $workflow->apply($certificateRequest, $action, (int) $data['version'], $data['reason'] ?? null);
+                }
 
                 return $certificateRequest->id;
             });
