@@ -6,9 +6,9 @@ The public resident experience uses a dedicated `ResidentLayout`, separate from 
 
 Desktop content is centered at approximately 1200px with a top navigation. Mobile uses a fixed, safe-area-aware bottom navigation: Home, Bookings, Reports, AI Chat, Account. Each control has a 44px minimum touch target and semantic labels.
 
-The resident home contains a greeting, unavailable-safe service search, an approved Barangay Paknaan hall image with low opacity and a left-to-right forest-green fade, a four-column service grid, quick actions, upcoming appointments, and one unified announcements module. Service appointment, reporting, and AI controls remain visibly unavailable until their backend workflows are implemented; they must never fall back to legacy certificate processing.
+The resident home contains a personalized greeting, unavailable-safe service search, a split forest-green hero with the approved Barangay Paknaan hall image on the right, a functionality-first four-column service grid, Emergency Assistance, upcoming appointments, and one unified announcements module. The eight primary shortcuts are Book a Service, Document Inquiry, File a Blotter, Report a Concern, Announcements, My Bookings, Ask PRISMS AI, and More Services. Icons use readable semantic colors with no repetitive subtitles or shortcut-card borders. Service appointment, reporting, and AI controls remain visibly unavailable until their backend workflows are implemented; they must never fall back to legacy certificate processing.
 
-Service labels: Barangay Clearance, Certificate of Residency, Certificate of Indigency, Barangay ID, Business Clearance, First-Time Jobseeker, Blotter Booking, and More Services. Blotter Booking must remain a confidential appointment workflow when implemented. Existing `/services` and `/certificates` routes are legacy document-request flows and are displayed only as historical document requests, not public booking entry points.
+Document Inquiry and More Services lead to the currently available document-service catalog. The remaining shortcuts are visibly unavailable until their workflows exist. File a Blotter must remain a confidential appointment workflow when implemented. Existing `/services` and `/certificates` routes are legacy document-request flows and are displayed only as historical document requests, not public booking entry points. Emergency Assistance uses restrained red styling and cannot show a hotline or dispatch promise until an authorized contact is configured.
 
 ## Public landing page
 
@@ -38,9 +38,9 @@ Every screen has loading, empty, error, forbidden and offline states. Forms show
 
 ```text
 [ Paknaan PRISMS  Desktop nav  Bell  Account ]
-[ Greeting / residency verification                 ]
+[ Maayong adlaw, resident / residency verification  ]
 [ Service search (unavailable until booking exists) ]
-[ Barangay hall hero image, green left fade          ]
+[ Green hero copy | Barangay hall image              ]
 [ Services: four-column icon grid                    ]
 [ Quick actions | Upcoming appointments              ]
 [ Unified announcements                              ]

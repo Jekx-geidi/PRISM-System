@@ -17,5 +17,9 @@
 
 ## Deferred
 Finance, payments, blotter/Lupon, digital IDs, VMS, GIS, OCR, social/health records, push notifications, offline sensitive writes and city administration.
+
+## Resident home shortcuts
+
+The resident home uses functionality-first shortcuts: Book a Service, Document Inquiry, File a Blotter, Report a Concern, Announcements, My Bookings, Ask PRISMS AI, and More Services. Certificate types belong inside the service catalog, not the primary shortcut grid. Appointment booking, blotter intake, reporting, announcements, booking history, AI, and verified emergency hotlines require their corresponding backend capability before they can be enabled. Emergency Assistance must never imply monitored dispatch; show direct calling options only for verified numbers.
 ## Nonfunctional targets (proposed)
 WCAG 2.2 AA design target; 360px mobile layout; p95 ordinary API response under 1s at 20 concurrent synthetic users; AI timeout 30s with fallback; daily backups, RPO 24h/RTO 8h subject to restore drill. All timestamps UTC, display Asia/Manila. No real data until privacy and issuance approval.

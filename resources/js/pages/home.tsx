@@ -1,22 +1,23 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
-    Bell,
+    Bot,
+    CalendarPlus,
     ChevronRight,
     ClipboardCheck,
-    FilePlus2,
-    FileText,
+    FileSearch,
     FileWarning,
     Hourglass,
+    Megaphone,
+    PhoneCall,
     Search,
     ShieldCheck,
     Stamp,
-    UserRound,
+    ShieldAlert,
     Users,
     type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import EmptyState from '@/components/empty-state';
-import BrandMark from '@/components/brand-mark';
 import StatusBadge from '@/components/status-badge';
 import { formatDate } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
@@ -116,32 +117,34 @@ function ActionTile({
     unavailable,
     icon: Icon,
     label,
-    hint,
+    iconClassName = 'bg-emerald-50 text-brand-green dark:bg-emerald-950/45',
 }: {
     href?: string;
     unavailable?: string;
     icon: LucideIcon;
     label: string;
-    hint: string;
+    iconClassName?: string;
 }) {
     const className =
-        'grid min-h-20 content-center gap-1 rounded-xl border bg-card p-3 text-center shadow-xs';
+        'grid min-h-22 content-center justify-items-center gap-2 rounded-xl p-2 text-center';
 
     if (unavailable) {
         return (
             <span
                 aria-disabled="true"
                 title={unavailable}
-                className={cn(className, 'cursor-not-allowed opacity-75')}
+                className={cn(className, 'cursor-not-allowed opacity-60')}
             >
-                <span className="mx-auto grid size-9 place-items-center rounded-xl bg-accent text-brand-green">
-                    <Icon aria-hidden="true" className="size-4" />
+                <span
+                    className={cn(
+                        'grid size-11 place-items-center rounded-2xl',
+                        iconClassName,
+                    )}
+                >
+                    <Icon aria-hidden="true" className="size-5" />
                 </span>
-                <span>
-                    <span className="block text-xs font-semibold">{label}</span>
-                    <span className="block text-[10px] text-muted-foreground">
-                        Coming soon
-                    </span>
+                <span className="text-xs leading-tight font-semibold">
+                    {label}
                 </span>
             </span>
         );
@@ -149,21 +152,21 @@ function ActionTile({
 
     return (
         <Link
-            href={href ?? '/home'}
+            href={href ?? '/services'}
             className={cn(
                 className,
-                'tap hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                'tap hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
             )}
         >
-            <span className="mx-auto grid size-9 place-items-center rounded-xl bg-accent text-brand-green">
-                <Icon aria-hidden="true" className="size-4" />
+            <span
+                className={cn(
+                    'grid size-11 place-items-center rounded-2xl',
+                    iconClassName,
+                )}
+            >
+                <Icon aria-hidden="true" className="size-5" />
             </span>
-            <span>
-                <span className="block text-xs font-semibold">{label}</span>
-                <span className="block text-[10px] text-muted-foreground">
-                    {hint}
-                </span>
-            </span>
+            <span className="text-xs leading-tight font-semibold">{label}</span>
         </Link>
     );
 }
@@ -227,111 +230,101 @@ function ResidentDashboard({
                 Search barangay services…
             </div>
 
-            <section className="relative grid min-h-44 content-end overflow-hidden rounded-2xl bg-brand-deep p-4 text-white shadow-sm">
-                <img
-                    src={barangayHall}
-                    alt="Barangay Paknaan hall"
-                    className="absolute inset-0 h-full w-full object-cover opacity-45"
-                />
-                <div className="absolute inset-0 bg-linear-to-r from-brand-deep via-brand-deep/80 to-brand-deep/15" />
-                <span className="absolute top-4 right-3 grid size-24 place-items-center sm:right-8 sm:size-32">
-                    <BrandMark
-                        size={120}
-                        variant="paknaan"
-                        className="size-full"
-                    />
-                </span>
-                <div className="relative">
+            <section className="grid overflow-hidden rounded-2xl bg-brand-deep text-white shadow-sm md:grid-cols-2">
+                <div className="grid min-h-52 content-center p-5 md:p-6">
                     <p className="text-xs font-semibold tracking-wide text-brand-lime uppercase">
                         Serbisyo para sa tanan
                     </p>
-                    <h2 className="mt-1 max-w-56 text-xl leading-tight font-bold">
-                        Maayong adlaw, Ka Paknaan!
+                    <h2 className="mt-2 max-w-sm text-2xl leading-tight font-bold">
+                        Your barangay, closer to you.
                     </h2>
-                    <p className="mt-1 max-w-64 text-xs text-white/80">
-                        Your barangay services, now at your fingertips.
+                    <p className="mt-3 max-w-sm text-sm text-white/85">
+                        Book services, report concerns and stay connected.
                     </p>
-                    <span className="mt-4 inline-flex w-fit rounded-full bg-white px-5 py-2 text-xs font-semibold text-brand-deep">
-                        Appointments coming soon
-                    </span>
+                    <Link
+                        href="/services"
+                        className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-white px-4 text-sm font-semibold text-brand-deep hover:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+                    >
+                        Explore services
+                    </Link>
+                </div>
+                <div className="min-h-40 md:min-h-full">
+                    <img
+                        src={barangayHall}
+                        alt="Barangay Paknaan hall"
+                        className="h-full w-full object-cover"
+                    />
                 </div>
             </section>
 
             <Section id="services-heading" title="Barangay Services">
                 <div className="grid grid-cols-4 gap-2">
                     <ActionTile
-                        unavailable="Service appointment booking is not available in this pilot yet."
-                        icon={FilePlus2}
-                        label="Clearance"
-                        hint="Request"
+                        unavailable="Appointment booking is not available in this pilot yet."
+                        icon={CalendarPlus}
+                        label="Book a Service"
                     />
                     <ActionTile
-                        unavailable="Service appointment booking is not available in this pilot yet."
-                        icon={FileText}
-                        label="Residency"
-                        hint="Request"
-                    />
-                    <ActionTile
-                        unavailable="Service appointment booking is not available in this pilot yet."
-                        icon={ShieldCheck}
-                        label="Indigency"
-                        hint="Request"
-                    />
-                    <ActionTile
-                        unavailable="Service appointment booking is not available in this pilot yet."
-                        icon={UserRound}
-                        label="Barangay ID"
-                        hint="Request"
-                    />
-                    <ActionTile
-                        unavailable="Business clearance appointment booking is not available in this pilot yet."
-                        icon={FileText}
-                        label="Business Clearance"
-                        hint="Appointment"
-                    />
-                    <ActionTile
-                        unavailable="First-Time Jobseeker appointment booking is not available in this pilot yet."
-                        icon={Bell}
-                        label="First-Time Jobseeker"
-                        hint="Appointment"
+                        href="/services"
+                        icon={FileSearch}
+                        label="Document Inquiry"
+                        iconClassName="bg-sky-50 text-sky-700 dark:bg-sky-950/45 dark:text-sky-300"
                     />
                     <ActionTile
                         unavailable="Confidential blotter appointment booking is not available in this pilot yet."
-                        icon={UserRound}
-                        label="Blotter Booking"
-                        hint="Confidential"
+                        icon={ShieldAlert}
+                        label="File a Blotter"
+                        iconClassName="bg-amber-50 text-amber-700 dark:bg-amber-950/45 dark:text-amber-300"
                     />
-                    <ActionTile
-                        unavailable="Additional service appointment booking is not available in this pilot yet."
-                        icon={ChevronRight}
-                        label="More services"
-                        hint="View all"
-                    />
-                </div>
-            </Section>
-
-            <Section id="quick-heading" title="Quick actions">
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     <ActionTile
                         unavailable="Concern reporting is not available in this pilot yet."
                         icon={FileWarning}
                         label="Report a Concern"
-                        hint="Community concern"
+                        iconClassName="bg-orange-50 text-orange-700 dark:bg-orange-950/45 dark:text-orange-300"
                     />
                     <ActionTile
-                        unavailable="Appointment booking is not available in this pilot yet."
+                        unavailable="Published barangay announcements are not available in this pilot yet."
+                        icon={Megaphone}
+                        label="Announcements"
+                        iconClassName="bg-violet-50 text-violet-700 dark:bg-violet-950/45 dark:text-violet-300"
+                    />
+                    <ActionTile
+                        unavailable="Appointment history is not available in this pilot yet."
                         icon={Hourglass}
                         label="My Bookings"
-                        hint="Appointment history"
+                        iconClassName="bg-cyan-50 text-cyan-700 dark:bg-cyan-950/45 dark:text-cyan-300"
                     />
                     <ActionTile
                         unavailable="PRISMS AI is not available in this pilot yet."
-                        icon={Search}
+                        icon={Bot}
                         label="Ask PRISMS AI"
-                        hint="Barangay help"
+                        iconClassName="bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/45 dark:text-fuchsia-300"
+                    />
+                    <ActionTile
+                        href="/services"
+                        icon={ChevronRight}
+                        label="More Services"
                     />
                 </div>
+                <p className="text-xs text-muted-foreground">
+                    Document Inquiry and More Services are available now. Other
+                    resident workflows will appear once configured.
+                </p>
             </Section>
+
+            <section className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-950 dark:border-red-900/70 dark:bg-red-950/30 dark:text-red-100">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-200">
+                    <PhoneCall aria-hidden="true" className="size-5" />
+                </span>
+                <div>
+                    <h2 className="font-semibold">Emergency Assistance</h2>
+                    <p className="mt-1 text-sm leading-5 text-red-800 dark:text-red-100/80">
+                        Verified emergency hotlines have not been configured.
+                        Use your locally verified emergency number or visit the
+                        barangay hall for help.
+                    </p>
+                </div>
+            </section>
 
             <Section id="appointments-heading" title="Upcoming appointments">
                 <EmptyState title="No upcoming appointments">
@@ -505,19 +498,31 @@ export default function Home({
         <>
             <Head title="Home" />
             <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-6 lg:px-7 lg:py-7">
-                <div className="flex flex-wrap items-end justify-between gap-4 border-b pb-5">
-                    <div className="grid gap-1">
-                        <p className="text-sm text-muted-foreground">
-                            {greeting()},
+                {auth.user.is_staff ? (
+                    <div className="flex flex-wrap items-end justify-between gap-4 border-b pb-5">
+                        <div className="grid gap-1">
+                            <p className="text-sm text-muted-foreground">
+                                {greeting()},
+                            </p>
+                            <h1 className="text-2xl font-bold tracking-tight">
+                                {firstName}
+                            </h1>
+                        </div>
+                        <p className="inline-flex w-fit items-center rounded-full border border-brand-green/25 bg-brand-lime/10 px-3 py-1 text-xs font-semibold text-brand-deep">
+                            {ROLE_LABELS[primaryRole]}
                         </p>
-                        <h1 className="text-2xl font-bold tracking-tight">
-                            {firstName}
-                        </h1>
                     </div>
-                    <p className="inline-flex w-fit items-center rounded-full border border-brand-green/25 bg-brand-lime/10 px-3 py-1 text-xs font-semibold text-brand-deep">
-                        {ROLE_LABELS[primaryRole]}
-                    </p>
-                </div>
+                ) : (
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight">
+                            Maayong adlaw, {firstName}!{' '}
+                            <span aria-hidden="true">👋</span>
+                        </h1>
+                        <p className="mt-1 text-base text-muted-foreground">
+                            What can we help you with today?
+                        </p>
+                    </div>
+                )}
                 {auth.user.is_staff ? (
                     <StaffDashboard
                         queues={queues}

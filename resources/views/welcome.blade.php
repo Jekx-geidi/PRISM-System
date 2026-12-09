@@ -64,20 +64,7 @@
                 </div>
                 <div class="relative mx-auto w-full max-w-sm">
                     <div aria-hidden="true" class="absolute -inset-6 rounded-full bg-emerald-200/60 blur-3xl"></div>
-                    <div class="relative rounded-[2rem] border-[7px] border-[#052e16] bg-white p-3 shadow-xl">
-                        <div class="flex items-center justify-between border-b pb-2 text-[10px] font-semibold text-[#052e16]"><span>Paknaan PRISMS</span><x-lucide-bell class="size-3" aria-hidden="true" /></div>
-                        <div class="mt-3 rounded-xl bg-brand-green p-4 text-white"><p class="text-[10px] font-bold tracking-wide uppercase text-lime-200">Maayong adlaw!</p><p class="mt-2 text-lg font-extrabold">Your barangay, at your fingertips.</p></div>
-                        <p class="mt-3 text-xs font-semibold">Barangay Services</p>
-                        <div class="mt-2 grid grid-cols-3 gap-1.5 text-center text-[10px] font-medium text-[#052e16]">
-                            @foreach ([['file-text', 'Clearance'], ['house', 'Residency'], ['hand-heart', 'Indigency'], ['id-card', 'Barangay ID'], ['shield', 'Blotter'], ['grid-2x2', 'More']] as [$icon, $label])
-                                <span class="grid min-h-14 place-items-center rounded-lg bg-[#f0f7f0] px-1"><x-dynamic-component :component="'lucide-'.$icon" class="size-4 text-brand-green" aria-hidden="true" />{{ $label }}</span>
-                            @endforeach
-                        </div>
-                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-green-100 px-3 py-2 text-xs font-semibold text-brand-green"><x-lucide-sparkles class="size-4" aria-hidden="true" /> Ask PRISMS AI</div>
-                        <img src="/images/community-cleanup.jpg" alt="Community cleanup volunteers" class="mt-3 h-24 w-full rounded-xl object-cover" loading="lazy">
-                        <p class="mt-2 text-xs font-semibold">Community imagery</p>
-                        <div class="mt-3 grid grid-cols-5 border-t pt-2 text-center text-brand-green"><x-lucide-house class="mx-auto size-3" aria-hidden="true" /><x-lucide-calendar-days class="mx-auto size-3" aria-hidden="true" /><x-lucide-megaphone class="mx-auto size-3" aria-hidden="true" /><x-lucide-bot class="mx-auto size-3" aria-hidden="true" /><x-lucide-user-round class="mx-auto size-3" aria-hidden="true" /></div>
-                    </div>
+                    <img src="/images/resident-portal-preview.png" alt="Paknaan PRISMS Resident Homepage shown on an iPhone" width="724" height="1536" class="relative mx-auto h-auto w-full drop-shadow-2xl" fetchpriority="high">
                 </div>
             </div>
         </section>
