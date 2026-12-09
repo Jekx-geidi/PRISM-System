@@ -6,6 +6,7 @@ import {
     FilePlus2,
     FileText,
     Hourglass,
+    Search,
     ShieldCheck,
     Stamp,
     UserRound,
@@ -121,14 +122,14 @@ function ActionTile({
     return (
         <Link
             href={href}
-            className="grid min-h-28 tap content-start gap-3 rounded-2xl border bg-card p-4 shadow-xs hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="grid min-h-20 tap content-center gap-1 rounded-xl border bg-card p-3 text-center shadow-xs hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-                <Icon aria-hidden="true" className="size-5" />
+            <span className="mx-auto grid size-9 place-items-center rounded-xl bg-accent text-brand-green">
+                <Icon aria-hidden="true" className="size-4" />
             </span>
             <span>
-                <span className="block font-semibold">{label}</span>
-                <span className="block text-xs text-muted-foreground">
+                <span className="block text-xs font-semibold">{label}</span>
+                <span className="block text-[10px] text-muted-foreground">
                     {hint}
                 </span>
             </span>
@@ -183,19 +184,63 @@ function ResidentDashboard({
         <>
             {resident && <VerificationCard resident={resident} />}
 
-            <Section id="quick-heading" title="What do you need?">
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <Link
+                href="/services"
+                className="flex h-11 items-center gap-2 rounded-xl bg-emerald-950/6 px-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+                <Search
+                    aria-hidden="true"
+                    className="size-4 text-brand-green"
+                />
+                Search barangay services…
+            </Link>
+
+            <section className="grid min-h-36 content-end overflow-hidden rounded-2xl bg-brand-deep p-4 text-white shadow-sm">
+                <p className="text-xs font-semibold tracking-wide text-brand-lime uppercase">
+                    Serbisyo para sa tanan
+                </p>
+                <h2 className="mt-1 max-w-56 text-xl leading-tight font-bold">
+                    Maayong adlaw, Ka Paknaan!
+                </h2>
+                <p className="mt-1 max-w-64 text-xs text-white/75">
+                    Your barangay services, now at your fingertips.
+                </p>
+                <span className="mt-4 inline-flex w-fit rounded-full bg-white px-5 py-2 text-xs font-semibold text-brand-deep">
+                    Explore services
+                </span>
+            </section>
+
+            <Section id="services-heading" title="Barangay Services">
+                <div className="grid grid-cols-4 gap-2">
                     <ActionTile
                         href="/services"
                         icon={FilePlus2}
-                        label="Request"
-                        hint="Certificates and services"
+                        label="Clearance"
+                        hint="Request"
+                    />
+                    <ActionTile
+                        href="/services"
+                        icon={FileText}
+                        label="Residency"
+                        hint="Request"
+                    />
+                    <ActionTile
+                        href="/services"
+                        icon={ShieldCheck}
+                        label="Indigency"
+                        hint="Request"
+                    />
+                    <ActionTile
+                        href="/services"
+                        icon={UserRound}
+                        label="Barangay ID"
+                        hint="Request"
                     />
                     <ActionTile
                         href="/certificates"
                         icon={FileText}
                         label="My requests"
-                        hint="Status and downloads"
+                        hint="Track status"
                     />
                     <ActionTile
                         href="/notifications"
@@ -207,7 +252,30 @@ function ResidentDashboard({
                         href="/profile"
                         icon={UserRound}
                         label="Profile"
-                        hint="Your registry record"
+                        hint="My details"
+                    />
+                    <ActionTile
+                        href="/services"
+                        icon={ChevronRight}
+                        label="More services"
+                        hint="View all"
+                    />
+                </div>
+            </Section>
+
+            <Section id="quick-heading" title="Quick actions">
+                <div className="grid grid-cols-2 gap-3">
+                    <ActionTile
+                        href="/certificates"
+                        icon={FilePlus2}
+                        label="Request a certificate"
+                        hint="Start an online request"
+                    />
+                    <ActionTile
+                        href="/notifications"
+                        icon={Bell}
+                        label="My updates"
+                        hint="See request progress"
                     />
                 </div>
             </Section>
@@ -253,6 +321,12 @@ function ResidentDashboard({
                         ))}
                     </ul>
                 )}
+            </Section>
+
+            <Section id="announcements-heading" title="Barangay Announcements">
+                <div className="rounded-xl border border-dashed bg-card p-4 text-sm text-muted-foreground">
+                    No announcements have been published yet.
+                </div>
             </Section>
         </>
     );
@@ -371,19 +445,20 @@ export default function Home({
     return (
         <>
             <Head title="Home" />
-            <div className="bg-brand-ink pb-10 text-white">
-                <div className="mx-auto grid max-w-3xl gap-1 px-4 pt-4">
-                    <p className="text-sm text-white/70">{greeting()},</p>
-                    <h1 className="text-2xl font-bold tracking-tight">
-                        {firstName}
-                    </h1>
-                    <p className="mt-1 inline-flex w-fit items-center rounded-full bg-brand-lime/15 px-3 py-1 text-xs font-semibold text-brand-lime">
+            <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-6 lg:px-7 lg:py-7">
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b pb-5">
+                    <div className="grid gap-1">
+                        <p className="text-sm text-muted-foreground">
+                            {greeting()},
+                        </p>
+                        <h1 className="text-2xl font-bold tracking-tight">
+                            {firstName}
+                        </h1>
+                    </div>
+                    <p className="inline-flex w-fit items-center rounded-full border border-brand-green/25 bg-brand-lime/10 px-3 py-1 text-xs font-semibold text-brand-deep">
                         {ROLE_LABELS[primaryRole]}
                     </p>
                 </div>
-            </div>
-
-            <div className="mx-auto -mt-6 grid w-full max-w-3xl gap-6 rounded-t-3xl bg-slate-50 px-4 pt-6 dark:bg-background">
                 {auth.user.is_staff ? (
                     <StaffDashboard
                         queues={queues}
