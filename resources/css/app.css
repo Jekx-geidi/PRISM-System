@@ -33,7 +33,7 @@
     --color-brand-yellow: #facc15;
 
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Nunito Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
@@ -163,6 +163,10 @@
 
     body {
         @apply bg-background text-foreground;
+        font-optical-sizing: auto;
+        font-variation-settings:
+            'wdth' 100,
+            'YTLC' 500;
     }
 }
 
