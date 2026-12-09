@@ -1,32 +1,33 @@
-<x-layouts.auth title="Log in" heading="Welcome back" description="Log in to request certificates and track your requests.">
-    <form method="POST" action="{{ route('login.store') }}" class="grid gap-5">
+<x-layouts.auth title="Sign in" heading="Welcome back" description="Sign in to your PRISMS account.">
+    <form method="POST" action="{{ route('login.store') }}" class="grid gap-5" data-validate novalidate>
         @csrf
         <div class="grid gap-2">
-            <x-label for="email">Email address</x-label>
-            <x-input name="email" type="email" required autofocus autocomplete="email" inputmode="email" placeholder="juan@example.com" />
+            <x-label for="email" required>Email address</x-label>
+            <x-input name="email" type="email" required autofocus autocomplete="email" inputmode="email" placeholder="juan@example.com"
+                     data-error-required="Enter your email address." data-error-type="Enter a valid email address, like juan@example.com." />
             <x-input-error for="email" />
         </div>
 
         <div class="grid gap-2">
-            <div class="flex items-center">
-                <x-label for="password">Password</x-label>
+            <div class="flex items-center justify-between gap-3">
+                <x-label for="password" required>Password</x-label>
                 @if ($canResetPassword)
-                    <x-text-link href="{{ route('password.request') }}" class="ml-auto text-sm">Forgot password?</x-text-link>
+                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-[#166534] underline-offset-4 hover:underline dark:text-brand-lime">Forgot password?</a>
                 @endif
             </div>
-            <x-password-input name="password" required autocomplete="current-password" />
+            <x-password-input name="password" required autocomplete="current-password" data-error-required="Enter your password." />
             <x-input-error for="password" />
         </div>
 
         <div class="flex min-h-11 items-center gap-3">
             <x-checkbox name="remember" />
-            <x-label for="remember">Keep me logged in on this device</x-label>
+            <x-label for="remember" class="font-normal">Keep me signed in on this device</x-label>
         </div>
 
-        <x-button class="h-12 w-full text-base" data-test="login-button">Log in</x-button>
+        <x-button class="h-12 w-full rounded-[10px] bg-[#166534] text-base font-semibold text-white hover:bg-[#14532d]" data-test="login-button">Sign in</x-button>
 
-        <p class="text-center text-sm text-muted-foreground">
-            New to PRISM? <x-text-link href="{{ route('register') }}">Create an account</x-text-link>
+        <p class="text-center text-sm text-[#64748B] dark:text-muted-foreground">
+            New to PRISMS? <a href="{{ route('register') }}" class="font-semibold text-[#166534] underline-offset-4 hover:underline dark:text-brand-lime">Create an account</a>
         </p>
     </form>
 </x-layouts.auth>

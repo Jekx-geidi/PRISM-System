@@ -4,6 +4,7 @@ import { initSteppers } from './stepper';
 function render(step = '1') {
     document.body.innerHTML = `
         <form data-stepper data-step="${step}" novalidate>
+            <ol><li data-stepper-dot="1"><span data-step-status></span></li><li data-stepper-dot="2"><span data-step-status></span></li><li data-stepper-dot="3"><span data-step-status></span></li></ol>
             <fieldset data-step-panel="1"><input id="a" name="a" required><button type="button" data-step-next hidden>Next</button></fieldset>
             <fieldset data-step-panel="2"><input id="b" name="b" required><button type="button" data-step-back hidden>Back</button><button type="button" data-step-next hidden>Next</button></fieldset>
             <fieldset data-step-panel="3"><input id="c" name="c"><button type="submit">Create</button></fieldset>
@@ -62,5 +63,37 @@ describe('stepper', () => {
     it('opens on the step the server chose after a validation error', () => {
         render('2');
         expect(visible()).toEqual(['2']);
+    });
+
+    it('marks earlier steps complete and announces the current one', () => {
+        render();
+        document.getElementById('a').value = 'Juan';
+        document
+            .querySelector('[data-step-panel="1"] [data-step-next]')
+            .click();
+
+        const dots = [...document.querySelectorAll('[data-stepper-dot]')];
+        expect(dots.map((d) => d.dataset.state)).toEqual([
+            'complete',
+            'current',
+            'upcoming',
+        ]);
+        expect(dots[1].getAttribute('aria-current')).toBe('step');
+        expect(dots[0].querySelector('[data-step-status]').textContent).toBe(
+            '(completed)',
+        );
+    });
+
+    it('keeps what was typed when going back', () => {
+        render();
+        document.getElementById('a').value = 'Juan';
+        document
+            .querySelector('[data-step-panel="1"] [data-step-next]')
+            .click();
+        document
+            .querySelector('[data-step-panel="2"] [data-step-back]')
+            .click();
+
+        expect(document.getElementById('a').value).toBe('Juan');
     });
 });

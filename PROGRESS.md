@@ -137,3 +137,20 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 ## M1 exit gate: MET locally (R01/R02/R09/R10 automated tests passing). Real-device and UAT items NOT RUN.
 
 ### Next: M2 — certificates, PDF, public verification, notifications (R03/R11/R12).
+
+## 2026-12-09 — Auth redesign (PRISMS brief) and Paknaan zones
+
+### Changes
+- Login and registration redesigned in Blade per the "PRISMS Authentication UI/UX Redesign" brief: 45/55 desktop split with brand panel, single column on mobile, "Welcome back" sign-in, numbered 3-step indicator, inline validation (`resources/js/modules/validation.js`), required markers, data kept between steps, compact residency-verification notice. Auth logic, routes, rules and schema unchanged.
+- Registration sitio list replaced with the 25 Paknaan zones supplied by the project owner (`config/prism.php`). Field label now "Zone (sitio)"; stored column is still `sitio`.
+
+### Commands and results
+- `vendor/bin/pint --test` → passed. `vendor/bin/phpstan analyse` → 0 errors.
+- `php artisan test` → 230 passed, 789 assertions.
+- `npx vp check` → passed after `vp check --fix` (formatting). `npx tsc --noEmit` → 0 errors. `npx vp test run` → 45 passed.
+- `npx playwright test` first run → **9 failed**: the label's sr-only "(required)" polluted accessible names (removed; inputs carry `required`), and `getByLabel` matched the aria-hidden "*" (switched to `getByRole` by accessible name). Cache test raced the logout redirect (now waits for navigation). Rerun → 11 passed.
+
+### Open items
+- The zone list has 25 names although the message said 24; confirm against the barangay secretary's official list.
+- Middle name and suffix not added: no columns, and a schema change needs approval.
+- Booking and reporting appear in brand-panel copy with a pilot caveat; those features are not built yet.

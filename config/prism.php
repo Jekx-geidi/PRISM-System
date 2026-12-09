@@ -11,14 +11,35 @@ return [
     // PRD: display timezone. Storage is always UTC.
     'display_timezone' => 'Asia/Manila',
 
-    // Sitios of Barangay Paknaan offered at registration. PLACEHOLDERS: replace with the official
-    // list from the barangay secretary before any pilot (see PROGRESS.md open decisions).
+    // Zones (sitios) of Barangay Paknaan offered at registration, named after farm produce.
+    // Supplied by the project owner on 2026-12-09; confirm against the barangay secretary's
+    // official list before the pilot. Registration rejects any value not listed here.
     'sitios' => [
-        'Sitio 1 (placeholder)',
-        'Sitio 2 (placeholder)',
-        'Sitio 3 (placeholder)',
-        'Sitio 4 (placeholder)',
-        'Sitio 5 (placeholder)',
+        'Zone Mongos',
+        'Zone Okra',
+        'Zone Sikwa',
+        'Zone Kalabasa',
+        'Zone Patatas',
+        'Zone Gabi',
+        'Zone Kamunggay',
+        'Zone Paliya',
+        'Zone Carrots',
+        'Zone Agbate',
+        'Zone Repolyo',
+        'Zone Pechay',
+        'Zone Ube',
+        'Zone Luy-a',
+        'Zone Camote',
+        'Zone Tamatis',
+        'Zone Tangkong',
+        'Zone Camanse',
+        'Zone Sibuyas',
+        'Zone Sili',
+        'Zone Talong',
+        'Zone Batong',
+        'Zone Sayote',
+        'Zone Ahos',
+        'Zone Ganghaan',
     ],
 
     // Password for synthetic demo accounts created by DatabaseSeeder (never production).

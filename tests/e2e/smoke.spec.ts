@@ -9,7 +9,7 @@ test.describe('login page at 360px', () => {
     test('shows labelled email and password fields', async ({ page }) => {
         await expect(page.getByLabel('Email address')).toBeVisible();
         await expect(
-            page.getByLabel('Password', { exact: true }),
+            page.getByRole('textbox', { name: 'Password', exact: true }),
         ).toBeVisible();
     });
 

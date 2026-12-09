@@ -122,6 +122,8 @@ test.describe('resident shell (R09)', () => {
 
         await page.goto('/more');
         await page.getByRole('button', { name: 'Log out' }).click();
+        await page.waitForURL((url) => url.pathname !== '/more');
+        await page.waitForLoadState('load');
 
         expect((await cachedUrls()).filter((p) => !isPublic(p))).toEqual([]);
 

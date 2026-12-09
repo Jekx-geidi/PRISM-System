@@ -1,7 +1,9 @@
+import { validateFields } from './validation';
+
 /**
  * Multi-step form: <form data-stepper data-step="1"> with <fieldset data-step-panel="n">.
  * Without JavaScript every step stays visible and the form still posts in one go.
- * "Next" checks the current step's fields with the browser's own validation first.
+ * "Next" validates the current step inline first (validation.js); entries stay in the one form.
  */
 export function initSteppers(doc = document) {
     doc.querySelectorAll('form[data-stepper]').forEach((form) => {
@@ -12,7 +14,6 @@ export function initSteppers(doc = document) {
             last,
         );
 
-        form.noValidate = false;
         form.querySelectorAll(
             '[data-step-next], [data-step-back], [data-step-nav]',
         ).forEach((el) => {
@@ -27,15 +28,18 @@ export function initSteppers(doc = document) {
             });
             form.querySelectorAll('[data-stepper-dot]').forEach((dot) => {
                 const n = Number(dot.dataset.stepperDot);
-                dot.querySelector('span')?.classList.toggle(
-                    'bg-primary',
-                    n <= step,
-                );
-                dot.querySelector('span')?.classList.toggle(
-                    'bg-muted',
-                    n > step,
-                );
-                if (n === step) {
+                const state =
+                    n < step ? 'complete' : n === step ? 'current' : 'upcoming';
+                dot.dataset.state = state;
+                const status = dot.querySelector('[data-step-status]');
+                if (status) {
+                    status.textContent = {
+                        complete: '(completed)',
+                        current: '(current step)',
+                        upcoming: '',
+                    }[state];
+                }
+                if (state === 'current') {
                     dot.setAttribute('aria-current', 'step');
                 } else {
                     dot.removeAttribute('aria-current');
@@ -51,20 +55,17 @@ export function initSteppers(doc = document) {
             }
         };
 
-        const stepIsValid = (step) => {
-            const fields = [
-                ...panels[step - 1].querySelectorAll('input, select, textarea'),
-            ];
-            const invalid = fields.find((field) => !field.checkValidity());
+        const stepIsValid = (step) =>
+            validateFields([
+                ...panels[step - 1].querySelectorAll(
+                    'input:not([type=hidden]), select, textarea',
+                ),
+            ]);
 
-            if (invalid) {
-                invalid.reportValidity();
-
-                return false;
-            }
-
-            return true;
-        };
+        // validation.js asks for a step when an invalid field sits on a hidden one.
+        form.addEventListener('stepper:show', (event) =>
+            show(event.detail, false),
+        );
 
         form.addEventListener('click', (event) => {
             const target =

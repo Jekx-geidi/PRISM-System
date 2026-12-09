@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>{{ $title ? $title.' · PRISM' : 'PRISM' }}</title>
+<title>{{ $title ? $title.' · PRISMS' : 'PRISMS' }}</title>
 
 {{-- Apply the saved appearance before paint to avoid a flash. --}}
 <script>

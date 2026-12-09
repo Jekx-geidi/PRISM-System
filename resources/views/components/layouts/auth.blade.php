@@ -1,37 +1,93 @@
 @props(['title' => null, 'heading' => null, 'description' => null])
+{{--
+    Shared login / registration shell (PRISMS auth redesign).
+    Desktop: forest-green brand panel (~45%) + form (~55%). Mobile: compact logo, single column.
+--}}
+@php
+    $benefits = [
+        ['calendar-check', 'Book barangay services', 'Schedule your visit to the barangay hall.'],
+        ['megaphone', 'Report community concerns', 'Reach the committee that handles it.'],
+        ['newspaper', 'Get barangay announcements', 'Advisories, activities and updates in one place.'],
+    ];
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     @include('partials.head', ['title' => $title ?? $heading])
 </head>
-<body class="font-sans antialiased">
-<div class="flex min-h-svh flex-col bg-brand-ink md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-    <header class="relative overflow-hidden px-6 pt-10 pb-16 text-white standalone:pt-[calc(2.5rem+env(safe-area-inset-top))] md:flex md:flex-col md:justify-center md:p-12">
-        <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-brand-green/30 blur-3xl md:top-1/4 md:size-[32rem]"></div>
-        <a href="/" class="tap relative mx-auto flex w-fit items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none md:mx-0 md:flex-col md:items-start md:gap-6">
-            <span class="md:hidden"><x-brand-mark :size="56" /></span>
-            <span class="hidden md:block"><x-brand-mark :size="120" /></span>
+<body class="bg-white font-sans text-[#111827] antialiased dark:bg-background dark:text-foreground">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-[#111827]">Skip to form</a>
+<x-offline-banner />
+
+<div class="min-h-svh lg:grid lg:grid-cols-[45fr_55fr]">
+    {{-- Brand panel: desktop only. --}}
+    <aside class="relative hidden overflow-hidden bg-[#052E16] text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-14">
+        <a href="/" class="flex w-fit items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-[#84CC16] focus-visible:outline-none">
+            <x-brand-mark :size="44" />
             <span class="grid leading-tight">
-                <span class="text-2xl font-extrabold tracking-tight md:text-5xl">PRISM</span>
-                <span class="text-sm font-medium text-brand-lime md:mt-2 md:text-lg">Barangay Paknaan</span>
+                <span class="text-lg font-extrabold tracking-tight">PRISMS</span>
+                <span class="text-xs text-white/70">Barangay Paknaan, Mandaue City</span>
             </span>
         </a>
-        <p class="relative mt-6 hidden max-w-sm text-lg text-white/75 md:block">
-            Request certificates, follow every step and get notified, from any phone or computer.
-        </p>
-    </header>
 
-    <main id="main" class="relative -mt-8 flex-1 rounded-t-3xl bg-background px-6 pt-8 pb-10 standalone:pb-[calc(2.5rem+env(safe-area-inset-bottom))] md:mt-0 md:flex md:items-center md:rounded-none md:rounded-l-3xl md:px-12">
-        <div class="mx-auto grid w-full max-w-sm gap-6 standalone:motion-safe:animate-page-in">
-            <div class="grid gap-1">
-                <h1 class="text-2xl font-bold tracking-tight">{{ $heading }}</h1>
+        <div class="grid gap-8 py-10">
+            <div class="grid gap-3">
+                <p class="text-sm font-semibold tracking-wide text-[#84CC16] uppercase">Paknaan PRISMS</p>
+                <p class="max-w-md text-4xl leading-tight font-bold tracking-tight xl:text-5xl">Your barangay, closer to you.</p>
+            </div>
+            <ul class="grid max-w-md gap-4">
+                @foreach ($benefits as [$icon, $label, $text])
+                    <li class="flex items-start gap-3">
+                        <span class="grid size-10 shrink-0 place-items-center rounded-[10px] bg-white/10 text-[#84CC16]">
+                            <x-dynamic-component :component="'lucide-'.$icon" class="size-5" aria-hidden="true" />
+                        </span>
+                        <span>
+                            <span class="block font-semibold">{{ $label }}</span>
+                            <span class="block text-sm text-white/70">{{ $text }}</span>
+                        </span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+
+        <figure class="relative overflow-hidden rounded-xl">
+            <img src="/images/community-assembly.jpg" alt="Residents attending a community assembly" class="aspect-[16/7] w-full object-cover">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#052E16]/90 to-transparent px-4 pt-8 pb-3 text-xs text-white/85">
+                Built for Barangay Paknaan residents. Some services open in stages during the pilot.
+            </figcaption>
+        </figure>
+    </aside>
+
+    {{-- Form column --}}
+    <main id="main" class="flex min-h-svh flex-col bg-white px-5 pt-5 pb-8 sm:px-8 dark:bg-background lg:min-h-0 lg:px-12 standalone:pt-[calc(1.25rem+env(safe-area-inset-top))] standalone:pb-[calc(2rem+env(safe-area-inset-bottom))]">
+        <div class="flex items-center justify-between gap-4">
+            <a href="/" class="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-medium text-[#64748B] hover:text-[#166534] focus-visible:ring-2 focus-visible:ring-[#166534] focus-visible:outline-none dark:text-muted-foreground dark:hover:text-brand-lime">
+                <x-lucide-arrow-left class="size-4" aria-hidden="true" /> Back to Home
+            </a>
+            <x-theme-toggle class="size-11 rounded-full text-xl text-[#64748B] hover:bg-[#F5F8F5] focus-visible:ring-[#166534] dark:text-muted-foreground dark:hover:bg-accent" />
+        </div>
+
+        <div class="mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center gap-6 py-6 standalone:motion-safe:animate-page-in">
+            {{-- Compact logo: mobile and tablet only. --}}
+            <a href="/" class="flex w-fit items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-[#166534] focus-visible:outline-none lg:hidden">
+                <x-brand-mark :size="36" />
+                <span class="grid leading-tight">
+                    <span class="text-base font-extrabold tracking-tight">PRISMS</span>
+                    <span class="text-[11px] text-[#64748B] dark:text-muted-foreground">Barangay Paknaan</span>
+                </span>
+            </a>
+
+            <div class="grid gap-1.5">
+                <h1 class="text-[1.75rem] leading-tight font-bold tracking-tight">{{ $heading }}</h1>
                 @if ($description)
-                    <p class="text-muted-foreground">{{ $description }}</p>
+                    <p class="text-[#64748B] dark:text-muted-foreground">{{ $description }}</p>
                 @endif
             </div>
+
             @if (session('status'))
-                <p role="status" class="rounded-xl bg-accent p-3 text-sm font-medium text-accent-foreground">{{ session('status') }}</p>
+                <p role="status" class="rounded-[10px] bg-[#F5F8F5] p-3 text-sm font-medium text-[#166534] dark:bg-accent dark:text-accent-foreground">{{ session('status') }}</p>
             @endif
+
             {{ $slot }}
         </div>
     </main>
