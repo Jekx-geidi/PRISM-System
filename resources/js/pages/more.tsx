@@ -1,10 +1,8 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import Heading from '@/components/heading';
 import InstallAppButton from '@/components/install-app-button';
-import { Button } from '@/components/ui/button';
-import { clearAppCaches } from '@/lib/pwa';
-import { logout } from '@/routes';
+import LogoutButton from '@/components/logout-button';
 
 type Entry = { label: string; href: string };
 
@@ -28,25 +26,6 @@ export default function More() {
         entries.unshift({ label: 'Accounts', href: '/admin/users' });
     }
 
-    // Full-page form post: logout lands on the Blade welcome page, which Inertia cannot render.
-    const signOut = async () => {
-        await clearAppCaches();
-        router.flushAll();
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = logout.url();
-        const token = document.createElement('input');
-        token.type = 'hidden';
-        token.name = '_token';
-        token.value =
-            document
-                .querySelector('meta[name="csrf-token"]')
-                ?.getAttribute('content') ?? '';
-        form.append(token);
-        document.body.append(form);
-        form.submit();
-    };
-
     return (
         <>
             <Head title="More" />
@@ -69,14 +48,7 @@ export default function More() {
                     ))}
                 </ul>
                 <InstallAppButton />
-                <Button
-                    type="button"
-                    variant="outline"
-                    className="h-12"
-                    onClick={() => void signOut()}
-                >
-                    Log out
-                </Button>
+                <LogoutButton />
             </div>
         </>
     );

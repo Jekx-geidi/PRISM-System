@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import EmptyState from '@/components/empty-state';
 import Heading from '@/components/heading';
+import LogoutButton from '@/components/logout-button';
 import StatusBadge from '@/components/status-badge';
 
 type Props = {
@@ -69,6 +70,7 @@ export default function ProfileShow({ resident }: Props) {
                         </section>
                     </>
                 )}
+                <LogoutButton />
             </div>
         </>
     );

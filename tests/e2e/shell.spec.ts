@@ -130,6 +130,19 @@ test.describe('resident shell (R09)', () => {
     });
 });
 
+test.describe('resident profile', () => {
+    test('residents can log out from their profile', async ({ page }) => {
+        await login(page, 'resident.verified@prism.test');
+        await page.goto('/profile');
+
+        await page.getByRole('button', { name: 'Log out' }).click();
+        await expect(page).toHaveURL(/\/$/);
+
+        await page.goto('/profile');
+        await expect(page).toHaveURL(/\/login$/);
+    });
+});
+
 test.describe('staff', () => {
     test('secretary without two-factor is sent to security settings', async ({
         page,
