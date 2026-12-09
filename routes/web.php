@@ -15,7 +15,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('profile', [MyProfileController::class, 'show'])->name('profile.show');
 
     // Staff registry. List/create pages are role-gated (403); object routes use policies (404).
-    Route::prefix('staff')->name('staff.')->group(function () {
+    Route::prefix('staff')->name('staff.')->middleware('staff.mfa')->group(function () {
         Route::middleware('role:secretary')->group(function () {
             Route::get('residents', [ResidentController::class, 'index'])->name('residents.index');
             Route::get('residents/create', [ResidentController::class, 'create'])->name('residents.create');
@@ -31,7 +31,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('residents/{resident}/link', [ResidencyDecisionController::class, 'link'])->name('residents.link');
     });
 
-    Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+    Route::prefix('admin')->name('admin.')->middleware(['role:admin', 'staff.mfa'])->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::post('users', [UserController::class, 'store'])->name('users.store');
         Route::patch('users/{user}', [UserController::class, 'update'])->name('users.update');

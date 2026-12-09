@@ -4,6 +4,7 @@ use App\Http\Middleware\AssignCorrelationId;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\HandleAppearance;
+use App\Http\Middleware\RequireStaffTwoFactor;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
+            'staff.mfa' => RequireStaffTwoFactor::class,
         ]);
 
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);

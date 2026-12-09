@@ -1,6 +1,7 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import { useRef } from 'react';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
+import AlertError from '@/components/alert-error';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -19,12 +20,22 @@ type Props = {
 export default function Security(props: Props) {
     const passwordInput = useRef<HTMLInputElement>(null);
     const currentPasswordInput = useRef<HTMLInputElement>(null);
+    const twoFactorRequired = usePage().props.errors?.two_factor;
 
     return (
         <>
             <Head title="Security settings" />
 
             <h1 className="sr-only">Security settings</h1>
+
+            {twoFactorRequired && (
+                <div className="mb-6" role="alert">
+                    <AlertError
+                        title="Two-factor authentication required"
+                        errors={[twoFactorRequired]}
+                    />
+                </div>
+            )}
 
             <div className="space-y-6">
                 <Heading
