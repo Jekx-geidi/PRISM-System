@@ -68,9 +68,9 @@
                     </div>
                     <p class="mt-5 inline-flex items-center gap-2 text-sm text-white/75"><x-lucide-smartphone class="size-4 text-lime-300" aria-hidden="true" /> Accessible on any device. No app download required.</p>
                 </div>
-                <div class="relative mx-auto w-full max-w-sm">
-                    <div aria-hidden="true" class="absolute -inset-6 rounded-full bg-emerald-300/25 blur-3xl"></div>
-                    <img src="/images/resident-portal-preview.png" alt="Paknaan PRISMS Resident Homepage shown on an iPhone" width="724" height="1536" class="relative mx-auto h-auto w-full drop-shadow-2xl" fetchpriority="high">
+                <div class="relative mx-auto w-full max-w-[210px] sm:max-w-[230px] lg:max-w-[250px]">
+                    <div aria-hidden="true" class="absolute -inset-5 rounded-full bg-emerald-300/25 blur-3xl"></div>
+                    <img src="/images/resident-portal-preview.png" alt="Paknaan PRISMS Resident Homepage shown on an iPhone" width="724" height="1536" class="relative mx-auto h-auto max-h-[390px] w-auto max-w-full object-contain sm:max-h-[430px] lg:max-h-[470px] drop-shadow-2xl" fetchpriority="high">
                 </div>
             </div>
         </section>
