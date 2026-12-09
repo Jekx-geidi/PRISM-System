@@ -200,7 +200,7 @@
     }
 }
 
-/* Welcome splash (resources/views/welcome.blade.php): logo, then fade to onboarding. */
+/* Installed-app splash (components/public-layout.blade.php): logo, then fade to the landing page. */
 @theme {
     --animate-splash-out: splash-out 1.6s ease-in forwards;
     --animate-splash-logo: splash-logo 900ms cubic-bezier(0.2, 0.8, 0.2, 1);

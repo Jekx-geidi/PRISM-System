@@ -66,6 +66,14 @@ class ShellTest extends TestCase
             ->assertSee('do not enter real personal information');
     }
 
+    public function test_welcome_page_has_an_installed_app_splash(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-splash', false)
+            ->assertSee('standalone:grid', false);
+    }
+
     public function test_welcome_page_sends_signed_in_users_home(): void
     {
         $user = User::factory()->withRole(Role::Resident)->create();
