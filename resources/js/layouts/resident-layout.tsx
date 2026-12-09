@@ -143,13 +143,7 @@ export default function ResidentLayout({ children }: { children: ReactNode }) {
                         href="/home"
                         className="flex items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none"
                     >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-green p-0.5">
-                            <BrandMark
-                                size={34}
-                                variant="paknaan"
-                                className="size-full"
-                            />
-                        </span>
+                        <BrandMark size={34} />
                         <span className="grid leading-tight">
                             <span className="text-sm font-extrabold tracking-tight">
                                 Paknaan PRISMS

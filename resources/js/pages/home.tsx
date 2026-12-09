@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import EmptyState from '@/components/empty-state';
+import BrandMark from '@/components/brand-mark';
 import StatusBadge from '@/components/status-badge';
 import { formatDate } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
@@ -233,6 +234,13 @@ function ResidentDashboard({
                     className="absolute inset-0 h-full w-full object-cover opacity-45"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-brand-deep via-brand-deep/80 to-brand-deep/15" />
+                <span className="absolute right-5 bottom-4 grid size-28 place-items-center rounded-full border-4 border-emerald-500/90 bg-brand-deep/35 p-1 shadow-lg sm:right-8 sm:size-32">
+                    <BrandMark
+                        size={120}
+                        variant="paknaan"
+                        className="size-full"
+                    />
+                </span>
                 <div className="relative">
                     <p className="text-xs font-semibold tracking-wide text-brand-lime uppercase">
                         Serbisyo para sa tanan
