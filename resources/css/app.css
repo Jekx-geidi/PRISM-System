@@ -199,3 +199,28 @@
         -webkit-user-select: none;
     }
 }
+
+/* Welcome splash (resources/views/welcome.blade.php): logo, then fade to onboarding. */
+@theme {
+    --animate-splash-out: splash-out 1.6s ease-in forwards;
+    --animate-splash-logo: splash-logo 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    @keyframes splash-out {
+        0%,
+        70% {
+            opacity: 1;
+            visibility: visible;
+        }
+        100% {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
+    @keyframes splash-logo {
+        from {
+            opacity: 0;
+            transform: scale(0.92);
+        }
+    }
+}

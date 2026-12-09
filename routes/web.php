@@ -15,7 +15,7 @@ use App\Http\Controllers\Staff\WorkController;
 use App\Http\Controllers\VerifyCertificateController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::view('/', 'welcome')->name('home');
 
 // PRD R11: public certificate verification. Token is 32 random bytes, base64url (43 chars).
 Route::get('verify/{token}', [VerifyCertificateController::class, 'show'])

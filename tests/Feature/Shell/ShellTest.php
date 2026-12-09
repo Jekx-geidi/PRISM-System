@@ -48,10 +48,32 @@ class ShellTest extends TestCase
                 ->where('auth.user.is_staff', true));
     }
 
-    public function test_guest_shared_auth_is_empty(): void
+    public function test_guest_pages_render_without_app_navigation(): void
     {
         $this->get(route('login'))
-            ->assertInertia(fn (AssertableInertia $page) => $page->where('auth.user', null));
+            ->assertOk()
+            ->assertViewIs('auth.login')
+            ->assertDontSee('aria-label="Main"', false);
+    }
+
+    public function test_welcome_page_offers_login_and_registration_to_guests(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertViewIs('welcome')
+            ->assertSee(route('login'))
+            ->assertSee(route('register'))
+            ->assertSee('do not enter real personal information');
+    }
+
+    public function test_welcome_page_sends_signed_in_users_home(): void
+    {
+        $user = User::factory()->withRole(Role::Resident)->create();
+
+        $this->actingAs($user)->get('/')
+            ->assertOk()
+            ->assertSee('Go to Home')
+            ->assertDontSee('Create an account');
     }
 
     public function test_after_login_users_land_on_home(): void

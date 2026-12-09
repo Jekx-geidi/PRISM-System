@@ -28,10 +28,23 @@ export default function More() {
         entries.unshift({ label: 'Accounts', href: '/admin/users' });
     }
 
+    // Full-page form post: logout lands on the Blade welcome page, which Inertia cannot render.
     const signOut = async () => {
         await clearAppCaches();
         router.flushAll();
-        router.post(logout.url());
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = logout.url();
+        const token = document.createElement('input');
+        token.type = 'hidden';
+        token.name = '_token';
+        token.value =
+            document
+                .querySelector('meta[name="csrf-token"]')
+                ?.getAttribute('content') ?? '';
+        form.append(token);
+        document.body.append(form);
+        form.submit();
     };
 
     return (

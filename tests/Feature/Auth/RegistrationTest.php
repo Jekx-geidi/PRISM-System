@@ -7,7 +7,6 @@ use App\Models\AuditEvent;
 use App\Models\Resident;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
@@ -49,9 +48,12 @@ class RegistrationTest extends TestCase
     {
         $this->get(route('register'))
             ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('auth/register')
-                ->where('sitios', config('prism.sitios')));
+            ->assertViewIs('auth.register')
+            ->assertViewHas('sitios', config('prism.sitios'))
+            ->assertSee('name="sitio"', false)
+            ->assertSee('name="block"', false)
+            ->assertSee('name="address_detail"', false)
+            ->assertSee(config('prism.sitios')[0]);
     }
 
     public function test_registration_stores_where_the_resident_lives_in_the_barangay(): void

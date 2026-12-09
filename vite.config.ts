@@ -17,7 +17,11 @@ export default defineConfig({
             ? [react({ compiler: true })]
             : [
                   laravel({
-                      input: ['resources/css/app.css', 'resources/js/app.tsx'],
+                      input: [
+                          'resources/css/app.css',
+                          'resources/js/app.tsx',
+                          'resources/js/app.js',
+                      ],
                       refresh: true,
                       fonts: [
                           bunny('Nunito Sans', {
@@ -38,7 +42,7 @@ export default defineConfig({
         alias: {
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
         },
-        include: ['resources/js/**/*.test.{ts,tsx}'],
+        include: ['resources/js/**/*.test.{js,ts,tsx}'],
     },
     server: {
         watch: {
