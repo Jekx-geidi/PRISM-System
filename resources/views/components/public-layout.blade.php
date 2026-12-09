@@ -14,6 +14,10 @@
         .dark #about + section,
         .dark #announcements + section,
         .dark #announcements + section + section { background-color: #0c1710; }
+        .dark #announcements + section h2,
+        .dark #announcements + section + section h2 { color: #f8fafc; }
+        .dark #announcements + section .text-slate-600,
+        .dark #announcements + section + section .text-slate-600 { color: #cbd5d1; }
         .dark #services .bg-white,
         .dark #about .bg-white,
         .dark #announcements .bg-white { background-color: #101b14; }
