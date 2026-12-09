@@ -16,7 +16,7 @@ Exit gate: build and test baseline passing locally.
 | M0-6 | Tooling and scripts | `composer ci:check` = vp check (fmt+lint), tsc, Vitest, build, Pint, Larastan, PHPUnit; `npm run e2e` Playwright smoke at 360px with axe (PHPUnit kept instead of Pest) | DONE |
 | M0-7 | Baseline tests | /up health; tests fail if not on PostgreSQL; auth tests pass with UUIDs; one component a11y test | DONE |
 | M0-8 | CI config | Pipeline with Postgres service, composer audit, npm audit (GitLab CI) | DONE (verified locally in same image; no GitLab remote yet) |
-| M0-9 | Records | docs/adr/0001-stack.md; PROGRESS.md with actual commands/results | TODO |
+| M0-9 | Records | docs/adr/0001-stack-and-tooling.md; PROGRESS.md with actual commands/results | DONE |
 
 ## Decisions (approved by user 2026-12-09: "yes everything")
 - Conflict 1: registration creates pending resident row with given/family name (proposed).

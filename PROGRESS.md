@@ -1,5 +1,5 @@
 # Progress
-Status: M0 in progress. No application code yet.
+Status: M0 complete (2026-12-09), awaiting review before M1. No PRISM domain features yet; Laravel starter kit baseline only.
 Record milestone, commit, commands, actual results, blockers and next steps here. Task list: tasks/plan.md.
 
 ## M0 — Repo bootstrap
@@ -45,3 +45,48 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - Password comes from gitignored `.env` (`${DB_PASSWORD:?}` — compose refuses to start without it). `.env.example` has DB_PASSWORD empty; local `.env` got a random 36-hex value.
 - `docker/postgres/init/01-create-test-database.sh` creates `prism_test` on first init (LF enforced by `.gitattributes`).
 - Actual: `docker compose up -d --wait` → both containers healthy; `psql` → PostgreSQL 18.7; databases `prism`, `prism_test` present; Mailpit UI HTTP 200; `php artisan db:show` → pgsql 18.7, 0 tables.
+
+### 2026-12-09 — M0-5 Adapt kit to contracts (DONE) — commits 93893e4, e19c9a1, d0eecdb, df4a682
+- Tests now run on PostgreSQL `prism_test` (guard test was RED on sqlite/:memory:, then GREEN).
+- UUID primary keys for users and sessions (RED: id `1`, column type not uuid). Kit's profile validation took `?int $userId` — broke email uniqueness with UUIDs (4 kit tests + Larastan caught it); fixed to `?string`.
+- Self-service account deletion removed (route, controller method, form request, UI). Negative test: DELETE /settings/profile → 405, user still exists (RED: was 302).
+- Private disk `serve` disabled (RED: `storage.local` route existed). Session `secure` and `encrypt` default to true; `.env.example` sets `SESSION_SECURE_COOKIE=false` for local HTTP only.
+- App timezone UTC and database queue were already kit defaults.
+- Result: 48/48 PHPUnit, Pint pass, Larastan 0 errors.
+
+### 2026-12-09 — M0-6 Tooling (DONE) — commit 6c87cc1
+- Vitest 5.1.1 (bundled with Vite+), jsdom 31.0.1, @testing-library/react 16.3.3, axe-core 4.14.1, @playwright/test 1.65.2, @axe-core/playwright 4.14.1 (exact pins). Chromium headless shell 159 installed via `npx playwright install chromium`.
+- `npm test` → 3/3 (InputError: message, empty, axe). jsdom cannot evaluate colour contrast (warning printed); contrast is covered by Playwright.
+- `npm run e2e` → 3/3 at 360px (labelled fields, no horizontal scroll, axe WCAG 2.2 A/AA).
+- Mutation checks: uppercasing InputError text fails the component test; removing the email label association fails the e2e label test. **Finding:** axe did not flag the unlinked label (placeholder counts as an accessible name), so explicit label assertions are needed in future UI tests.
+- `composer ci:check` extended to run vp check, tsc, Vitest, build, Pint, Larastan, PHPUnit.
+
+### 2026-12-09 — M0-7 Baseline tests (DONE) — commit 5b25015
+- Added /up health test. Baseline: 49/49 PHPUnit.
+
+### 2026-12-09 — M0-8 GitLab CI (DONE, verified locally only) — commit 96d669b
+- `.gitlab-ci.yml` (`checks`, `audit`); toolchain script verifies Composer installer SHA-384 and Node tarball SHA-256.
+- No GitLab remote exists, so the pipeline has **not run on GitLab**. Instead the same job ran locally: `php:8.4.22-cli-bookworm` + `postgres:18.7-alpine` service (trust auth, alias `postgres`), on a clean `git archive` export.
+- Clean-checkout runs failed three times before passing — each a real defect hidden by local state:
+  1. `tsc`: 35× TS2307 — Wayfinder files are generated/gitignored. Fix: `ci:check` generates them first.
+  2. Vitest startup error — Laravel Vite plugin refuses to run when CI=true. Fix: under Vitest load only React plugin + `@` alias.
+  3. Larastan crashed at 128M memory. Fix: `--memory-limit=1G` in composer script.
+- Final local run: vp check pass, tsc pass, Vitest 3/3, build pass, Pint pass, Larastan no errors, PHPUnit 49/49 (142 assertions), Playwright 3/3, `composer audit` no advisories, `npm audit` 0 vulnerabilities.
+
+### 2026-12-09 — M0-9 Records (DONE)
+- docs/adr/0001-stack-and-tooling.md; README "Local development" section (`composer dev` not exercised yet); removed kit's `README.md export-ignore` from `.gitattributes`.
+- Final local gate on Windows: `composer ci:check` → all pass, PHPUnit 49/49; `npm run e2e` → 3/3.
+
+## M0 exit gate: MET locally (build and test baseline passing). Not yet run on a GitLab runner.
+
+### Remaining risks / follow-ups
+- Pipeline unverified on real GitLab until a remote and runner exist; toolchain installs on every run (slow) — bake a CI image later.
+- `.env.example` has `SESSION_SECURE_COOKIE=false` for local dev; production must override. Consider a boot-time guard in M5 hardening.
+- Vite+ is new tooling; fallback is ESLint/Prettier.
+- Kit pages (welcome, dashboard, settings, appearance) and Fortify registration are generic; PRISM registration (given/family name → pending resident) and role model arrive in M1.
+- `npm install` warns `yuku-core`/`yuku-parser` deprecated (transitive via Vite+); no vulnerabilities reported.
+- Composer lives in `%LOCALAPPDATA%\composer-bin` (user PATH); `C:\PHP\php.ini` changed machine-wide (backup kept).
+- Untracked `logos/` not committed pending branding decision.
+- Open spec decisions in docs/DECISIONS.md still block real data, issuance and production.
+
+### Next: M1 (after review) — auth, roles, registry, audit, mobile shell (R01/R02/R09/R10).
