@@ -31,6 +31,7 @@ class ShellTest extends TestCase
                 ->missing('auth.user.remember_token')
                 ->missing('auth.user.created_at')
                 ->where('auth.can.manageRegistry', false)
+                ->where('auth.can.reviewCertificates', false)
                 ->where('auth.can.manageAccounts', false));
     }
 
@@ -42,6 +43,7 @@ class ShellTest extends TestCase
             ->get(route('home.show'))
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->where('auth.can.manageRegistry', true)
+                ->where('auth.can.reviewCertificates', true)
                 ->where('auth.can.manageAccounts', false)
                 ->where('auth.user.is_staff', true));
     }

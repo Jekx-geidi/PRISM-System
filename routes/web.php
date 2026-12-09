@@ -5,9 +5,11 @@ use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MyProfileController;
 use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\Staff\CertificateReviewController;
 use App\Http\Controllers\Staff\HouseholdController;
 use App\Http\Controllers\Staff\ResidencyDecisionController;
 use App\Http\Controllers\Staff\ResidentController;
+use App\Http\Controllers\Staff\WorkController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -30,6 +32,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Staff registry. List/create pages are role-gated (403); object routes use policies (404).
     Route::prefix('staff')->name('staff.')->middleware('staff.mfa')->group(function () {
+        Route::get('/', [WorkController::class, 'show'])->middleware('role:secretary,captain')->name('work');
+
         Route::middleware('role:secretary')->group(function () {
             Route::get('residents', [ResidentController::class, 'index'])->name('residents.index');
             Route::get('residents/create', [ResidentController::class, 'create'])->name('residents.create');
@@ -43,6 +47,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('residents/{resident}/verify', [ResidencyDecisionController::class, 'verify'])->name('residents.verify');
         Route::post('residents/{resident}/reject', [ResidencyDecisionController::class, 'reject'])->name('residents.reject');
         Route::post('residents/{resident}/link', [ResidencyDecisionController::class, 'link'])->name('residents.link');
+
+        // Certificate review queue (UF.md): secretary reviews and issues, captain approves and revokes.
+        Route::get('certificates', [CertificateReviewController::class, 'index'])->middleware('role:secretary,captain')->name('certificates.index');
+        Route::get('certificates/{certificateRequest}', [CertificateReviewController::class, 'show'])->name('certificates.show');
+        Route::post('certificates/{certificateRequest}/transition', [CertificateReviewController::class, 'transition'])->name('certificates.transition');
     });
 
     Route::prefix('admin')->name('admin.')->middleware(['role:admin', 'staff.mfa'])->group(function () {

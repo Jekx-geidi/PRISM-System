@@ -39,10 +39,10 @@ export function bottomNavFor(auth: Auth): BottomNavItem[] {
     if (auth.user.is_staff) {
         const items: BottomNavItem[] = [home];
 
-        if (auth.can.manageRegistry) {
+        if (auth.can.reviewCertificates) {
             items.push({
                 label: 'Work',
-                href: '/staff/residents',
+                href: '/staff',
                 icon: Briefcase,
                 match: ['/staff'],
             });

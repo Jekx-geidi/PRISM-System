@@ -2,6 +2,7 @@
 
 namespace App\Actions\Certificates;
 
+use App\Enums\CertificateAction;
 use App\Models\CertificateRequest;
 use App\Models\Resident;
 use App\Support\Audit;
@@ -32,6 +33,16 @@ final class CertificateWorkflow
             $locked->purpose = $purpose;
             $locked->reason = null;
         });
+    }
+
+    /**
+     * Secretary/captain review steps. The caller has already checked the actor holds $action->role().
+     */
+    public function apply(CertificateRequest $request, CertificateAction $action, int $version, ?string $reason): void
+    {
+        $this->transition($request, $version, $action->fromStatus(), $action->toStatus(), $action->auditAction(), function (CertificateRequest $locked) use ($action, $reason) {
+            $locked->reason = $action->requiresReason() ? $reason : null;
+        }, $action->reasonCode());
     }
 
     /**

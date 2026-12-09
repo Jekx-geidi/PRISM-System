@@ -18,7 +18,12 @@ function auth(
             residency_status: 'pending',
             ...overrides,
         },
-        can: { manageRegistry: false, manageAccounts: false, ...can },
+        can: {
+            manageRegistry: false,
+            reviewCertificates: false,
+            manageAccounts: false,
+            ...can,
+        },
     };
 }
 
@@ -41,16 +46,27 @@ describe('bottomNavFor', () => {
         expect(isCurrent(requests, '/certificates/abc')).toBe(true);
     });
 
-    it('gives the secretary a Work entry to the registry', () => {
+    it('gives the secretary a Work entry to the staff hub', () => {
         const items = bottomNavFor(
             auth(
                 { roles: ['secretary'], is_staff: true },
-                { manageRegistry: true },
+                { manageRegistry: true, reviewCertificates: true },
             ),
         );
 
         expect(items.map((i) => i.label)).toEqual(['Home', 'Work', 'More']);
-        expect(items[1].href).toBe('/staff/residents');
+        expect(items[1].href).toBe('/staff');
+    });
+
+    it('gives the captain a Work entry for approvals', () => {
+        const items = bottomNavFor(
+            auth(
+                { roles: ['captain'], is_staff: true },
+                { reviewCertificates: true },
+            ),
+        );
+
+        expect(items[1]).toMatchObject({ label: 'Work', href: '/staff' });
     });
 
     it('never shows registry work to an admin', () => {
@@ -70,7 +86,7 @@ describe('isCurrent', () => {
         const [home, work] = bottomNavFor(
             auth(
                 { roles: ['secretary'], is_staff: true },
-                { manageRegistry: true },
+                { manageRegistry: true, reviewCertificates: true },
             ),
         );
 

@@ -72,6 +72,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             'manageRegistry' => $user->hasRole(Role::Secretary),
+            'reviewCertificates' => $user->hasAnyRole([Role::Secretary, Role::Captain]),
             'manageAccounts' => $user->hasRole(Role::Admin),
         ];
     }
