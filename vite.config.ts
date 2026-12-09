@@ -24,6 +24,10 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    test: {
+        environment: 'jsdom',
+        include: ['resources/js/**/*.test.{ts,tsx}'],
+    },
     server: {
         watch: {
             ignored: [

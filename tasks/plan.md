@@ -13,7 +13,7 @@ Exit gate: build and test baseline passing locally.
 | M0-3 | Scaffold Laravel + React starter kit | Kit scaffolded in temp dir and merged; README.md, CLAUDE.md, docs/, PROGRESS.md preserved | DONE |
 | M0-4 | docker-compose | Pinned postgres image with dev + test DBs, Mailpit; bound to 127.0.0.1; .env.example has no secrets | DONE |
 | M0-5 | Adapt kit to contracts | UUID users/sessions; pgsql default; self-service account deletion removed; database queue; private storage; secure cookies; UTC app timezone | DONE |
-| M0-6 | Tooling and scripts | `composer check` (Pint, Larastan, Pest); `npm run check` (lint, types, Vitest, build); Playwright smoke at 360px with axe | TODO |
+| M0-6 | Tooling and scripts | `composer ci:check` = vp check (fmt+lint), tsc, Vitest, build, Pint, Larastan, PHPUnit; `npm run e2e` Playwright smoke at 360px with axe (PHPUnit kept instead of Pest) | DONE |
 | M0-7 | Baseline tests | /up health; tests fail if not on PostgreSQL; auth tests pass with UUIDs; one component a11y test | TODO |
 | M0-8 | CI config | Pipeline with Postgres service, composer audit, npm audit (GitLab CI) | TODO |
 | M0-9 | Records | docs/adr/0001-stack.md; PROGRESS.md with actual commands/results | TODO |
