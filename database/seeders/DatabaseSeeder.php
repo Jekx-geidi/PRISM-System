@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Demo seeder must never run in production.');
         }
 
-        $password = (string) env('SEED_PASSWORD', 'password');
+        $password = (string) config('prism.seed_password');
 
         foreach ([
             'admin' => ['Demo Admin', Role::Admin],

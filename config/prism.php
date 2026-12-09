@@ -10,4 +10,7 @@ return [
 
     // PRD: display timezone. Storage is always UTC.
     'display_timezone' => 'Asia/Manila',
+
+    // Password for synthetic demo accounts created by DatabaseSeeder (never production).
+    'seed_password' => env('SEED_PASSWORD', 'password'),
 ];
