@@ -234,7 +234,7 @@ function ResidentDashboard({
                     className="absolute inset-0 h-full w-full object-cover opacity-45"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-brand-deep via-brand-deep/80 to-brand-deep/15" />
-                <span className="absolute right-5 bottom-4 grid size-28 place-items-center sm:right-8 sm:size-32">
+                <span className="absolute top-4 right-3 grid size-24 place-items-center sm:right-8 sm:size-32">
                     <BrandMark
                         size={120}
                         variant="paknaan"
