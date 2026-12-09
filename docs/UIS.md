@@ -1,33 +1,44 @@
-# User Interface Specification
-## Design tokens
-Midnight #080F1E, primary #0369A1, accent #818CF8, surface #F8FAFC, text #0F172A, error #B91C1C. Use accessible contrast, 16px base text, 44px touch targets, 8px spacing grid, 12px cards. Never rely on color alone. Use system font. No official seal without permission.
-## Screens
+# PRISMS interface specification
+
+## Resident portal
+
+The public resident experience uses a dedicated `ResidentLayout`, separate from the staff, Councilor, and Super Admin shells. It uses a soft-white surface, forest-green brand color, rounded cards, subtle shadows, and Nunito Sans. Light mode is the default and the appearance control keeps optional dark mode available.
+
+Desktop content is centered at approximately 1200px with a top navigation. Mobile uses a fixed, safe-area-aware bottom navigation: Home, Bookings, Reports, AI Chat, Account. Each control has a 44px minimum touch target and semantic labels.
+
+The resident home contains a greeting, unavailable-safe service search, an approved Barangay Paknaan hall image with low opacity and a left-to-right forest-green fade, a four-column service grid, quick actions, upcoming appointments, and one unified announcements module. Service appointment, reporting, and AI controls remain visibly unavailable until their backend workflows are implemented; they must never fall back to legacy certificate processing.
+
+Service labels: Barangay Clearance, Certificate of Residency, Certificate of Indigency, Barangay ID, Business Clearance, First-Time Jobseeker, Blotter Booking, and More Services. Blotter Booking must remain a confidential appointment workflow when implemented. Existing `/services` and `/certificates` routes are legacy document-request flows and are displayed only as historical document requests, not public booking entry points.
+
+## Administrative screens
+
+Administrative layouts remain unchanged and retain their role-specific navigation and authorization boundaries.
+
+## Screen inventory
+
 | Screen | Route | Content / actions |
 |---|---|---|
 | Login | /login | Email, password, reset, language |
 | Register | /register | Name, email, password, privacy notice |
-| Home | /home | Verification banner, services, requests, announcements |
+| Home | /home | Greeting, verification banner, appointment-safe services, history, announcements |
 | Profile | /profile | Own registry summary, correction request instructions |
-| Certificates | /certificates | Own list, new request, status timeline, download if issued |
-| Concerns | /concerns | Own reports, category, photo, status timeline |
+| Certificates | /certificates | Existing legacy document request history and status |
 | Staff registry | /staff/residents | Search, pagination, household link, verify account |
 | Review queue | /staff/certificates | Filters, review, return, approve/issue by role |
-| Triage | /staff/concerns | Assign committee, status, history |
 | Council | /council/projects | Assigned projects, progress, due date |
-| Announcements | /announcements | Published feed; staff draft/publish actions |
-| AI | /ai | Chat, source chips, language, retry, disclaimer |
-| Insights | /insights | Date filters, metric cards, chart, AI explanation |
 | Admin | /admin/users | Invitations, role assignments, disable |
-| Verify | /verify/{token} | Valid/revoked/not found, minimal metadata |
 
-Resident bottom nav: Home, Services, Requests, AI, Profile. Staff nav: Home, Work, Insights, AI, More. Council nav: Home, Concerns, Projects, AI, More. Hide unavailable actions but enforce server policies. Every screen has loading, empty, error, forbidden and offline states. Forms show inline errors, preserve non-sensitive input during validation and confirm destructive actions.
-## Wireframe (resident)
+Every screen has loading, empty, error, forbidden and offline states. Forms show inline errors, preserve non-sensitive input during validation and confirm destructive actions.
+
+## Resident wireframe
+
 ```text
-[ PRISM             Notifications ]
-[ Welcome / verification status   ]
-[ Ask PRISM AI                    ]
-[ Certificates ] [ Report concern ]
-[ My requests: status + next step ]
-[ Announcements                   ]
-[ Home | Services | Requests | AI | Profile ]
+[ Paknaan PRISMS  Desktop nav  Bell  Account ]
+[ Greeting / residency verification                 ]
+[ Service search (unavailable until booking exists) ]
+[ Barangay hall hero image, green left fade          ]
+[ Services: four-column icon grid                    ]
+[ Quick actions | Upcoming appointments              ]
+[ Unified announcements                              ]
+[ Home | Bookings | Reports | AI Chat | Account ]
 ```

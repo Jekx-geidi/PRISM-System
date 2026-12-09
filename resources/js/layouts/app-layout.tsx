@@ -5,6 +5,7 @@ import BottomNav from '@/components/bottom-nav';
 import BrandMark from '@/components/brand-mark';
 import OfflineBanner from '@/components/offline-banner';
 import { useAppearance } from '@/hooks/use-appearance';
+import ResidentLayout from '@/layouts/resident-layout';
 import { bottomNavFor, isCurrent } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 
@@ -23,6 +24,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         path === '/home'
             ? 'Overview'
             : (items.find((item) => isCurrent(item, path))?.label ?? 'PRISM');
+
+    if (!auth.user.is_staff) {
+        return <ResidentLayout>{children}</ResidentLayout>;
+    }
 
     const navigation = (
         <ul className="grid gap-1">

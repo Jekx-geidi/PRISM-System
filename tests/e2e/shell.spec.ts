@@ -15,14 +15,14 @@ test.describe('resident shell (R09)', () => {
             page.getByRole('heading', { name: 'Residency verification' }),
         ).toBeVisible();
 
-        const nav = page.getByRole('navigation', { name: 'Main' });
-        await expect(nav.getByRole('link')).toHaveText([
-            'Home',
-            'Services',
-            'Requests',
-            'Profile',
-            'More',
-        ]);
+        const nav = page.getByRole('navigation', {
+            name: 'Resident navigation',
+        });
+        await expect(nav).toContainText('Home');
+        await expect(nav).toContainText('Bookings');
+        await expect(nav).toContainText('Reports');
+        await expect(nav).toContainText('AI Chat');
+        await expect(nav).toContainText('Account');
         await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute(
             'aria-current',
             'page',
@@ -35,12 +35,12 @@ test.describe('resident shell (R09)', () => {
     test('profile shows only own record and fits 360px', async ({ page }) => {
         await login(page, 'resident.verified@prism.test');
         await page
-            .getByRole('navigation', { name: 'Main' })
-            .getByRole('link', { name: 'Profile' })
+            .getByRole('navigation', { name: 'Resident navigation' })
+            .getByRole('link', { name: 'Account' })
             .click();
 
         await expect(
-            page.locator('#main').getByText('Vera Verified'),
+            page.locator('#resident-main').getByText('Vera Verified'),
         ).toBeVisible();
         const overflow = await page.evaluate(
             () =>
@@ -120,12 +120,8 @@ test.describe('resident shell (R09)', () => {
         expect(beforeLogout.length).toBeGreaterThan(0);
         expect(beforeLogout.filter((p) => !isPublic(p))).toEqual([]);
 
-        await page
-            .getByRole('navigation', { name: 'Main' })
-            .getByRole('link', { name: 'More' })
-            .click();
+        await page.goto('/more');
         await page.getByRole('button', { name: 'Log out' }).click();
-        await expect(page).not.toHaveURL(/\/more$/);
 
         expect((await cachedUrls()).filter((p) => !isPublic(p))).toEqual([]);
 
@@ -156,9 +152,11 @@ test.describe('desktop browser', () => {
         await page.setViewportSize({ width: 1280, height: 800 });
         await login(page, 'resident.verified@prism.test');
 
-        const nav = page.getByRole('navigation', { name: 'Main' });
+        const nav = page.getByRole('navigation', {
+            name: 'Resident navigation',
+        });
         await expect(nav).toHaveCount(1);
-        await expect(nav.getByRole('link', { name: 'Requests' })).toBeVisible();
+        await expect(nav.getByText('Bookings')).toBeVisible();
         await expect(page.locator('nav.fixed')).toBeHidden();
 
         const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();

@@ -5,6 +5,7 @@ import {
     ClipboardCheck,
     FilePlus2,
     FileText,
+    FileWarning,
     Hourglass,
     Search,
     ShieldCheck,
@@ -18,6 +19,7 @@ import EmptyState from '@/components/empty-state';
 import StatusBadge from '@/components/status-badge';
 import { formatDate } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
+import barangayHall from '../../../barangay.jpg';
 
 type RequestRow = {
     id: string;
@@ -110,19 +112,47 @@ function Section({
 
 function ActionTile({
     href,
+    unavailable,
     icon: Icon,
     label,
     hint,
 }: {
-    href: string;
+    href?: string;
+    unavailable?: string;
     icon: LucideIcon;
     label: string;
     hint: string;
 }) {
+    const className =
+        'grid min-h-20 content-center gap-1 rounded-xl border bg-card p-3 text-center shadow-xs';
+
+    if (unavailable) {
+        return (
+            <span
+                aria-disabled="true"
+                title={unavailable}
+                className={cn(className, 'cursor-not-allowed opacity-75')}
+            >
+                <span className="mx-auto grid size-9 place-items-center rounded-xl bg-accent text-brand-green">
+                    <Icon aria-hidden="true" className="size-4" />
+                </span>
+                <span>
+                    <span className="block text-xs font-semibold">{label}</span>
+                    <span className="block text-[10px] text-muted-foreground">
+                        Coming soon
+                    </span>
+                </span>
+            </span>
+        );
+    }
+
     return (
         <Link
-            href={href}
-            className="grid min-h-20 tap content-center gap-1 rounded-xl border bg-card p-3 text-center shadow-xs hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            href={href ?? '/home'}
+            className={cn(
+                className,
+                'tap hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+            )}
         >
             <span className="mx-auto grid size-9 place-items-center rounded-xl bg-accent text-brand-green">
                 <Icon aria-hidden="true" className="size-4" />
@@ -184,78 +214,87 @@ function ResidentDashboard({
         <>
             {resident && <VerificationCard resident={resident} />}
 
-            <Link
-                href="/services"
-                className="flex h-11 items-center gap-2 rounded-xl bg-emerald-950/6 px-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:bg-emerald-50/10 dark:text-slate-100"
+            <div
+                aria-disabled="true"
+                title="Service search will be available when appointment booking is configured."
+                className="flex h-11 cursor-not-allowed items-center gap-2 rounded-xl bg-emerald-950/6 px-3 text-sm text-slate-600 dark:bg-emerald-50/10 dark:text-slate-300"
             >
                 <Search
                     aria-hidden="true"
                     className="size-4 text-brand-green"
                 />
                 Search barangay services…
-            </Link>
+            </div>
 
-            <section className="grid min-h-36 content-end overflow-hidden rounded-2xl bg-brand-deep p-4 text-white shadow-sm">
-                <p className="text-xs font-semibold tracking-wide text-brand-lime uppercase">
-                    Serbisyo para sa tanan
-                </p>
-                <h2 className="mt-1 max-w-56 text-xl leading-tight font-bold">
-                    Maayong adlaw, Ka Paknaan!
-                </h2>
-                <p className="mt-1 max-w-64 text-xs text-white/75">
-                    Your barangay services, now at your fingertips.
-                </p>
-                <span className="mt-4 inline-flex w-fit rounded-full bg-white px-5 py-2 text-xs font-semibold text-brand-deep">
-                    Explore services
-                </span>
+            <section className="relative grid min-h-44 content-end overflow-hidden rounded-2xl bg-brand-deep p-4 text-white shadow-sm">
+                <img
+                    src={barangayHall}
+                    alt="Barangay Paknaan hall"
+                    className="absolute inset-0 h-full w-full object-cover opacity-45"
+                />
+                <div className="absolute inset-0 bg-linear-to-r from-brand-deep via-brand-deep/80 to-brand-deep/15" />
+                <div className="relative">
+                    <p className="text-xs font-semibold tracking-wide text-brand-lime uppercase">
+                        Serbisyo para sa tanan
+                    </p>
+                    <h2 className="mt-1 max-w-56 text-xl leading-tight font-bold">
+                        Maayong adlaw, Ka Paknaan!
+                    </h2>
+                    <p className="mt-1 max-w-64 text-xs text-white/80">
+                        Your barangay services, now at your fingertips.
+                    </p>
+                    <span className="mt-4 inline-flex w-fit rounded-full bg-white px-5 py-2 text-xs font-semibold text-brand-deep">
+                        Appointments coming soon
+                    </span>
+                </div>
             </section>
 
             <Section id="services-heading" title="Barangay Services">
                 <div className="grid grid-cols-4 gap-2">
                     <ActionTile
-                        href="/services"
+                        unavailable="Service appointment booking is not available in this pilot yet."
                         icon={FilePlus2}
                         label="Clearance"
                         hint="Request"
                     />
                     <ActionTile
-                        href="/services"
+                        unavailable="Service appointment booking is not available in this pilot yet."
                         icon={FileText}
                         label="Residency"
                         hint="Request"
                     />
                     <ActionTile
-                        href="/services"
+                        unavailable="Service appointment booking is not available in this pilot yet."
                         icon={ShieldCheck}
                         label="Indigency"
                         hint="Request"
                     />
                     <ActionTile
-                        href="/services"
+                        unavailable="Service appointment booking is not available in this pilot yet."
                         icon={UserRound}
                         label="Barangay ID"
                         hint="Request"
                     />
                     <ActionTile
-                        href="/certificates"
+                        unavailable="Business clearance appointment booking is not available in this pilot yet."
                         icon={FileText}
-                        label="My requests"
-                        hint="Track status"
+                        label="Business Clearance"
+                        hint="Appointment"
                     />
                     <ActionTile
-                        href="/notifications"
+                        unavailable="First-Time Jobseeker appointment booking is not available in this pilot yet."
                         icon={Bell}
-                        label="Updates"
-                        hint="Notifications"
+                        label="First-Time Jobseeker"
+                        hint="Appointment"
                     />
                     <ActionTile
-                        href="/profile"
+                        unavailable="Confidential blotter appointment booking is not available in this pilot yet."
                         icon={UserRound}
-                        label="Profile"
-                        hint="My details"
+                        label="Blotter Booking"
+                        hint="Confidential"
                     />
                     <ActionTile
-                        href="/services"
+                        unavailable="Additional service appointment booking is not available in this pilot yet."
                         icon={ChevronRight}
                         label="More services"
                         hint="View all"
@@ -264,39 +303,51 @@ function ResidentDashboard({
             </Section>
 
             <Section id="quick-heading" title="Quick actions">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     <ActionTile
-                        href="/certificates"
-                        icon={FilePlus2}
-                        label="Request a certificate"
-                        hint="Start an online request"
+                        unavailable="Concern reporting is not available in this pilot yet."
+                        icon={FileWarning}
+                        label="Report a Concern"
+                        hint="Community concern"
                     />
                     <ActionTile
-                        href="/notifications"
-                        icon={Bell}
-                        label="My updates"
-                        hint="See request progress"
+                        unavailable="Appointment booking is not available in this pilot yet."
+                        icon={Hourglass}
+                        label="My Bookings"
+                        hint="Appointment history"
+                    />
+                    <ActionTile
+                        unavailable="PRISMS AI is not available in this pilot yet."
+                        icon={Search}
+                        label="Ask PRISMS AI"
+                        hint="Barangay help"
                     />
                 </div>
             </Section>
 
+            <Section id="appointments-heading" title="Upcoming appointments">
+                <EmptyState title="No upcoming appointments">
+                    Your confirmed barangay appointments will appear here.
+                </EmptyState>
+            </Section>
+
             <Section
                 id="recent-heading"
-                title="Recent requests"
+                title="Existing document requests"
                 action={
                     recentRequests.length > 0 && (
                         <Link
                             href="/certificates"
                             className="text-sm font-medium text-brand-green underline-offset-4 hover:underline"
                         >
-                            See all
+                            View history
                         </Link>
                     )
                 }
             >
                 {recentRequests.length === 0 ? (
-                    <EmptyState title="No requests yet">
-                        Your certificate requests will show up here.
+                    <EmptyState title="No existing document requests">
+                        Existing certificate requests will show up here.
                     </EmptyState>
                 ) : (
                     <ul className="grid gap-2">
