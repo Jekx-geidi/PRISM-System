@@ -18,6 +18,8 @@ test.describe('resident shell (R09)', () => {
         const nav = page.getByRole('navigation', { name: 'Main' });
         await expect(nav.getByRole('link')).toHaveText([
             'Home',
+            'Services',
+            'Requests',
             'Profile',
             'More',
         ]);

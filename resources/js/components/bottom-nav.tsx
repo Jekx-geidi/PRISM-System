@@ -27,16 +27,23 @@ export default function BottomNav({
                                 className={cn(
                                     'flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium',
                                     current
-                                        ? 'text-sky-800 dark:text-sky-300'
+                                        ? 'text-brand-green dark:text-brand-lime'
                                         : 'text-muted-foreground',
                                 )}
                             >
-                                <Icon aria-hidden="true" className="size-5" />
                                 <span
                                     className={cn(
-                                        current &&
-                                            'underline decoration-2 underline-offset-4',
+                                        'grid h-7 w-12 place-items-center rounded-full transition-colors',
+                                        current && 'bg-accent',
                                     )}
+                                >
+                                    <Icon
+                                        aria-hidden="true"
+                                        className="size-5"
+                                    />
+                                </span>
+                                <span
+                                    className={cn(current && 'font-semibold')}
                                 >
                                     {item.label}
                                 </span>

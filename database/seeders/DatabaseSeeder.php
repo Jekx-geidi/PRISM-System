@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\Role;
+use App\Models\CertificateType;
 use App\Models\Household;
 use App\Models\Resident;
 use App\Models\User;
@@ -29,10 +30,10 @@ class DatabaseSeeder extends Seeder
         $password = (string) config('prism.seed_password');
 
         foreach ([
-            'admin' => ['Demo Admin', Role::Admin],
-            'captain' => ['Demo Captain', Role::Captain],
-            'secretary' => ['Demo Secretary', Role::Secretary],
-            'councilor' => ['Demo Councilor', Role::Councilor],
+            'admin' => ['Ada Admin', Role::Admin],
+            'captain' => ['Cora Captain', Role::Captain],
+            'secretary' => ['Sam Secretary', Role::Secretary],
+            'councilor' => ['Cris Councilor', Role::Councilor],
         ] as $local => [$name, $role]) {
             User::factory()->withRole($role)->create([
                 'name' => $name,
@@ -68,6 +69,15 @@ class DatabaseSeeder extends Seeder
             'given_name' => 'Pia',
             'family_name' => 'Pending',
         ]);
+
+        // Demo certificate types. Official types, requirements and fees await barangay approval (DECISIONS.md).
+        foreach ([
+            'Barangay Clearance (demo)' => 'Valid government ID; recent proof of address (synthetic demo requirement).',
+            'Certificate of Residency (demo)' => 'Valid government ID (synthetic demo requirement).',
+            'Certificate of Indigency (demo)' => 'Valid government ID; short statement of need (synthetic demo requirement).',
+        ] as $name => $requirements) {
+            CertificateType::query()->create(['name' => $name, 'requirements_text' => $requirements]);
+        }
 
         // Registry-only records (no login), spread across households.
         foreach ($households as $household) {
