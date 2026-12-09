@@ -148,3 +148,20 @@ test.describe('staff', () => {
         );
     });
 });
+
+test.describe('desktop browser', () => {
+    test('uses the top menu instead of the bottom bar and stays accessible', async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await login(page, 'resident.verified@prism.test');
+
+        const nav = page.getByRole('navigation', { name: 'Main' });
+        await expect(nav).toHaveCount(1);
+        await expect(nav.getByRole('link', { name: 'Requests' })).toBeVisible();
+        await expect(page.locator('nav.fixed')).toBeHidden();
+
+        const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+        expect(results.violations).toEqual([]);
+    });
+});
