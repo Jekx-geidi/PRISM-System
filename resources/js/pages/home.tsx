@@ -186,7 +186,7 @@ function ResidentDashboard({
 
             <Link
                 href="/services"
-                className="flex h-11 items-center gap-2 rounded-xl bg-emerald-950/6 px-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="flex h-11 items-center gap-2 rounded-xl bg-emerald-950/6 px-3 text-sm text-slate-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:bg-emerald-50/10 dark:text-slate-100"
             >
                 <Search
                     aria-hidden="true"

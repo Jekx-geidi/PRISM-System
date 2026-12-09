@@ -1,9 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Bell, CircleDot, ShieldCheck } from 'lucide-react';
+import { Bell, CircleDot, Moon, ShieldCheck, Sun } from 'lucide-react';
 import type { ReactNode } from 'react';
 import BottomNav from '@/components/bottom-nav';
 import BrandMark from '@/components/brand-mark';
 import OfflineBanner from '@/components/offline-banner';
+import { useAppearance } from '@/hooks/use-appearance';
 import { bottomNavFor, isCurrent } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 
@@ -17,6 +18,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     const path = new URL(page.url, 'http://localhost').pathname;
     const unread = auth.unreadNotifications;
     const items = bottomNavFor(auth);
+    const { resolvedAppearance, updateAppearance } = useAppearance();
     const pageTitle =
         path === '/home'
             ? 'Overview'
@@ -50,7 +52,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     );
 
     return (
-        <div className="min-h-svh bg-white text-foreground">
+        <div className="min-h-svh bg-background text-foreground">
             <a
                 href="#main"
                 className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2 lg:hidden"
@@ -70,7 +72,29 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                         </span>
                     </Link>
 
-                    <div className="ml-auto flex items-center gap-3">
+                    <div className="ml-auto flex items-center gap-1">
+                        <button
+                            type="button"
+                            onClick={() =>
+                                updateAppearance(
+                                    resolvedAppearance === 'dark'
+                                        ? 'light'
+                                        : 'dark',
+                                )
+                            }
+                            className="inline-flex size-11 items-center justify-center rounded-full hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none"
+                            aria-label={
+                                resolvedAppearance === 'dark'
+                                    ? 'Switch to light mode'
+                                    : 'Switch to dark mode'
+                            }
+                        >
+                            {resolvedAppearance === 'dark' ? (
+                                <Sun aria-hidden="true" className="size-5" />
+                            ) : (
+                                <Moon aria-hidden="true" className="size-5" />
+                            )}
+                        </button>
                         <span className="hidden max-w-48 truncate text-sm text-white/70 lg:inline">
                             {auth.user.name}
                         </span>
@@ -96,7 +120,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     </div>
                 </div>
             </header>
-            <div className="dark mx-auto hidden min-h-svh max-w-[1600px] grid-cols-[15rem_minmax(0,1fr)_18rem] border-x border-white/8 bg-background lg:grid">
+            <div className="mx-auto hidden min-h-svh max-w-[1600px] grid-cols-[15rem_minmax(0,1fr)_18rem] border-x border-white/8 bg-background lg:grid">
                 <a
                     href="#desktop-main"
                     className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2"
@@ -140,7 +164,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     tabIndex={-1}
                     className="min-w-0 outline-none"
                 >
-                    <header className="flex h-18 items-center justify-between border-b border-white/8 px-7">
+                    <header className="flex h-18 items-center justify-between border-b border-white/8 bg-brand-ink px-7">
                         <div>
                             <p className="text-xs text-muted-foreground">
                                 Dashboard
@@ -149,22 +173,52 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                                 {pageTitle}
                             </h1>
                         </div>
-                        <Link
-                            href="/notifications"
-                            className="relative inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white/65 hover:bg-white/8 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none"
-                            aria-label={
-                                unread > 0
-                                    ? `Notifications, ${unread} unread`
-                                    : 'Notifications'
-                            }
-                        >
-                            <Bell aria-hidden="true" className="size-4" />
-                            {unread > 0 && (
-                                <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand-lime px-1 text-[10px] font-bold text-brand-ink">
-                                    {unread}
-                                </span>
-                            )}
-                        </Link>
+                        <div className="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    updateAppearance(
+                                        resolvedAppearance === 'dark'
+                                            ? 'light'
+                                            : 'dark',
+                                    )
+                                }
+                                className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white/65 hover:bg-white/8 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none"
+                                aria-label={
+                                    resolvedAppearance === 'dark'
+                                        ? 'Switch to light mode'
+                                        : 'Switch to dark mode'
+                                }
+                            >
+                                {resolvedAppearance === 'dark' ? (
+                                    <Sun
+                                        aria-hidden="true"
+                                        className="size-4"
+                                    />
+                                ) : (
+                                    <Moon
+                                        aria-hidden="true"
+                                        className="size-4"
+                                    />
+                                )}
+                            </button>
+                            <Link
+                                href="/notifications"
+                                className="relative inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white/65 hover:bg-white/8 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none"
+                                aria-label={
+                                    unread > 0
+                                        ? `Notifications, ${unread} unread`
+                                        : 'Notifications'
+                                }
+                            >
+                                <Bell aria-hidden="true" className="size-4" />
+                                {unread > 0 && (
+                                    <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand-lime px-1 text-[10px] font-bold text-brand-ink">
+                                        {unread}
+                                    </span>
+                                )}
+                            </Link>
+                        </div>
                     </header>
                     <div key={path} className="motion-safe:animate-page-in">
                         {children}
