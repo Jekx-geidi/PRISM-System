@@ -17,7 +17,25 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - Note: global `core.autocrlf` emits LF→CRLF warnings; a .gitattributes will come with the Laravel scaffold (M0-3).
 - No tests applicable (no code).
 
-### Blockers
-- M0-1: needs user permission to edit C:\PHP\php.ini (machine-wide) and install Composer, and Docker Desktop started.
-- M0-8: CI platform not chosen.
-- Spec conflicts 1–3 (see tasks/plan.md) need confirmation before M1.
+### 2026-12-09 — M0-1 Local prerequisites (DONE, user approved)
+- Backed up `C:\PHP\php.ini` → `C:\PHP\php.ini.bak-prism-20261209`; uncommented gd, intl, pdo_pgsql, pgsql, sodium. `php -m` now lists all five.
+- `winget install Composer.Composer` → "No package found". Installed instead via official installer into `%LOCALAPPDATA%\composer-bin`, SHA-384 verified against composer.github.io/installer.sig (match). `composer --version` → 2.11.3. Directory appended to user PATH (new terminals).
+- Started Docker Desktop; `docker info` → engine 29.10.1.
+
+### 2026-12-09 — M0-3 Scaffold (DONE)
+- `composer create-project laravel/react-starter-kit` (default stable) gave an outdated v1.0.1 kit (Laravel 12, Inertia 2, Vite 6) — discarded.
+- Used `composer create-project laravel/react-starter-kit kit dev-main --no-scripts` (the branch the Laravel installer uses; main @ 5610461b5276). Resolved: Laravel 13 (`^13.17`), Inertia 3, Fortify (2FA), Wayfinder, React 19.2, Tailwind 4, Vite+ 1.8.0 (`vp` toolchain: oxlint/oxfmt), TypeScript 5.x, PHPUnit 12, Larastan level 7, Pint.
+- Ran the kit's own feature selector (chisel) non-interactively keeping email verification, registration, 2FA, password confirmation; **removed passkeys** (not in spec). Then `composer remove laravel/chisel`.
+- Removed `pnpm-workspace.yaml` (npm is the package manager; `package-lock.json` committed) and `.github/` (CI will be GitLab, M0-8).
+- Merged into repo via tar; collision check found none; existing spec files untouched. `.gitignore` merged — the kit's version ignored `/CLAUDE.md` and `/.claude`; those rules were dropped.
+- Formatter (`vp check`) excluded from `**/*.md` so spec docs are never reformatted.
+- **Deviation from plan:** kept PHPUnit (kit default) instead of converting to Pest — avoids rewriting all kit tests for no functional gain.
+- Kit baseline, actual results (still SQLite in-memory, before PRISM adaptations):
+  - `php artisan test` before `npm run build` → 30/42 passed, 12 failed with `ViteManifestNotFoundException` (expected: no build yet).
+  - `npm run build` → success. `php artisan test` → **42/42 passed**.
+  - `vendor/bin/pint --test` → passed. `vendor/bin/phpstan analyse` → 0 errors.
+  - `npm run check` (vp fmt+lint) → pass, 65 files formatted / 60 linted, no warnings. `npm run types:check` → pass.
+- Untracked `logos/` (5 PNGs added by the user at 11:16–11:30) left in place and **not committed** — branding/official adoption is an open decision.
+
+### Blockers / open
+- None blocking M0. Conflicts 1–3 approved for M1.
