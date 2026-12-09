@@ -21,4 +21,20 @@ composer install && npm install
 php artisan key:generate && php artisan migrate
 composer dev                    # app, queue, logs and Vite (kit script; not yet exercised in M0)
 ```
+
+## Synthetic demo accounts
+
+After seeding the local development database, use the following fictional accounts. The password is `password` by default, or the value configured through `SEED_PASSWORD`. These accounts are for local development, CI and UAT rehearsal only; the seeder refuses to run in production.
+
+| Role | Name | Email |
+|---|---|---|
+| Admin | Ada Admin | `admin@prism.test` |
+| Captain | Cora Captain | `captain@prism.test` |
+| Secretary | Sam Secretary | `secretary@prism.test` |
+| Councilor | Cris Councilor | `councilor@prism.test` |
+| Verified resident | Vera Verified | `resident.verified@prism.test` |
+| Pending resident | Pia Pending | `resident.pending@prism.test` |
+
+Staff accounts are prompted to enable two-factor authentication on their first use.
+
 Quality gate: `composer ci:check` (format, lint, tsc, Vitest, build, Pint, Larastan, PHPUnit on PostgreSQL). Browser smoke: `npx playwright install chromium` once, then `npm run e2e`. CI: `.gitlab-ci.yml`. Stack decisions: docs/adr/0001-stack-and-tooling.md. Status: PROGRESS.md.
