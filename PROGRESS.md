@@ -39,3 +39,9 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 
 ### Blockers / open
 - None blocking M0. Conflicts 1–3 approved for M1.
+
+### 2026-12-09 — M0-4 Local services (DONE)
+- `compose.yaml`: `postgres:18.7-alpine` (digest at pull: sha256:4239b4ee…), `axllent/mailpit:v1.34.1`; all ports bound to 127.0.0.1. Port 8025 already in use on this machine, so Mailpit UI is on 8026.
+- Password comes from gitignored `.env` (`${DB_PASSWORD:?}` — compose refuses to start without it). `.env.example` has DB_PASSWORD empty; local `.env` got a random 36-hex value.
+- `docker/postgres/init/01-create-test-database.sh` creates `prism_test` on first init (LF enforced by `.gitattributes`).
+- Actual: `docker compose up -d --wait` → both containers healthy; `psql` → PostgreSQL 18.7; databases `prism`, `prism_test` present; Mailpit UI HTTP 200; `php artisan db:show` → pgsql 18.7, 0 tables.
