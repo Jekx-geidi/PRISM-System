@@ -98,7 +98,7 @@ export default function Notifications() {
                                 <button
                                     type="button"
                                     onClick={() => open(n)}
-                                    className="flex min-h-11 w-full items-start justify-between gap-3 rounded-xl border p-4 text-left hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
+                                    className="flex min-h-11 w-full tap items-start justify-between gap-3 rounded-xl border p-4 text-left hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
                                 >
                                     <span className="grid">
                                         <span

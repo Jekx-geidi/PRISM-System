@@ -5,7 +5,7 @@ import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
-import { registerServiceWorker } from '@/lib/pwa';
+import { captureInstallPrompt, registerServiceWorker } from '@/lib/pwa';
 
 const appName = import.meta.env.VITE_APP_NAME || 'PRISM';
 
@@ -33,10 +33,11 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#0369A1',
+        color: '#84cc16',
     },
 });
 
+captureInstallPrompt();
 registerServiceWorker();
 
 // This will set light / dark mode on load...

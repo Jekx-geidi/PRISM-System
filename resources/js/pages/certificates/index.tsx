@@ -57,7 +57,7 @@ export default function CertificatesIndex({ requests, canRequest }: Props) {
                                     href={CertificateRequestController.show.url(
                                         r.id,
                                     )}
-                                    className="flex min-h-11 items-center justify-between gap-3 rounded-xl border p-4 hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
+                                    className="flex min-h-11 tap items-center justify-between gap-3 rounded-xl border p-4 hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
                                 >
                                     <span className="grid">
                                         <span className="font-medium">

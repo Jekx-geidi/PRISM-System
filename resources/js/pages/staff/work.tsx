@@ -40,7 +40,7 @@ export default function Work({ queues }: { queues: Queue[] }) {
                             <li key={q.key}>
                                 <Link
                                     href={copy.href}
-                                    className="flex min-h-11 items-center justify-between gap-3 rounded-xl border p-4 hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
+                                    className="flex min-h-11 tap items-center justify-between gap-3 rounded-xl border p-4 hover:bg-accent focus-visible:ring-2 focus-visible:outline-none"
                                 >
                                     <span>{copy.label}</span>
                                     <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-900">

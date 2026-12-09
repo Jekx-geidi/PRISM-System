@@ -121,7 +121,7 @@ function ActionTile({
     return (
         <Link
             href={href}
-            className="grid min-h-28 content-start gap-3 rounded-2xl border bg-card p-4 shadow-xs hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="grid min-h-28 tap content-start gap-3 rounded-2xl border bg-card p-4 shadow-xs hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
             <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
                 <Icon aria-hidden="true" className="size-5" />
@@ -184,7 +184,7 @@ function ResidentDashboard({
             {resident && <VerificationCard resident={resident} />}
 
             <Section id="quick-heading" title="What do you need?">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     <ActionTile
                         href="/services"
                         icon={FilePlus2}
@@ -236,7 +236,7 @@ function ResidentDashboard({
                             <li key={r.id}>
                                 <Link
                                     href={`/certificates/${r.id}`}
-                                    className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border bg-card p-4 hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                    className="flex min-h-14 tap items-center justify-between gap-3 rounded-2xl border bg-card p-4 hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                                 >
                                     <span className="grid min-w-0">
                                         <span className="truncate font-medium">
@@ -281,7 +281,7 @@ function StaffDashboard({
                                 <li key={q.key}>
                                     <Link
                                         href={copy.href}
-                                        className="flex min-h-16 items-center gap-4 rounded-2xl border bg-card p-4 hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                        className="flex min-h-16 tap items-center gap-4 rounded-2xl border bg-card p-4 hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                                     >
                                         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
                                             <Icon

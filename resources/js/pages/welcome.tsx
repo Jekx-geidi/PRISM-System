@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { BellRing, FileText, ShieldCheck } from 'lucide-react';
 import BrandMark from '@/components/brand-mark';
+import InstallAppButton from '@/components/install-app-button';
 import { login, register } from '@/routes';
 
 const FEATURES = [
@@ -36,14 +37,14 @@ export default function Welcome() {
                     className="pointer-events-none absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-brand-green/35 blur-3xl"
                 />
 
-                <div className="relative mx-auto grid w-full max-w-md flex-1 content-center gap-8 px-6 py-10">
-                    <div className="grid justify-items-center gap-4 text-center">
+                <div className="relative mx-auto grid w-full max-w-md flex-1 content-center gap-8 px-6 py-10 md:max-w-5xl md:grid-cols-2 md:items-center md:gap-x-16 md:px-10 standalone:pt-[calc(2.5rem+env(safe-area-inset-top))]">
+                    <div className="grid justify-items-center gap-4 text-center md:col-start-1 md:row-span-2 md:justify-items-start md:text-left">
                         <BrandMark size={144} />
                         <div>
                             <p className="text-sm font-semibold tracking-widest text-brand-lime uppercase">
                                 Barangay Paknaan
                             </p>
-                            <h1 className="mt-1 text-4xl font-extrabold tracking-tight">
+                            <h1 className="mt-1 text-4xl font-extrabold tracking-tight md:text-6xl">
                                 PRISM
                             </h1>
                             <p className="mt-3 text-lg text-white/80">
@@ -52,7 +53,7 @@ export default function Welcome() {
                         </div>
                     </div>
 
-                    <ul className="grid gap-3">
+                    <ul className="grid gap-3 md:col-start-2">
                         {FEATURES.map(({ icon: Icon, title, text }) => (
                             <li
                                 key={title}
@@ -76,7 +77,7 @@ export default function Welcome() {
                         ))}
                     </ul>
 
-                    <div className="grid gap-3">
+                    <div className="grid gap-3 md:col-start-2">
                         {auth?.user ? (
                             <Link
                                 href="/home"
@@ -100,9 +101,10 @@ export default function Welcome() {
                                 </Link>
                             </>
                         )}
+                        <InstallAppButton tone="dark" />
                     </div>
 
-                    <div className="grid gap-2 text-center text-xs text-white/60">
+                    <div className="grid gap-2 text-center text-xs text-white/60 md:col-span-2">
                         <p className="rounded-lg bg-brand-yellow/10 px-3 py-2 text-brand-yellow">
                             Pilot system. Use test accounts only; do not enter
                             real personal information.

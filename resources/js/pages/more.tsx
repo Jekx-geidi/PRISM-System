@@ -1,6 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import Heading from '@/components/heading';
+import InstallAppButton from '@/components/install-app-button';
 import { Button } from '@/components/ui/button';
 import { clearAppCaches } from '@/lib/pwa';
 import { logout } from '@/routes';
@@ -43,7 +44,7 @@ export default function More() {
                         <li key={entry.href}>
                             <Link
                                 href={entry.href}
-                                className="flex min-h-14 items-center justify-between px-4"
+                                className="flex min-h-14 tap items-center justify-between px-4 hover:bg-accent"
                             >
                                 {entry.label}
                                 <ChevronRight
@@ -54,6 +55,7 @@ export default function More() {
                         </li>
                     ))}
                 </ul>
+                <InstallAppButton />
                 <Button
                     type="button"
                     variant="outline"

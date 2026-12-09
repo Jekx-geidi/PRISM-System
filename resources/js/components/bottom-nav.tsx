@@ -12,7 +12,7 @@ export default function BottomNav({
     return (
         <nav
             aria-label="Main"
-            className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]"
+            className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
         >
             <ul className="mx-auto flex max-w-3xl">
                 {items.map((item) => {
@@ -25,7 +25,7 @@ export default function BottomNav({
                                 href={item.href}
                                 aria-current={current ? 'page' : undefined}
                                 className={cn(
-                                    'flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium',
+                                    'flex min-h-14 tap flex-col items-center justify-center gap-0.5 text-xs font-medium',
                                     current
                                         ? 'text-brand-green dark:text-brand-lime'
                                         : 'text-muted-foreground',
