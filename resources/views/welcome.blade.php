@@ -1,109 +1,103 @@
-@php
-    $slides = [
-        [
-            'title' => 'Welcome to PRISM!',
-            'text' => 'Barangay Paknaan services in your pocket. Request certificates without repeated trips to the hall.',
-            'image' => '/images/onboarding-requests.svg',
-        ],
-        [
-            'title' => 'Track every step',
-            'text' => 'See where your request is and get notified the moment it moves forward.',
-            'icon' => 'bell-ring',
-        ],
-        [
-            'title' => 'Verified and private',
-            'text' => 'Staff verify every resident, and your records stay with the barangay.',
-            'icon' => 'shield-check',
-        ],
-    ];
-@endphp
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    @include('partials.head', ['title' => 'Welcome', 'themeColor' => '#ffffff'])
-</head>
-<body class="bg-white font-sans text-neutral-900 antialiased">
-    {{--
-        Screen 1: splash. Pure CSS fade-out, so it never traps a user without JavaScript.
-        Shown once per browser session; resources/js/modules/onboarding.js skips it afterwards.
-    --}}
-    <div data-splash aria-hidden="true"
-         class="fixed inset-0 z-50 grid place-items-center bg-white motion-safe:animate-splash-out motion-reduce:hidden">
-        <div class="flex items-center gap-3 motion-safe:animate-splash-logo">
-            <x-brand-mark :size="64" />
-            <span class="text-4xl font-extrabold tracking-tight text-brand-ink">PRISM</span>
-        </div>
-    </div>
-    <script>
-        try {
-            if (sessionStorage.getItem('prism-splash-seen')) {
-                document.querySelector('[data-splash]').remove();
-            }
-            sessionStorage.setItem('prism-splash-seen', '1');
-        } catch (e) {}
-    </script>
+<x-public-layout>
+    @php
+        $services = [
+            ['file-plus-2', 'Barangay Clearance'], ['house', 'Certificate of Residency'],
+            ['hand-heart', 'Certificate of Indigency'], ['id-card', 'Barangay ID'],
+            ['store', 'Business Clearance'], ['briefcase-business', 'First-Time Jobseeker'],
+            ['shield-alert', 'Blotter Appointment'], ['grid-2x2', 'More Services'],
+        ];
+        $features = [
+            ['calendar-check', 'Book a Service', 'Choose a barangay service, select an available schedule, and visit the barangay hall at your confirmed time.'],
+            ['megaphone', 'Report a Concern', 'Connect with the barangay committee responsible for community concerns.'],
+            ['shield', 'Barangay Blotter', 'Schedule a confidential appointment for formal incident recording by authorized staff.'],
+            ['newspaper', 'Stay Informed', 'Receive official announcements, community activities, public advisories, and project updates.'],
+        ];
+        $steps = [
+            ['user-round-plus', 'Create an Account', 'Register and complete the required resident verification process.'],
+            ['grid-2x2', 'Choose a Service', 'Book an appointment or submit a community concern.'],
+            ['circle-check', 'Stay Updated', 'Receive notifications and track the progress of your transactions.'],
+        ];
+    @endphp
 
-    {{-- Screen 2: onboarding. --}}
-    <main id="main" class="mx-auto flex min-h-svh max-w-md flex-col px-6 pt-6 pb-8 standalone:pt-[calc(1.5rem+env(safe-area-inset-top))] standalone:pb-[calc(2rem+env(safe-area-inset-bottom))]">
-        <header class="flex items-center gap-2">
-            <x-brand-mark :size="32" />
-            <span class="text-xl font-extrabold tracking-tight text-brand-ink">PRISM</span>
-            <span class="ml-auto rounded-full px-3 py-1 text-xs font-medium text-neutral-600 ring-1 ring-neutral-200">Barangay Paknaan</span>
+    <main id="main">
+        <div class="bg-[#052e16] text-white">
+            <div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
+                <span class="inline-flex items-center gap-1.5"><x-lucide-map-pin class="size-3.5" aria-hidden="true" /> Barangay Paknaan, Mandaue City, Cebu</span>
+                <span>English · Bisaya</span>
+            </div>
+        </div>
+
+        <header class="sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
+            <div class="mx-auto flex min-h-18 max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
+                <a href="#home" class="flex items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none">
+                    <x-brand-mark :size="40" />
+                    <span class="grid leading-tight"><strong class="text-base tracking-tight">PRISMS</strong><span class="text-[11px] font-medium text-slate-500 uppercase">Barangay Paknaan</span></span>
+                </a>
+                <nav aria-label="Primary navigation" class="ml-auto hidden items-center gap-5 text-sm font-medium lg:flex">
+                    <a href="#home" class="hover:text-brand-green">Home</a><a href="#services" class="hover:text-brand-green">Services</a><a href="#how-it-works" class="hover:text-brand-green">How It Works</a><a href="#announcements" class="hover:text-brand-green">Announcements</a><a href="#about" class="hover:text-brand-green">About</a>
+                </nav>
+                @auth
+                    <a href="{{ route('home.show') }}" class="ml-auto inline-flex min-h-11 items-center rounded-lg bg-brand-green px-4 text-sm font-semibold text-white hover:bg-green-800 lg:ml-2">Go to Home</a>
+                @else
+                    <a href="{{ route('login') }}" class="ml-auto hidden min-h-11 items-center px-3 text-sm font-semibold text-slate-700 hover:text-brand-green sm:inline-flex lg:ml-2">Sign In</a>
+                    <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center rounded-lg bg-brand-green px-4 text-sm font-semibold text-white hover:bg-green-800 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:outline-none">Get Started <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a>
+                @endauth
+                <details class="relative lg:hidden">
+                    <summary class="grid size-11 cursor-pointer place-items-center rounded-lg border"><span class="sr-only">Open navigation</span><x-lucide-menu class="size-5" aria-hidden="true" /></summary>
+                    <nav aria-label="Mobile navigation" class="absolute right-0 mt-2 grid w-56 gap-1 rounded-xl border bg-white p-2 shadow-lg"><a href="#services" class="rounded-lg px-3 py-2 hover:bg-emerald-50">Services</a><a href="#how-it-works" class="rounded-lg px-3 py-2 hover:bg-emerald-50">How It Works</a><a href="#announcements" class="rounded-lg px-3 py-2 hover:bg-emerald-50">Announcements</a><a href="#about" class="rounded-lg px-3 py-2 hover:bg-emerald-50">About</a></nav>
+                </details>
+            </div>
         </header>
 
-        <section aria-roledescription="carousel" aria-label="About PRISM" class="mt-4 flex flex-1 flex-col" data-carousel>
-            <div class="-mx-6 flex flex-1 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-carousel-track tabindex="0">
-                @foreach ($slides as $i => $slide)
-                    <div role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count($slides) }}"
-                         class="flex w-full shrink-0 snap-center flex-col items-center px-6 text-center" data-carousel-slide>
-                        <div class="grid w-full flex-1 place-items-center">
-                            @isset($slide['image'])
-                                <img src="{{ $slide['image'] }}" alt="" width="500" height="500" class="w-full max-w-80">
-                            @else
-                                <span class="grid size-48 place-items-center rounded-full bg-brand-green/10 text-brand-green">
-                                    <span class="grid size-28 place-items-center rounded-full bg-brand-green text-white shadow-lg shadow-brand-green/30">
-                                        <x-dynamic-component :component="'lucide-'.$slide['icon']" class="size-12" aria-hidden="true" />
-                                    </span>
-                                </span>
-                            @endisset
-                        </div>
-                        @if ($i === 0)
-                            <h1 class="mt-6 text-3xl font-bold tracking-tight">{{ $slide['title'] }}</h1>
-                        @else
-                            <h2 class="mt-6 text-3xl font-bold tracking-tight">{{ $slide['title'] }}</h2>
-                        @endif
-                        <p class="mt-3 max-w-xs text-neutral-500">{{ $slide['text'] }}</p>
+        <section id="home" class="overflow-hidden bg-[#f0f7f0]">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1fr_0.8fr] lg:px-8 lg:py-24">
+                <div class="max-w-2xl">
+                    <p class="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-brand-green uppercase"><x-lucide-landmark class="size-4" aria-hidden="true" /> Your digital barangay</p>
+                    <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-[#052e16] sm:text-5xl lg:text-6xl">Serbisyo nga mas duol sa matag Paknaanon.</h1>
+                    <p class="mt-5 max-w-xl text-lg leading-8 text-slate-600">Book barangay services, report community concerns, and stay informed — all in one convenient platform.</p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        @auth <a href="{{ route('home.show') }}" class="inline-flex min-h-12 items-center rounded-xl bg-brand-green px-5 font-semibold text-white shadow-sm hover:bg-green-800">Go to Home <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a>
+                        @else <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center rounded-xl bg-brand-green px-5 font-semibold text-white shadow-sm hover:bg-green-800">Get Started <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a> @endauth
+                        <a href="#services" class="inline-flex min-h-12 items-center rounded-xl border border-green-800/20 bg-white px-5 font-semibold text-brand-green hover:bg-emerald-50">Explore Services</a>
                     </div>
-                @endforeach
-            </div>
-
-            <div class="mt-6 flex justify-center gap-1.5" data-carousel-dots>
-                @foreach ($slides as $i => $slide)
-                    <button type="button" data-carousel-dot="{{ $i }}" aria-label="Show slide {{ $i + 1 }}" @if ($i === 0) aria-current="true" @endif
-                            class="group grid h-6 place-items-center px-0.5 focus-visible:outline-2 focus-visible:outline-brand-green">
-                        <span class="block h-1.5 w-1.5 rounded-full bg-neutral-300 transition-all group-aria-[current=true]:w-6 group-aria-[current=true]:bg-brand-ink"></span>
-                    </button>
-                @endforeach
+                    <p class="mt-5 inline-flex items-center gap-2 text-sm text-slate-500"><x-lucide-smartphone class="size-4 text-brand-green" aria-hidden="true" /> Accessible on any device. No app download required.</p>
+                </div>
+                <div class="relative mx-auto w-full max-w-sm">
+                    <div aria-hidden="true" class="absolute -inset-6 rounded-full bg-emerald-200/60 blur-3xl"></div>
+                    <div class="relative rounded-[2rem] border-[7px] border-[#052e16] bg-white p-3 shadow-xl">
+                        <div class="flex items-center justify-between border-b pb-2 text-[10px] font-semibold text-[#052e16]"><span>Paknaan PRISMS</span><x-lucide-bell class="size-3" aria-hidden="true" /></div>
+                        <div class="mt-3 rounded-xl bg-brand-green p-4 text-white"><p class="text-[10px] font-bold tracking-wide uppercase text-lime-200">Maayong adlaw!</p><p class="mt-2 text-lg font-extrabold">Your barangay, at your fingertips.</p></div>
+                        <p class="mt-3 text-xs font-semibold">Barangay Services</p>
+                        <div class="mt-2 grid grid-cols-3 gap-1.5 text-center text-[10px] font-medium text-[#052e16]">
+                            @foreach ([['file-text', 'Clearance'], ['house', 'Residency'], ['hand-heart', 'Indigency'], ['id-card', 'Barangay ID'], ['shield', 'Blotter'], ['grid-2x2', 'More']] as [$icon, $label])
+                                <span class="grid min-h-14 place-items-center rounded-lg bg-[#f0f7f0] px-1"><x-dynamic-component :component="'lucide-'.$icon" class="size-4 text-brand-green" aria-hidden="true" />{{ $label }}</span>
+                            @endforeach
+                        </div>
+                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-green-100 px-3 py-2 text-xs font-semibold text-brand-green"><x-lucide-sparkles class="size-4" aria-hidden="true" /> Ask PRISMS AI</div>
+                        <img src="/images/community-cleanup.jpg" alt="Community cleanup volunteers" class="mt-3 h-24 w-full rounded-xl object-cover" loading="lazy">
+                        <p class="mt-2 text-xs font-semibold">Community imagery</p>
+                        <div class="mt-3 grid grid-cols-5 border-t pt-2 text-center text-brand-green"><x-lucide-house class="mx-auto size-3" aria-hidden="true" /><x-lucide-calendar-days class="mx-auto size-3" aria-hidden="true" /><x-lucide-megaphone class="mx-auto size-3" aria-hidden="true" /><x-lucide-bot class="mx-auto size-3" aria-hidden="true" /><x-lucide-user-round class="mx-auto size-3" aria-hidden="true" /></div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <div class="mt-8 grid gap-4">
-            @auth
-                <a href="{{ route('home.show') }}" class="tap inline-flex h-14 items-center justify-center rounded-full bg-brand-ink px-6 font-semibold text-white shadow-lg shadow-black/20 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:outline-none">Go to Home</a>
-            @else
-                <a href="{{ route('login') }}" class="tap inline-flex h-14 items-center justify-center rounded-full bg-brand-ink px-6 font-semibold text-white shadow-lg shadow-black/20 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:outline-none">Access your account</a>
-                <p class="text-center text-sm text-neutral-600">
-                    Don't have an account? <a href="{{ route('register') }}" class="font-semibold text-neutral-900 underline-offset-4 hover:underline">Create an account</a>
-                </p>
-            @endauth
-            <x-install-button />
-        </div>
+        <section class="bg-[#052e16] text-white"><div class="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-5 text-center text-sm font-semibold sm:grid-cols-4 sm:px-6 lg:px-8"><span class="grid justify-items-center gap-1"><x-lucide-smartphone class="size-5 text-lime-300" aria-hidden="true" />Easy to Access</span><span class="grid justify-items-center gap-1"><x-lucide-shield-check class="size-5 text-lime-300" aria-hidden="true" />Privacy Focused</span><span class="grid justify-items-center gap-1"><x-lucide-users-round class="size-5 text-lime-300" aria-hidden="true" />Community Centered</span><span class="grid justify-items-center gap-1"><x-lucide-wifi class="size-5 text-lime-300" aria-hidden="true" />Mobile Friendly</span></div></section>
 
-        <footer class="mt-6 grid gap-1 text-center text-xs text-neutral-500">
-            <p class="rounded-lg bg-amber-50 px-3 py-2 text-amber-900">Pilot system. Use test accounts only; do not enter real personal information.</p>
-            <p>PRISM does not handle emergencies. Call the barangay hotline posted at the barangay hall.</p>
-            <p><a href="https://storyset.com/" class="underline underline-offset-2" rel="noopener noreferrer">Illustration by Storyset</a></p>
-        </footer>
+        <section id="services" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><p class="text-sm font-bold tracking-wide text-brand-green uppercase">Our services</p><h2 class="mt-2 text-3xl font-bold tracking-tight">What can we help you with?</h2><p class="mt-3 text-slate-600">Explore available barangay services and schedule your visit conveniently.</p></div><div class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">@foreach ($services as [$icon, $label])<a href="{{ route('register') }}" class="group grid min-h-32 place-items-center rounded-2xl border bg-white p-4 text-center text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 hover:border-green-700/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:outline-none"><span class="grid size-11 place-items-center rounded-xl bg-[#f0f7f0] text-brand-green group-hover:bg-green-100"><x-dynamic-component :component="'lucide-'.$icon" class="size-5" aria-hidden="true" /></span><span class="mt-3">{{ $label }}</span></a>@endforeach</div><p class="mt-5 text-center text-sm text-slate-500">Appointments require sign-in and resident verification. Online document issuance is not available.</p></section>
+
+        <section id="about" class="bg-[#f0f7f0]"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><p class="text-sm font-bold tracking-wide text-brand-green uppercase">Built for our community</p><h2 class="mt-2 text-3xl font-bold tracking-tight">One platform. Many possibilities.</h2></div><div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">@foreach ($features as [$icon, $title, $text])<article class="rounded-2xl bg-white p-6 shadow-sm"><x-dynamic-component :component="'lucide-'.$icon" class="size-6 text-brand-green" aria-hidden="true" /><h3 class="mt-5 text-lg font-bold">{{ $title }}</h3><p class="mt-2 text-sm leading-6 text-slate-600">{{ $text }}</p></article>@endforeach</div></div></section>
+
+        <section id="how-it-works" class="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8"><p class="text-sm font-bold tracking-wide text-brand-green uppercase">Simple and convenient</p><h2 class="mt-2 text-3xl font-bold tracking-tight">Get started in 3 easy steps</h2><ol class="mt-10 grid gap-8 md:grid-cols-3">@foreach ($steps as [$icon, $title, $text])<li><span class="mx-auto grid size-14 place-items-center rounded-full bg-brand-green text-white"><x-dynamic-component :component="'lucide-'.$icon" class="size-6" aria-hidden="true" /></span><p class="mt-4 text-xs font-bold tracking-wide text-slate-500 uppercase">Step {{ $loop->iteration }}</p><h3 class="mt-2 font-bold">{{ $title }}</h3><p class="mt-2 text-sm text-slate-600">{{ $text }}</p></li>@endforeach</ol></section>
+
+        <section class="bg-[#052e16] text-white"><div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8"><div><p class="text-sm font-bold tracking-wide text-lime-300 uppercase">Powered by intelligence</p><h2 class="mt-3 text-3xl font-bold">Naay pangutana? Ask PRISMS AI.</h2><p class="mt-4 max-w-lg leading-7 text-white/80">Your intelligent barangay assistant can guide you through available services, requirements, appointments, and community announcements.</p><a href="{{ route('login') }}" class="mt-7 inline-flex min-h-11 items-center rounded-xl bg-white px-4 font-semibold text-[#052e16] hover:bg-green-50">Ask PRISMS AI <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a></div><div class="rounded-2xl bg-white p-4 text-slate-900 shadow-lg"><p class="font-bold"><x-lucide-bot class="mr-2 inline size-5 text-brand-green" aria-hidden="true" />PRISMS AI</p><div class="mt-4 grid gap-3 text-sm"><p class="w-fit rounded-xl bg-slate-100 px-3 py-2">Unsaon pagkuha og barangay clearance?</p><p class="ml-auto rounded-xl bg-brand-green px-3 py-2 text-white">Sign in to book a Barangay Clearance appointment and review its requirements before your visit.</p></div><p class="mt-3 text-xs text-slate-500">Demonstration conversation. Sign in to access live features.</p></div></div></section>
+
+        <section id="announcements" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div><p class="text-sm font-bold tracking-wide text-brand-green uppercase">Community updates</p><h2 class="mt-2 text-3xl font-bold tracking-tight">Barangay Announcements</h2></div><div class="mt-8 rounded-2xl border border-dashed bg-[#f0f7f0] p-8 text-center"><x-lucide-megaphone class="mx-auto size-8 text-brand-green" aria-hidden="true" /><h3 class="mt-3 font-bold">No published announcements yet</h3><p class="mt-2 text-sm text-slate-600">Official barangay announcements will appear here when publishing is available.</p></div><div class="mt-8 grid gap-4 sm:grid-cols-3"><img src="/images/community-assembly.jpg" alt="Residents attending a community assembly" class="h-52 w-full rounded-2xl object-cover" loading="lazy"><img src="/images/community-clean-and-green.jpg" alt="Volunteers supporting a community cleanup" class="h-52 w-full rounded-2xl object-cover" loading="lazy"><img src="/images/community-health-outreach.jpg" alt="Health outreach activity in the barangay" class="h-52 w-full rounded-2xl object-cover" loading="lazy"></div><p class="mt-3 text-center text-xs text-slate-500">Community imagery from Barangay Paknaan activities; not announcement records.</p></section>
+
+        <section class="bg-[#f0f7f0]"><div class="mx-auto grid max-w-7xl gap-6 px-4 py-14 text-center sm:px-6 lg:px-8"><h2 class="text-3xl font-bold tracking-tight text-[#052e16]">Your barangay, always within reach.</h2><p class="mx-auto max-w-xl text-slate-600">Access PRISMS directly from your smartphone, tablet, or computer. Install it from a supported browser when available.</p><div class="mx-auto"><x-install-button /></div></div></section>
+
+        <section class="bg-emerald-50"><div class="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8"><h2 class="text-3xl font-bold tracking-tight text-[#052e16]">A smarter barangay starts with you.</h2><p class="mt-3 text-slate-600">Be connected. Be informed. Be part of a better Paknaan.</p><div class="mt-7 flex justify-center gap-3">@auth <a href="{{ route('home.show') }}" class="inline-flex min-h-12 items-center rounded-xl bg-brand-green px-5 font-semibold text-white hover:bg-green-800">Go to Home</a> @else <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center rounded-xl bg-brand-green px-5 font-semibold text-white hover:bg-green-800">Create Your Account <x-lucide-arrow-right class="ml-2 size-4" aria-hidden="true" /></a><a href="{{ route('login') }}" class="inline-flex min-h-12 items-center rounded-xl border bg-white px-5 font-semibold text-brand-green hover:bg-emerald-50">Sign In</a> @endauth</div></div></section>
+
+        <footer class="bg-[#052e16] text-white"><div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8"><div><div class="flex items-center gap-2"><x-brand-mark :size="36" /><strong>PRISMS</strong></div><p class="mt-4 max-w-xs text-sm leading-6 text-white/75">Paknaan Resident Information and Smart Management System. Serbisyo para sa tanan.</p></div><div><h2 class="font-bold">Quick links</h2><ul class="mt-4 grid gap-2 text-sm text-white/75"><li><a href="#services" class="hover:text-white">Services</a></li><li><a href="#announcements" class="hover:text-white">Announcements</a></li><li><a href="#about" class="hover:text-white">About</a></li></ul></div><div><h2 class="font-bold">Visit us</h2><p class="mt-4 text-sm leading-6 text-white/75">Barangay Paknaan<br>Mandaue City, Cebu, Philippines</p></div></div><p class="mx-auto max-w-7xl px-4 pb-4 text-center text-xs text-lime-100/80">Pilot system. Use test accounts only; do not enter real personal information.</p><div class="border-t border-white/15 px-4 py-5 text-center text-xs text-white/70">© {{ now()->year }} Paknaan PRISMS. Serbisyo para sa tanan.</div></footer>
     </main>
-</body>
-</html>
+</x-public-layout>

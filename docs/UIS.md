@@ -10,6 +10,10 @@ The resident home contains a greeting, unavailable-safe service search, an appro
 
 Service labels: Barangay Clearance, Certificate of Residency, Certificate of Indigency, Barangay ID, Business Clearance, First-Time Jobseeker, Blotter Booking, and More Services. Blotter Booking must remain a confidential appointment workflow when implemented. Existing `/services` and `/certificates` routes are legacy document-request flows and are displayed only as historical document requests, not public booking entry points.
 
+## Public landing page
+
+The unauthenticated `/` page uses the dedicated `PublicLayout`, never an administrative or resident shell. It contains a slim location bar, sticky public navigation, split hero with a representative resident-app phone preview, service discovery, platform benefits, onboarding steps, AI demonstration, PWA explanation, and footer. Public service cards send visitors to registration because booking needs sign-in and resident verification. The announcements area remains a single module and shows a truthful empty state until a published-announcements backend exists. Supplied community photos are labelled as community imagery, not fabricated announcement records.
+
 ## Administrative screens
 
 Administrative layouts remain unchanged and retain their role-specific navigation and authorization boundaries.
