@@ -7,7 +7,7 @@
         default => 1,
     };
     $steps = [1 => 'Personal', 2 => 'Residency', 3 => 'Account'];
-    $primary = 'h-12 rounded-[10px] bg-[#166534] text-base font-semibold text-white hover:bg-[#14532d]';
+    $primary = 'h-12 rounded-[10px] bg-brand-green text-base font-semibold text-white hover:bg-brand-green/90';
     $secondary = 'h-12 rounded-[10px] text-base font-semibold';
 @endphp
 <x-layouts.auth title="Create an account" heading="Create your account" description="For residents of Barangay Paknaan.">
@@ -24,8 +24,8 @@
                     <span class="grid justify-items-center gap-1.5">
                         <span class="grid size-9 place-items-center rounded-full border-2 text-sm font-bold transition-colors
                                      group-data-[state=upcoming]:border-slate-200 group-data-[state=upcoming]:text-[#64748B]
-                                     group-data-[state=current]:border-[#166534] group-data-[state=current]:bg-[#166534] group-data-[state=current]:text-white
-                                     group-data-[state=complete]:border-[#166534] group-data-[state=complete]:bg-[#F5F8F5] group-data-[state=complete]:text-[#166534]
+                                     group-data-[state=current]:border-brand-green group-data-[state=current]:bg-brand-green group-data-[state=current]:text-white
+                                     group-data-[state=complete]:border-brand-green group-data-[state=complete]:bg-[#F5F8F5] group-data-[state=complete]:text-brand-green
                                      dark:group-data-[state=upcoming]:border-white/15 dark:group-data-[state=complete]:bg-accent dark:group-data-[state=complete]:text-brand-lime">
                             <span class="group-data-[state=complete]:hidden">{{ $number }}</span>
                             <x-lucide-check class="hidden size-4 group-data-[state=complete]:block" aria-hidden="true" />
@@ -34,7 +34,7 @@
                         <span class="sr-only" data-step-status>{{ $number === 1 ? '(current step)' : '' }}</span>
                     </span>
                     @unless ($loop->last)
-                        <span aria-hidden="true" class="mx-2 mt-[1.05rem] h-0.5 flex-1 rounded-full bg-slate-200 transition-colors group-data-[state=complete]:bg-[#166534] dark:bg-white/15"></span>
+                        <span aria-hidden="true" class="mx-2 mt-[1.05rem] h-0.5 flex-1 rounded-full bg-slate-200 transition-colors group-data-[state=complete]:bg-brand-green dark:bg-white/15"></span>
                     @endunless
                 </li>
             @endforeach
@@ -63,7 +63,7 @@
                 <x-label for="sitio" required>Zone (sitio)</x-label>
                 <select id="sitio" name="sitio" required data-error-required="Choose the zone where you live."
                         @if ($errors->has('sitio')) aria-invalid="true" aria-describedby="sitio-error" @endif
-                        class="h-12 w-full rounded-[10px] border border-input bg-transparent px-3.5 text-base shadow-xs outline-none focus-visible:border-[#166534] focus-visible:ring-[3px] focus-visible:ring-[#166534]/20 aria-invalid:border-red-600 dark:bg-background">
+                        class="h-12 w-full rounded-[10px] border border-input bg-transparent px-3.5 text-base shadow-xs outline-none focus-visible:border-brand-green focus-visible:ring-[3px] focus-visible:ring-brand-green/20 aria-invalid:border-red-600 dark:bg-background">
                     <option value="">Choose your zone</option>
                     @foreach ($sitios as $sitio)
                         <option value="{{ $sitio }}" @selected(old('sitio') === $sitio)>{{ $sitio }}</option>
@@ -111,7 +111,7 @@
             </div>
 
             <section aria-labelledby="verify-heading" class="flex gap-3 rounded-[10px] bg-[#F5F8F5] p-3.5 text-sm dark:bg-accent">
-                <x-lucide-badge-check class="mt-0.5 size-5 shrink-0 text-[#166534] dark:text-brand-lime" aria-hidden="true" />
+                <x-lucide-badge-check class="mt-0.5 size-5 shrink-0 text-brand-green" aria-hidden="true" />
                 <div>
                     <h2 id="verify-heading" class="font-semibold">Residency verification</h2>
                     <p class="text-[#64748B] dark:text-muted-foreground">After you register, authorized barangay staff will verify your residency. Some services stay locked until you are verified.</p>
@@ -135,7 +135,7 @@
         </fieldset>
 
         <p class="text-center text-sm text-[#64748B] dark:text-muted-foreground">
-            Already have an account? <a href="{{ route('login') }}" class="font-semibold text-[#166534] underline-offset-4 hover:underline dark:text-brand-lime">Sign in</a>
+            Already have an account? <a href="{{ route('login') }}" class="font-semibold text-brand-green underline-offset-4 hover:underline">Sign in</a>
         </p>
     </form>
 </x-layouts.auth>

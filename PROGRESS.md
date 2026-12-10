@@ -224,3 +224,8 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - No queue worker or scheduler; uploads and certificate PDFs cannot persist (read-only filesystem, no object storage); no `gd`.
 - GitHub-triggered builds still use the project's Vite preset and will fail until the project settings match `vercel.json`.
 - M5 security items (CSP, production cookie guard) remain open; synthetic data only.
+
+### 2026-12-10 — Vercel root URL fix
+- Issue: `/` and `/index.php` on prism-system-nine.vercel.app were served as the static `public/index.php` file (browser downloaded it; standard Laravel front controller, no secrets in it).
+- Fix: `vercel.json` routes `/` and `/index.php` to `api/index.php` before the filesystem handler.
+- Deployed `dpl_DWZi3FyFJqanCUdgtC2HufnBMzJZ` via REST API; verified `/`, `/index.php`, `/login` return `text/html` 200 and `/` renders the PRISMS landing page.
