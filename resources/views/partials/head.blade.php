@@ -10,6 +10,29 @@
         if (appearance === 'dark' || (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         }
+
+        window.togglePrismTheme = function (event) {
+            event?.preventDefault();
+            event?.stopPropagation();
+
+            const root = document.documentElement;
+            const dark = !root.classList.contains('dark');
+            root.classList.toggle('dark', dark);
+            root.style.colorScheme = dark ? 'dark' : 'light';
+
+            try {
+                localStorage.setItem('appearance', dark ? 'dark' : 'light');
+                document.cookie = `appearance=${dark ? 'dark' : 'light'};path=/;max-age=${365 * 24 * 60 * 60};SameSite=Lax`;
+            } catch (e) {}
+
+            document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+                button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                button.querySelector('[data-theme-icon="sun"]')?.toggleAttribute('hidden', !dark);
+                button.querySelector('[data-theme-icon="moon"]')?.toggleAttribute('hidden', dark);
+            });
+
+            return false;
+        };
     })();
 </script>
 

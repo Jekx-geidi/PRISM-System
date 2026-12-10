@@ -22,7 +22,7 @@
 
 <div class="min-h-svh lg:grid lg:grid-cols-[45fr_55fr]">
     {{-- Brand panel: desktop only. --}}
-    <aside class="relative hidden overflow-hidden bg-[#0B153F] text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-14">
+    <aside class="relative hidden overflow-hidden bg-[#0B153F] text-white lg:sticky lg:top-0 lg:flex lg:h-svh lg:self-start lg:flex-col lg:justify-between lg:p-8 xl:p-10">
         <a href="/" class="flex w-fit items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-[#F3B641] focus-visible:outline-none">
             <x-brand-mark :size="44" />
             <span class="grid leading-tight">
@@ -31,7 +31,7 @@
             </span>
         </a>
 
-        <div class="grid gap-8 py-10">
+        <div class="grid gap-5 py-5 xl:gap-6 xl:py-6">
             <div class="grid gap-3">
                 <p class="text-sm font-semibold tracking-wide text-[#F3B641] uppercase">Paknaan PRISMS</p>
                 <p class="max-w-md text-4xl leading-tight font-bold tracking-tight xl:text-5xl">Your barangay, closer to you.</p>
@@ -68,9 +68,9 @@
             <x-theme-toggle class="size-11 rounded-full text-xl text-[#64748B] hover:bg-[#F2F7FE] focus-visible:ring-[#183090] dark:text-muted-foreground dark:hover:bg-accent" />
         </div>
 
-        <div class="mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center gap-6 py-6 standalone:motion-safe:animate-page-in">
+        <div class="mx-auto flex w-full max-w-[460px] flex-1 flex-col justify-center gap-4 py-4 sm:gap-6 sm:py-6 standalone:motion-safe:animate-page-in">
             {{-- Compact logo: mobile and tablet only. --}}
-            <a href="/" class="flex w-fit items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-[#183090] focus-visible:outline-none lg:hidden">
+            <a href="/" class="hidden w-fit items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-[#183090] focus-visible:outline-none sm:flex lg:hidden">
                 <x-brand-mark :size="36" />
                 <span class="grid leading-tight">
                     <span class="text-base font-extrabold tracking-tight">PRISMS</span>

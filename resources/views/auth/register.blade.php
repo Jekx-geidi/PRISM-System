@@ -15,7 +15,7 @@
         One form, three steps. Without JavaScript every step is visible and the form posts once;
         with JavaScript (resources/js/modules/stepper.js) one step shows at a time and entries are kept.
     --}}
-    <form method="POST" action="{{ route('register.store') }}" class="grid gap-6" data-stepper data-step="{{ $step }}" data-validate novalidate>
+    <form method="POST" action="{{ route('register.store') }}" class="grid gap-4 sm:gap-6" data-stepper data-step="{{ $step }}" data-validate novalidate>
         @csrf
 
         <ol class="flex items-start" aria-label="Registration progress">
@@ -40,15 +40,15 @@
             @endforeach
         </ol>
 
-        <fieldset class="grid gap-4" data-step-panel="1">
-            <legend class="mb-1 text-lg font-bold">Personal information</legend>
-            <div class="grid gap-2">
+        <fieldset class="grid gap-3 sm:gap-4" data-step-panel="1">
+            <legend class="mb-0 text-lg font-bold sm:mb-1">Personal information</legend>
+            <div class="grid gap-1.5 sm:gap-2">
                 <x-label for="given_name" required>Given name</x-label>
                 <x-input name="given_name" required maxlength="100" autocomplete="given-name" autocapitalize="words" placeholder="e.g. Juan" autofocus
                          data-error-required="Enter your given name." />
                 <x-input-error for="given_name" />
             </div>
-            <div class="grid gap-2">
+            <div class="grid gap-1.5 sm:gap-2">
                 <x-label for="family_name" required>Family name</x-label>
                 <x-input name="family_name" required maxlength="100" autocomplete="family-name" autocapitalize="words" placeholder="e.g. Dela Cruz"
                          data-error-required="Enter your family name." />
