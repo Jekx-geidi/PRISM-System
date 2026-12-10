@@ -17,6 +17,8 @@ return [
 
     // PRD R15: how many days ahead residents may book (proposal pending barangay confirmation).
     'booking_horizon_days' => (int) env('PRISM_BOOKING_HORIZON_DAYS', 30),
+    // Public URL of the logo shown in emails. Must be reachable by mail clients (not behind Vercel login).
+    'mail_logo_url' => env('MAIL_LOGO_URL'),
 
     // Zones (sitios) of Barangay Paknaan offered at registration, named after farm produce.
     // Supplied by the project owner on 2026-12-09; confirm against the barangay secretary's

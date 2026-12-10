@@ -243,3 +243,19 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - Local: enabled OPcache for PHP CLI in `C:\laravel\php\php.ini` (backup in session scratchpad); `.env` SESSION_DRIVER/CACHE_STORE `database` → `file`. Result: `/` and `/login` 0.3–0.5 s.
 - `vercel.json`: `"regions": ["bom1"]` (Mumbai, same region as the database; not yet deployed).
 - Decided 2026-12-10: keep the Mumbai Supabase project (no Singapore migration).
+
+### 2026-12-10 — Gmail SMTP (live site)
+- Fixed `.env` typo (`x DB_HOST`, BOM) that stopped Laravel loading it.
+- Gmail credentials kept in gitignored `.env.mail`; local `.env` stays on Mailpit.
+- Local test send via smtp.gmail.com:587 succeeded ("SENT OK").
+- Vercel env (production + preview): MAIL_MAILER=smtp, MAIL_SCHEME=smtp, MAIL_HOST=smtp.gmail.com, MAIL_PORT=587, MAIL_USERNAME, MAIL_PASSWORD (sensitive), MAIL_FROM_ADDRESS, MAIL_FROM_NAME=PRISMS. Redeployed current production (`dpl_AevM7Hw9vLVjQVdaR8ho3fWym2eX`, READY).
+- Live check: POST /forgot-password for the user's own account returned 302 with no error; delivery to be confirmed by the user's inbox.
+
+### 2026-12-10 — Branded email template
+- Published only the mail components we change: `resources/views/vendor/mail/html/{header,message}.blade.php` and `themes/default.css` (others fall back to the framework).
+- Header: PRISM mark (`public/images/prism-mark-96.png`) + "PRISMS" + gold line; theme recoloured to navy `#183090` / tint `#eef5ff`; footer names Paknaan PRISMS and says it is an automated pilot message.
+- `config/prism.php` `mail_logo_url` (`MAIL_LOGO_URL`), default `APP_URL/images/prism-mark-96.png`.
+- Vercel env: `APP_URL` → https://prism-system-nine.vercel.app (old value was the login-protected alias, so email links and the logo would not open for residents); `MAIL_LOGO_URL` set. Takes effect on the next deploy.
+- Tests: `php artisan test --filter="Verif|Password|Mail"` 37/37 passed. Sample verification email sent to local Mailpit; not checked in Gmail/Outlook rendering yet.
+- Local `.env` switched from Mailpit to Gmail SMTP at the user's request (same credentials as `.env.mail`). Verified: direct send via smtp.gmail.com and a queued mail processed by the worker (RUNNING → DONE, 0 failed). Tests still use the array mailer.
+- Email logo now embedded inline (CID `prism-logo@prisms`, attached by a `MessageSending` listener in AppServiceProvider) so it shows before/without the site being reachable. Sample verification email sent to the user's USJR address via Gmail (test user not saved, so its link is not usable). phpstan/pint pass on the provider.
