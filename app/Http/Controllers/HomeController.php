@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Role;
+use App\Models\Appointment;
 use App\Models\CertificateRequest;
+use App\Models\Service;
 use App\Models\User;
 use App\Support\StaffQueues;
 use Illuminate\Contracts\View\View;
@@ -38,11 +40,30 @@ class HomeController extends Controller
             ])
             ->all();
 
+        $upcoming = $resident === null ? [] : Appointment::query()
+            ->where('resident_id', $resident->id)
+            ->active()
+            ->where('ends_at', '>', now())
+            ->with('service:id,name')
+            ->orderBy('starts_at')
+            ->limit(3)
+            ->get()
+            ->map(fn (Appointment $a) => [
+                'id' => $a->id,
+                'reference' => $a->reference,
+                'service' => $a->service->name,
+                'status' => $a->status,
+                'starts_at' => $a->starts_at,
+            ])
+            ->all();
+
         $staff = $user->isStaff();
 
         return view($staff ? 'home.staff' : 'home.resident', [
             'resident' => $resident?->only(['reference', 'residency_status']),
             'recentRequests' => $recent,
+            'upcomingAppointments' => $upcoming,
+            'bookableCodes' => $staff ? [] : Service::query()->bookable()->pluck('code')->all(),
             'queues' => StaffQueues::for($user),
             'accounts' => $user->hasRole(Role::Admin) ? self::accountCounts() : null,
             'isCouncilor' => $user->hasRole(Role::Councilor),

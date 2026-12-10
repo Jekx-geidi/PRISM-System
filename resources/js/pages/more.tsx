@@ -23,7 +23,14 @@ export default function More() {
     }
 
     if (auth.can.manageAccounts) {
-        entries.unshift({ label: 'Accounts', href: '/admin/users' });
+        entries.unshift(
+            { label: 'Accounts', href: '/admin/users' },
+            {
+                label: 'Services and staff assignments',
+                href: '/admin/services',
+            },
+            { label: 'Staff schedules', href: '/admin/staff' },
+        );
     }
 
     return (

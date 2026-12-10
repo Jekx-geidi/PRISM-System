@@ -97,6 +97,9 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // PRD: storage is UTC. Laravel writes timestamps without an offset, so the session
+            // zone must be UTC whatever the server default (a local install may use +08).
+            'timezone' => 'UTC',
         ],
 
         'sqlsrv' => [

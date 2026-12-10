@@ -14,9 +14,15 @@
 | R10 | Must | Audit and privacy | Sensitive access and mutations logged; no unauthorized record access; private attachments |
 | R11 | Must | Document verification | Random public token returns minimal validity status; revoked documents invalid |
 | R12 | Must | Notifications | In-app notifications for status changes; no sensitive payloads in external channels |
+| R13 | Must | Service catalog and staff assignment (v2.2) | Admin configures document services (description, requirements, display-only fee, duration, active) and assigns any staff user (admin, captain, secretary, councilor) to many services; assignment never grants signing authority |
+| R14 | Must | Staff availability (v2.2) | Admin sets weekly working hours (breaks = gaps), unavailability ranges and office closures; absent staff receive no new appointments |
+| R15 | Must | Appointment booking and routing (v2.2) | Verified resident picks service, purpose, date and offered slot; system assigns an authorized available staff member with the lowest booked load that day; no overlapping appointments per staff even across services; services with no assigned staff cannot be booked; reference number issued |
+| R16 | Must | Appointment handling and reassignment (v2.2) | Assigned staff see own schedule, check in, serve, complete, cancel or mark no-show, register walk-ins; admin reassigns only to authorized, free staff with reason; every change audited and both parties notified |
+
+Booking (R13–R16) adds a scheduled visit to the barangay hall; it coexists with and does not replace the R03 certificate approval and issuance workflow. Source: "PRISMS Service Booking & Staff Assignment PRD v2.2", approved by the project owner 2026-12-10; catalog, requirements, office hours and durations remain subject to Barangay Paknaan validation (DECISIONS.md).
 
 ## Deferred
-Finance, payments, blotter/Lupon, digital IDs, VMS, GIS, OCR, social/health records, push notifications, offline sensitive writes and city administration.
+Finance, payments (booking fees are display-only), blotter/Lupon (including the Blotter Extract and Certificate to File Action services, which stay disabled), automatic application of AI staffing suggestions, digital IDs, VMS, GIS, OCR, social/health records, push notifications, offline sensitive writes and city administration.
 
 ## Resident home shortcuts
 

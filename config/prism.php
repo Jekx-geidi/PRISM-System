@@ -11,6 +11,13 @@ return [
     // PRD: display timezone. Storage is always UTC.
     'display_timezone' => 'Asia/Manila',
 
+    // Behind a hosting proxy (e.g. Vercel) set TRUSTED_PROXIES=* (or a comma list) so HTTPS URLs
+    // and client IPs for rate limiting are correct. Unset locally: forwarded headers are ignored.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    // PRD R15: how many days ahead residents may book (proposal pending barangay confirmation).
+    'booking_horizon_days' => (int) env('PRISM_BOOKING_HORIZON_DAYS', 30),
+
     // Zones (sitios) of Barangay Paknaan offered at registration, named after farm produce.
     // Supplied by the project owner on 2026-12-09; confirm against the barangay secretary's
     // official list before the pilot. Registration rejects any value not listed here.

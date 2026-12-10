@@ -1,19 +1,26 @@
 @php
-    $soon = 'Service appointment booking is not available in this pilot yet.';
+    // PRD R15: a tile links to booking only while its service is bookable (active, staff assigned).
+    $canBook = $bookableCodes !== [];
+    $tile = fn (string $icon, string $label, ?string $code, string $soon) => $code !== null && in_array($code, $bookableCodes, true)
+        ? ['icon' => $icon, 'label' => $label, 'href' => '/bookings/create?service='.$code, 'hint' => 'Book']
+        : ['icon' => $icon, 'label' => $label, 'unavailable' => $soon];
+    $soon = 'Appointments for this service are not available right now.';
     $services = [
-        ['file-plus-2', 'Clearance', $soon],
-        ['file-text', 'Residency', $soon],
-        ['shield-check', 'Indigency', $soon],
-        ['user-round', 'Barangay ID', $soon],
-        ['file-text', 'Business Clearance', 'Business clearance appointment booking is not available in this pilot yet.'],
-        ['bell', 'First-Time Jobseeker', 'First-Time Jobseeker appointment booking is not available in this pilot yet.'],
-        ['user-round', 'Blotter Booking', 'Confidential blotter appointment booking is not available in this pilot yet.'],
-        ['chevron-right', 'More services', 'Additional service appointment booking is not available in this pilot yet.'],
+        $tile('file-plus-2', 'Clearance', 'SVC-001', $soon),
+        $tile('file-text', 'Residency', 'SVC-002', $soon),
+        $tile('shield-check', 'Indigency', 'SVC-003', $soon),
+        $tile('user-round', 'Barangay ID', null, 'Barangay ID is not available in this pilot yet.'),
+        $tile('file-text', 'Business Clearance', 'SVC-006', $soon),
+        $tile('bell', 'First-Time Jobseeker', 'SVC-004', $soon),
+        $tile('user-round', 'Blotter Booking', null, 'Confidential blotter appointment booking is not available in this pilot yet.'),
+        $canBook
+            ? ['icon' => 'chevron-right', 'label' => 'More services', 'href' => '/bookings/create', 'hint' => 'All services']
+            : ['icon' => 'chevron-right', 'label' => 'More services', 'unavailable' => 'No services can be booked right now.'],
     ];
     $quick = [
-        ['file-warning', 'Report a Concern', 'Concern reporting is not available in this pilot yet.'],
-        ['hourglass', 'My Bookings', 'Appointment booking is not available in this pilot yet.'],
-        ['search', 'Ask PRISMS AI', 'PRISMS AI is not available in this pilot yet.'],
+        ['icon' => 'file-warning', 'label' => 'Report a Concern', 'unavailable' => 'Concern reporting is not available in this pilot yet.'],
+        ['icon' => 'hourglass', 'label' => 'My Bookings', 'href' => '/bookings', 'hint' => 'Your appointments'],
+        ['icon' => 'search', 'label' => 'Ask PRISMS AI', 'unavailable' => 'PRISMS AI is not available in this pilot yet.'],
     ];
 @endphp
 <x-layouts.resident title="Home">
@@ -53,15 +60,19 @@
                 <p class="text-xs font-semibold tracking-wide text-brand-lime uppercase">Serbisyo para sa tanan</p>
                 <h2 class="mt-1 max-w-56 text-xl leading-tight font-bold">Maayong adlaw, Ka Paknaan!</h2>
                 <p class="mt-1 max-w-64 text-xs text-white/80">Your barangay services, now at your fingertips.</p>
-                <span class="mt-4 inline-flex w-fit rounded-full bg-white px-5 py-2 text-xs font-semibold text-brand-deep">Appointments coming soon</span>
+                @if ($canBook)
+                    <a href="/bookings/create" class="tap mt-4 inline-flex min-h-11 w-fit items-center rounded-full bg-white px-5 text-xs font-semibold text-brand-deep focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none">Book an appointment</a>
+                @else
+                    <span class="mt-4 inline-flex w-fit rounded-full bg-white px-5 py-2 text-xs font-semibold text-brand-deep">Appointments coming soon</span>
+                @endif
             </div>
         </section>
 
         <section aria-labelledby="services-heading" class="grid gap-3">
             <h2 id="services-heading" class="font-semibold">Barangay Services</h2>
             <div class="grid grid-cols-4 gap-2">
-                @foreach ($services as [$icon, $label, $unavailable])
-                    @include('home.action-tile', ['icon' => $icon, 'label' => $label, 'unavailable' => $unavailable])
+                @foreach ($services as $item)
+                    @include('home.action-tile', $item)
                 @endforeach
             </div>
         </section>
@@ -69,15 +80,30 @@
         <section aria-labelledby="quick-heading" class="grid gap-3">
             <h2 id="quick-heading" class="font-semibold">Quick actions</h2>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                @foreach ($quick as [$icon, $label, $unavailable])
-                    @include('home.action-tile', ['icon' => $icon, 'label' => $label, 'unavailable' => $unavailable])
+                @foreach ($quick as $item)
+                    @include('home.action-tile', $item)
                 @endforeach
             </div>
         </section>
 
         <section aria-labelledby="appointments-heading" class="grid gap-3">
             <h2 id="appointments-heading" class="font-semibold">Upcoming appointments</h2>
-            <x-empty-state title="No upcoming appointments">Your confirmed barangay appointments will appear here.</x-empty-state>
+            @forelse ($upcomingAppointments as $appointment)
+                @if ($loop->first) <ul class="grid gap-2"> @endif
+                <li>
+                    <a href="/bookings/{{ $appointment['id'] }}"
+                       class="tap flex min-h-14 items-center justify-between gap-3 rounded-2xl border bg-card p-4 hover:border-brand-green/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                        <span class="grid min-w-0">
+                            <span class="truncate font-medium">{{ $appointment['service'] }}</span>
+                            <span class="text-xs text-muted-foreground">{{ \App\Support\Display::dateTime($appointment['starts_at']) }} · {{ $appointment['reference'] }}</span>
+                        </span>
+                        <x-status-badge :status="$appointment['status']" />
+                    </a>
+                </li>
+                @if ($loop->last) </ul> @endif
+            @empty
+                <x-empty-state title="No upcoming appointments">Your confirmed barangay appointments will appear here.</x-empty-state>
+            @endforelse
         </section>
 
         <section aria-labelledby="recent-heading" class="grid gap-3">

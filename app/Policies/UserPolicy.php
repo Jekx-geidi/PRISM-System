@@ -25,4 +25,12 @@ class UserPolicy
     {
         return $actor->hasRole(Role::Admin) && $actor->id !== $target->id;
     }
+
+    /**
+     * PRD R14: admin sets working hours and absences for any staff account, including their own.
+     */
+    public function manageSchedule(User $actor, User $target): bool
+    {
+        return $actor->hasRole(Role::Admin) && $target->isStaff();
+    }
 }

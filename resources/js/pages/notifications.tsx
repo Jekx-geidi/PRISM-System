@@ -28,6 +28,21 @@ function describe(n: Notification): string {
         return `Request ${n.reference ?? ''} is now: ${statusLabel(status)}`;
     }
 
+    if (resource === 'appointment') {
+        const ref = n.reference ?? '';
+
+        switch (status) {
+            case 'confirmed':
+                return `Appointment ${ref} is confirmed`;
+            case 'assigned':
+                return `New appointment ${ref} assigned to you`;
+            case 'cancelled':
+                return `Appointment ${ref} was cancelled`;
+            default:
+                return `Appointment ${ref} updated`;
+        }
+    }
+
     return 'Update';
 }
 

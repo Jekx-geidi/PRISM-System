@@ -33,11 +33,11 @@ final class Navigation
             return $items;
         }
 
-        // Resident portal. Bookings, Reports and AI Chat are shown as "coming soon" (not links)
+        // Resident portal. Reports and AI Chat are shown as "coming soon" (not links)
         // until their milestones ship.
         return [
             $home,
-            ['label' => 'Bookings', 'href' => null, 'icon' => 'calendar-days', 'match' => [], 'unavailable' => 'Appointment booking is not available in this pilot yet.'],
+            ['label' => 'Bookings', 'href' => '/bookings', 'icon' => 'calendar-days', 'match' => ['/bookings']],
             ['label' => 'Reports', 'href' => null, 'icon' => 'file-warning', 'match' => [], 'unavailable' => 'Concern reporting is not available in this pilot yet.'],
             ['label' => 'AI Chat', 'href' => null, 'icon' => 'bot', 'match' => [], 'unavailable' => 'PRISMS AI is not available in this pilot yet.'],
             ['label' => 'Account', 'href' => '/profile', 'icon' => 'user-round', 'match' => ['/profile']],

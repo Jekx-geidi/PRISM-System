@@ -17,6 +17,7 @@ final class Display
         'assigned' => 'info', 'in_progress' => 'info', 'resolved' => 'success',
         'planned' => 'neutral', 'active' => 'info', 'completed' => 'success', 'cancelled' => 'neutral',
         'draft' => 'neutral', 'published' => 'success', 'archived' => 'neutral',
+        'confirmed' => 'success', 'checked_in' => 'info', 'in_service' => 'info', 'no_show' => 'danger',
     ];
 
     public static function statusLabel(string $status): string

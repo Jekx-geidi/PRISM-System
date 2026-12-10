@@ -8,7 +8,6 @@
 # Dependencies and build output
 /node_modules
 /vendor
-/public/build
 /public/hot
 /public/storage
 /public/fonts-manifest.dev.json
@@ -43,3 +42,4 @@ Thumbs.db
 
 # Local agent settings (project CLAUDE.md is committed on purpose)
 .claude/settings.local.json
+/.vercel

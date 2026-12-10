@@ -1,0 +1,1 @@
+var e=`Asia/Manila`;function t(t){return t?new Intl.DateTimeFormat(`en-PH`,{timeZone:e,dateStyle:`medium`,timeStyle:`short`}).format(new Date(t)):`—`}function n(t){return t?new Intl.DateTimeFormat(`en-PH`,{timeZone:e,dateStyle:`medium`}).format(new Date(t)):`—`}export{t as n,n as t};

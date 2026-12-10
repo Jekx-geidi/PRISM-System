@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\OfficeClosureController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\StaffScheduleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\ServiceSlotController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CertificateDownloadController;
 use App\Http\Controllers\CertificateRequestController;
 use App\Http\Controllers\HomeController;
@@ -36,7 +41,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('api')->name('api.')->group(function () {
         Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->whereUuid('notification')->name('notifications.read');
+
+        // Booking B2 (PRD R15): bookable services and free slots; never staff identities.
+        Route::get('services', [ServiceSlotController::class, 'index'])->name('services.index');
+        Route::get('services/{service}/slots', [ServiceSlotController::class, 'slots'])->whereUuid('service')->middleware('throttle:60,1')->name('services.slots');
     });
+
+    // Resident appointments (own only; policy returns 404 for others).
+    Route::get('bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::get('bookings/create', [BookingController::class, 'create'])->name('bookings.create');
+    Route::post('bookings', [BookingController::class, 'store'])->middleware('throttle:20,1')->name('bookings.store');
+    Route::get('bookings/{appointment}', [BookingController::class, 'show'])->whereUuid('appointment')->name('bookings.show');
+    Route::post('bookings/{appointment}/cancel', [BookingController::class, 'cancel'])->whereUuid('appointment')->name('bookings.cancel');
 
     Route::get('services', [ServicesController::class, 'index'])->name('services.index');
 
@@ -76,6 +92,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::post('users', [UserController::class, 'store'])->name('users.store');
         Route::patch('users/{user}', [UserController::class, 'update'])->name('users.update');
+
+        // Booking B1 (PRD R13/R14): service catalog, staff assignments, hours and closures.
+        Route::get('services', [ServiceController::class, 'index'])->name('services.index');
+        Route::post('services', [ServiceController::class, 'store'])->name('services.store');
+        Route::patch('services/{service}', [ServiceController::class, 'update'])->whereUuid('service')->name('services.update');
+        Route::put('services/{service}/staff', [ServiceController::class, 'updateStaff'])->whereUuid('service')->name('services.staff');
+
+        Route::get('staff', [StaffScheduleController::class, 'index'])->name('staff.index');
+        Route::get('staff/{staff}', [StaffScheduleController::class, 'show'])->whereUuid('staff')->name('staff.show');
+        Route::put('staff/{staff}/hours', [StaffScheduleController::class, 'updateHours'])->whereUuid('staff')->name('staff.hours');
+        Route::post('staff/{staff}/unavailability', [StaffScheduleController::class, 'storeUnavailability'])->whereUuid('staff')->name('staff.unavailability.store');
+        Route::delete('staff/{staff}/unavailability/{absence}', [StaffScheduleController::class, 'destroyUnavailability'])->whereUuid(['staff', 'absence'])->name('staff.unavailability.destroy');
+
+        Route::post('office-closures', [OfficeClosureController::class, 'store'])->name('closures.store');
+        Route::delete('office-closures/{closure}', [OfficeClosureController::class, 'destroy'])->whereUuid('closure')->name('closures.destroy');
     });
 });
 

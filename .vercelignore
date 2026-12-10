@@ -1,0 +1,31 @@
+# Uploaded to Vercel: app source plus the prebuilt public/build (Vercel's build image has no PHP,
+# which the Wayfinder Vite plugin needs, so assets are built locally with `npm run build`).
+# vendor/ is installed by the vercel-php runtime from composer.lock.
+/vendor
+/node_modules
+/.env
+/.env.*
+/.git
+/.mcp.json
+/.claude
+/public/hot
+/public/storage
+/storage/app/private
+/storage/logs/*.log
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/cache/*
+/tests
+/docs
+/scripts
+/tasks
+/docker
+/logos
+/playwright-report
+/test-results
+*.jpg
+!/public/**/*.jpg
+*.png
+!/public/**/*.png
+*.webp
+!/public/**/*.webp

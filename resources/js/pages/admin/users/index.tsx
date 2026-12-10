@@ -1,5 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import UserController from '@/actions/App/Http/Controllers/Admin/UserController';
+import AdminTabs from '@/components/admin-tabs';
 import EmptyState from '@/components/empty-state';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -85,6 +86,7 @@ export default function UsersIndex({ users, filters, staffRoles }: Props) {
         <>
             <Head title="Accounts" />
             <div className="mx-auto grid w-full max-w-3xl gap-6 p-4">
+                <AdminTabs />
                 <Heading
                     title="Accounts"
                     description="Invite staff, assign roles and disable accounts. Registry content is not available here."

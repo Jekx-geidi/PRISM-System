@@ -154,3 +154,73 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - The zone list has 25 names although the message said 24; confirm against the barangay secretary's official list.
 - Middle name and suffix not added: no columns, and a schema change needs approval.
 - Booking and reporting appear in brand-panel copy with a pilot caveat; those features are not built yet.
+
+## 2026-12-10 — Local run, Supabase database, booking scope v2.2, B1
+
+### Environment
+- Windows machine had no Docker or PostgreSQL. Installed PostgreSQL 18.7 (service) and Mailpit (SMTP 1025, UI http://127.0.0.1:8026) via winget; enabled `pdo_pgsql`, `pgsql`, `sodium` in `C:\laravel\php\php.ini` (backup `php.ini.bak-prism`). Node is 24, not the documented 26; `npm install` rewrote `package-lock.json` (left uncommitted).
+- Project owner moved the app database to Supabase (Session pooler `aws-1-ap-south-1`, PostgreSQL 17.12, `DB_SSLMODE=require`); the direct `db.*` host is IPv6-only and unreachable here. All migrations applied there; not seeded. Row-level security is on for every public table.
+- Tests must never touch Supabase: a gitignored `.env.testing` points PHPUnit at local `prism_test`.
+- `config/database.php` pgsql now pins the session `timezone` to UTC: the local server defaulted to Asia/Kuala_Lumpur, which shifted every timestamp by 8 hours.
+
+### Scope change
+- "PRISMS Service Booking & Staff Assignment PRD v2.2" approved by the project owner: R13–R16 and milestones B1–B3 added to PRD, Database, ERD, Backend, UF, SECURITY, DECISIONS, IMPLEMENTATION, TRACEABILITY and UAT. Booking coexists with R03. Any non-resident role can be assigned services (no new role). Blotter Extract and CFA seeded inactive. Fees display-only. Admin may view appointment data (SECURITY.md exception).
+
+### B1 — service catalog, staff assignments, availability (R13/R14)
+- Migration `2026_12_10_000100_create_booking_catalog_tables`: `services`, `staff_service_assignments`, `staff_availability`, `staff_unavailability`, `office_closures` with check constraints.
+- Actions `ServiceCatalog`, `StaffScheduling`; `ServicePolicy`, `UserPolicy::manageSchedule`; Form Requests under `app/Http/Requests/Booking`; admin controllers and routes under `/admin/services`, `/admin/staff`, `/admin/office-closures`; pages `admin/services/index`, `admin/staff/index`, `admin/staff/show`; admin tab bar; More-page links.
+- Seeder: 9 v2.2 services (synthetic descriptions), demo assignments, Mon–Fri 08:00–12:00/13:00–17:00 hours.
+
+### Commands and results
+- `php artisan test` → 259 passed, 985 assertions (baseline before B1: 230 passed). One new test was order-dependent on a random name and failed once; fixed and rerun three times green.
+- `vendor/bin/pint --test` → passed. `vendor/bin/phpstan analyse` → first run 4 errors (list types, factory name, seeder offsets), fixed → 0 errors.
+- `npx tsc --noEmit` → 0 errors. `npx vp check` → passed after `vp check --fix` (formatting). `npx vp test run` → 45 passed. `npm run build` → succeeded.
+- `php artisan migrate --force` on Supabase → B1 migration applied.
+
+### Not run / open items
+- Playwright and mobile/accessibility checks for the new admin pages: NOT RUN. The e2e suite targets the dev database, which is now the unseeded Supabase project; admin pages also sit behind staff 2FA.
+- Removing a staff member's service assignment does not yet move their future appointments; handled with reassignment in B3.
+- B2 (resident booking, routing, overlap exclusion constraint) and B3 (staff dashboard, reassignment) not started.
+- Catalog, requirements, durations, office hours and assignments await Barangay Paknaan validation (DECISIONS.md).
+
+## 2026-12-10 — B2: resident booking, routing, overlap prevention (R15)
+
+### Changes
+- Migration `2026_12_10_000200_create_appointments_table`: `appointments` with status/range/version checks and a `btree_gist` exclusion constraint (no overlapping active appointments per staff member, any service).
+- `Availability` slot engine (shared by slot listing and booking): staff working-window grid, future times only, booking horizon (`PRISM_BOOKING_HORIZON_DAYS`, default 30), office closures, absences and existing appointments.
+- `BookAppointment`: locks the service's staff rows in id order, re-checks the slot, routes to the free staff member with the fewest appointments that day (tie: week, then id); exclusion violation (23P01) → `SlotUnavailableException` (409 JSON, field error on the page). Resident cannot hold two overlapping appointments. Idempotency-Key supported.
+- `AppointmentWorkflow::cancelByResident` (own, confirmed, before start, version-checked).
+- `AppointmentPolicy` (verified residents; others' IDs → 404). Routes `/bookings`, `/bookings/create`, `/bookings/{id}`, `/bookings/{id}/cancel`, `GET /api/services`, `GET /api/services/{id}/slots` (no staff identities).
+- Pages `bookings/index`, `bookings/create`, `bookings/show`; resident nav "Bookings" enabled; home tiles link to bookable services and show upcoming appointments; appointment notifications (resident confirmed, staff assigned/cancelled).
+- `App\Models\Concerns\StoresUtc` on `Appointment` and `StaffUnavailability`: Laravel stored local (Manila) date-times without converting, 8 hours off. Other models still have this hazard if given non-UTC values.
+
+### Commands and results
+- `php artisan test` → 278 passed, 1124 assertions. First runs failed: test setup (verified residents need verifier), a stored-timezone bug (fixed with `StoresUtc`), and cancel of another resident's appointment returning 403 instead of 404 (fixed).
+- `vendor/bin/pint --test` → passed after fixing import order in the new test. `vendor/bin/phpstan analyse` → 0 errors.
+- `npx tsc --noEmit` → 0 errors. `npx vp check` → passed after `--fix`. `npx vp test run` → 45 passed. `npm run build` → succeeded.
+- `php artisan migrate --force` on Supabase → applied; `btree_gist` created in `public`; RLS on.
+
+### Not run / open items
+- True parallel-request concurrency test NOT RUN; covered by row locks plus the database exclusion constraint test and a sequential conflict test.
+- Playwright, mobile and accessibility checks for the booking pages: NOT RUN (Supabase unseeded).
+- Supabase's advisor may warn that `btree_gist` lives in `public`; moving it to `extensions` is optional.
+- B3 (staff schedule/dashboard, check-in to completion, no-show, walk-ins, admin reassignment) not started; staff-side appointment notification links wait for it.
+
+## 2026-12-10 — Vercel deployment (requested by project owner)
+
+### Changes
+- `vercel.json` + `api/index.php` for the community `vercel-php@0.9.0` runtime (PHP 8.5; no `gd`). Assets are prebuilt locally (`npm run build`) because Vercel's build image has no PHP for the Wayfinder plugin. Caches and compiled views go to `/tmp`; logs to stderr; queue `sync`; mail `log`.
+- `config/prism.php` `trusted_proxies` (`TRUSTED_PROXIES`), applied in `AppServiceProvider` via `TrustProxies::at()`; unset locally.
+- `.vercelignore`; `/.vercel` added to `.gitignore`.
+- The owner's token is team-scoped, so the Vercel CLI cannot use it; env vars and the deployment were created via the REST API (one-off script outside the repo). APP_KEY and DB_PASSWORD stored as sensitive.
+
+### Results
+- Production deployment `dpl_5Ub52aE2V5uixScPM6qkBzV4HLtU` → READY; alias https://prism-system-jekjek110805s-projects.vercel.app.
+- Every route returns 302 to Vercel SSO: the project has Vercel Authentication on (`all_except_custom_domains`). App responses behind it were NOT verified (no access from this session).
+
+### Open items / risks
+- Production mail is `log` only: new residents cannot receive the email-verification link, so self-registration cannot complete. Needs a real mail provider.
+- Supabase is unseeded and the seeder refuses production: there is no admin account yet.
+- No queue worker or scheduler; uploads and certificate PDFs cannot persist (read-only filesystem, no object storage); no `gd`.
+- GitHub-triggered builds still use the project's Vite preset and will fail until the project settings match `vercel.json`.
+- M5 security items (CSP, production cookie guard) remain open; synthetic data only.

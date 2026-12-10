@@ -35,8 +35,17 @@ class NavigationTest extends TestCase
         $user = User::factory()->withRole(Role::Resident)->create();
         $unavailable = array_filter(Navigation::for($user), fn ($i) => isset($i['unavailable']));
 
-        $this->assertSame(['Bookings', 'Reports', 'AI Chat'], array_values(array_column($unavailable, 'label')));
-        $this->assertSame([null, null, null], array_values(array_column($unavailable, 'href')));
+        $this->assertSame(['Reports', 'AI Chat'], array_values(array_column($unavailable, 'label')));
+        $this->assertSame([null, null], array_values(array_column($unavailable, 'href')));
+    }
+
+    public function test_resident_bookings_link_to_my_bookings(): void
+    {
+        $user = User::factory()->withRole(Role::Resident)->create();
+        $bookings = array_values(array_filter(Navigation::for($user), fn ($i) => $i['label'] === 'Bookings'))[0];
+
+        $this->assertSame('/bookings', $bookings['href']);
+        $this->assertArrayNotHasKey('unavailable', $bookings);
     }
 
     public function test_secretary_and_captain_get_work_hub(): void
