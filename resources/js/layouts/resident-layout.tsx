@@ -175,7 +175,7 @@ export default function ResidentLayout({ children }: { children: ReactNode }) {
                     </Link>
                     <Link
                         href="/profile"
-                        className="hidden size-9 items-center justify-center rounded-full bg-accent text-brand-green hover:bg-emerald-100 md:inline-flex"
+                        className="hidden size-9 items-center justify-center rounded-full bg-accent text-brand-green hover:bg-brand-sky/10 md:inline-flex"
                         aria-label="Open account"
                     >
                         <UserRound aria-hidden="true" className="size-4" />

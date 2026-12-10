@@ -24,13 +24,16 @@
         }
     }
 
-    /* PRISM brand, sampled from logos/ (pending stakeholder sign-off on branding). */
-    --color-brand-ink: #010c0b;
-    --color-brand-deep: #0b2e17;
-    --color-brand-green: #15803d;
-    --color-brand-lime: #84cc16;
+    /* PRISM brand, sampled from the 2026-12 logo (navy P, gold and blue facets, green accent). */
+    --color-brand-ink: #0b153f;
+    --color-brand-deep: #122472;
+    --color-brand-green: #183090;
+    --color-brand-lime: #f3b641;
+    --color-brand-sky: #2980e2;
     --color-brand-red: #dc2626;
     --color-brand-yellow: #facc15;
+    --color-brand-gold: #dfa02e;
+    --color-brand-leaf: #316949;
 
     --font-sans:
         'Nunito Sans', ui-sans-serif, system-ui, sans-serif,
@@ -92,28 +95,28 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.527 0.154 150.069); /* brand green #15803d (logo) */
+    --primary: #183090; /* PRISM logo navy */
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
     --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.982 0.018 155.826);
-    --accent-foreground: oklch(0.393 0.095 152.535);
+    --accent: #eef5ff;
+    --accent-foreground: #183090;
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.627 0.194 149.214);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
+    --ring: #2980e2;
+    --chart-1: #183090;
+    --chart-2: #2980e2;
+    --chart-3: #f3b641;
+    --chart-4: #316949;
+    --chart-5: #dfa02e;
     --radius: 0.625rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.527 0.154 150.069);
+    --sidebar-primary: #183090;
     --sidebar-primary-foreground: oklch(0.985 0 0);
     --sidebar-accent: oklch(0.97 0 0);
     --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -128,8 +131,8 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.145 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    /* Keep primary actions on the approved brand green in both themes. */
-    --primary: oklch(0.527 0.154 150.069); /* brand green #15803d */
+    /* Keep primary actions on PRISM royal blue in both themes. */
+    --primary: #183090;
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
@@ -141,12 +144,12 @@
     --destructive-foreground: oklch(0.637 0.237 25.331);
     --border: oklch(0.269 0 0);
     --input: oklch(0.269 0 0);
-    --ring: oklch(0.768 0.233 130.85);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
+    --ring: #2980e2;
+    --chart-1: #4095f0;
+    --chart-2: #f3b641;
+    --chart-3: #6fb48a;
+    --chart-4: #8fa6f0;
+    --chart-5: #dfa02e;
     --sidebar: oklch(0.205 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-primary: oklch(0.985 0 0);
@@ -164,11 +167,34 @@
 
     body {
         @apply bg-background text-foreground;
+        font-family: 'Nunito Sans', sans-serif;
         font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
         font-variation-settings:
             'wdth' 100,
             'YTLC' 500;
     }
+}
+
+/* Legacy green utility classes still used by older templates inherit the PRISM blue palette. */
+.hover\:bg-green-800:hover {
+    background-color: var(--color-brand-deep);
+}
+
+.hover\:bg-green-50:hover,
+.hover\:bg-emerald-50:hover,
+.group:hover .group-hover\:bg-green-100 {
+    background-color: color-mix(in srgb, var(--color-brand-sky) 12%, white);
+}
+
+.hover\:border-green-700\/40:hover {
+    border-color: color-mix(in srgb, var(--color-brand-green) 40%, transparent);
+}
+
+/* The public landing footer still carries a legacy hard-coded green utility. */
+footer[class~='bg-[#0b153f]'] {
+    background-color: var(--color-brand-ink);
 }
 
 /*

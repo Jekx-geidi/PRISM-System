@@ -132,7 +132,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 >
                     Skip to content
                 </a>
-                <aside className="border-r border-white/8 bg-[#0c0e0d] p-4">
+                <aside className="border-r border-white/8 bg-[#0b1024] p-4">
                     <Link
                         href="/home"
                         className="mb-8 flex items-center gap-3 rounded-lg p-2 focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none"
@@ -232,7 +232,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
                 <aside
                     aria-label="System summary"
-                    className="border-l border-white/8 bg-[#0c0e0d] p-5"
+                    className="border-l border-white/8 bg-[#0b1024] p-5"
                 >
                     <div className="flex items-center justify-between">
                         <h2 className="text-sm font-semibold text-white">

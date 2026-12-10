@@ -25,7 +25,7 @@
                         <span class="grid size-9 place-items-center rounded-full border-2 text-sm font-bold transition-colors
                                      group-data-[state=upcoming]:border-slate-200 group-data-[state=upcoming]:text-[#64748B]
                                      group-data-[state=current]:border-brand-green group-data-[state=current]:bg-brand-green group-data-[state=current]:text-white
-                                     group-data-[state=complete]:border-brand-green group-data-[state=complete]:bg-[#F5F8F5] group-data-[state=complete]:text-brand-green
+                                     group-data-[state=complete]:border-brand-green group-data-[state=complete]:bg-[#F2F7FE] group-data-[state=complete]:text-brand-green
                                      dark:group-data-[state=upcoming]:border-white/15 dark:group-data-[state=complete]:bg-accent dark:group-data-[state=complete]:text-brand-lime">
                             <span class="group-data-[state=complete]:hidden">{{ $number }}</span>
                             <x-lucide-check class="hidden size-4 group-data-[state=complete]:block" aria-hidden="true" />
@@ -110,7 +110,7 @@
                 <x-input-error for="password_confirmation" />
             </div>
 
-            <section aria-labelledby="verify-heading" class="flex gap-3 rounded-[10px] bg-[#F5F8F5] p-3.5 text-sm dark:bg-accent">
+            <section aria-labelledby="verify-heading" class="flex gap-3 rounded-[10px] bg-[#F2F7FE] p-3.5 text-sm dark:bg-accent">
                 <x-lucide-badge-check class="mt-0.5 size-5 shrink-0 text-brand-green" aria-hidden="true" />
                 <div>
                     <h2 id="verify-heading" class="font-semibold">Residency verification</h2>

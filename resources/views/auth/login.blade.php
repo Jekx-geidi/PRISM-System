@@ -12,7 +12,7 @@
             <div class="flex items-center justify-between gap-3">
                 <x-label for="password" required>Password</x-label>
                 @if ($canResetPassword)
-                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-[#166534] underline-offset-4 hover:underline dark:text-brand-lime">Forgot password?</a>
+                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-brand-green underline-offset-4 hover:underline dark:text-brand-lime">Forgot password?</a>
                 @endif
             </div>
             <x-password-input name="password" required autocomplete="current-password" data-error-required="Enter your password." />
@@ -24,10 +24,10 @@
             <x-label for="remember" class="font-normal">Keep me signed in on this device</x-label>
         </div>
 
-        <x-button class="h-12 w-full rounded-[10px] bg-[#166534] text-base font-semibold text-white hover:bg-[#14532d]" data-test="login-button">Sign in</x-button>
+        <x-button class="h-12 w-full rounded-[10px] bg-brand-green text-base font-semibold text-white hover:bg-brand-deep" data-test="login-button">Sign in</x-button>
 
         <p class="text-center text-sm text-[#64748B] dark:text-muted-foreground">
-            New to PRISMS? <a href="{{ route('register') }}" class="font-semibold text-[#166534] underline-offset-4 hover:underline dark:text-brand-lime">Create an account</a>
+            New to PRISMS? <a href="{{ route('register') }}" class="font-semibold text-brand-green underline-offset-4 hover:underline dark:text-brand-lime">Create an account</a>
         </p>
     </form>
 </x-layouts.auth>

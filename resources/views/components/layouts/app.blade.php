@@ -39,7 +39,7 @@
 
     {{-- Desktop: sidebar | page | updates. Below lg only the page column shows. --}}
     <div class="mx-auto max-w-[1600px] lg:grid lg:min-h-svh lg:grid-cols-[15rem_minmax(0,1fr)_18rem] lg:border-x lg:border-white/8">
-        <aside class="hidden border-r border-white/8 bg-[#0c0e0d] p-4 lg:block">
+        <aside class="hidden border-r border-white/8 bg-[#0b1024] p-4 lg:block">
             <a href="/home" class="mb-8 flex items-center gap-3 rounded-lg p-2 focus-visible:ring-2 focus-visible:ring-brand-lime focus-visible:outline-none">
                 <x-brand-mark :size="34" />
                 <span class="grid">
@@ -88,7 +88,7 @@
             </main>
         </div>
 
-        <aside aria-label="System summary" class="hidden border-l border-white/8 bg-[#0c0e0d] p-5 lg:block">
+        <aside aria-label="System summary" class="hidden border-l border-white/8 bg-[#0b1024] p-5 lg:block">
             <div class="flex items-center justify-between">
                 <h2 class="text-sm font-semibold text-white">Updates</h2>
                 <a href="/notifications" class="text-xs font-medium text-brand-lime hover:underline">View all</a>

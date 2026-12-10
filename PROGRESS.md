@@ -229,3 +229,17 @@ Record milestone, commit, commands, actual results, blockers and next steps here
 - Issue: `/` and `/index.php` on prism-system-nine.vercel.app were served as the static `public/index.php` file (browser downloaded it; standard Laravel front controller, no secrets in it).
 - Fix: `vercel.json` routes `/` and `/index.php` to `api/index.php` before the filesystem handler.
 - Deployed `dpl_DWZi3FyFJqanCUdgtC2HufnBMzJZ` via REST API; verified `/`, `/index.php`, `/login` return `text/html` 200 and `/` renders the PRISMS landing page.
+- Seeded Supabase (was empty) with the synthetic demo seeder: 6 accounts, 24 residents, 9 services. Used a random `SEED_PASSWORD` (not the default `password`) because the site is public; password given to the user, not stored in the repo.
+- Verified on prism-system-nine.vercel.app: `resident.verified@prism.test` and `admin@prism.test` log in (302 → /home, /home 200).
+
+### 2026-12-10 — New logo and palette
+- Source: `logos/` (Gemini JPEGs). Mark keyed out of the flat light-blue version; wordmark keyed out of the baked-in checkerboard (PIL).
+- Replaced: `public/favicon.png`, `public/apple-touch-icon.png`, `public/icons/*` (192, 512, maskable, apple 180), `public/images/prism-emblem-{128,320}.png`; added `public/images/prism-mark.png` (transparent) and `prism-wordmark.png` (not yet used). `AppLogoIcon` now renders the mark. Service worker cache bumped to `prism-v2`; manifest `theme_color` `#183090`.
+- Palette (sampled from logo): navy `#183090` (primary, brand-green), deep `#122472`, gold `#f3b641`/`#dfa02e`, sky `#2980e2`, leaf `#316949`, tint `#eef5ff` (accent). Old green-theme hard-coded colours in welcome, auth/app layouts, splash, public layout and resident home swapped to the navy/gold equivalents. Success-state greens (status badges, toasts, "sent" messages) unchanged.
+- Results: `npx tsc --noEmit` pass; `npx vp check` pass; `npm run build` pass. `php artisan test`: 276/278 — 2 ShellTest failures caused by pre-existing uncommitted edits (welcome mobile menu "Create an account" link; untracked `app-splash.blade.php` without `standalone:grid`), not by this change. `npx vp test run`: all 12 files fail to load ("Vitest failed to find the current suite"); test tooling issue, configs unchanged — needs investigation. Not visually verified in a browser (Playwright browsers not installed). Not deployed.
+
+### 2026-12-10 — Local speed
+- Measured: local pages 3–5 s; Supabase (ap-south-1, Mumbai) ~300 ms per query, ~1.5 s per new connection; Vercel functions ran in iad1 (US East).
+- Local: enabled OPcache for PHP CLI in `C:\laravel\php\php.ini` (backup in session scratchpad); `.env` SESSION_DRIVER/CACHE_STORE `database` → `file`. Result: `/` and `/login` 0.3–0.5 s.
+- `vercel.json`: `"regions": ["bom1"]` (Mumbai, same region as the database; not yet deployed).
+- Decided 2026-12-10: keep the Mumbai Supabase project (no Singapore migration).

@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="{{ $themeColor ?? '#010c0b' }}">
+<meta name="theme-color" content="{{ $themeColor ?? '#0b153f' }}">
 
 @fonts
 @vite(['resources/css/app.css', 'resources/js/app.js'])

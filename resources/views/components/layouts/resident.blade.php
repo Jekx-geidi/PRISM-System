@@ -11,6 +11,7 @@
     @include('partials.head', ['title' => $title])
 </head>
 <body class="font-sans antialiased">
+<x-app-splash />
 <div class="min-h-svh bg-background text-foreground">
     <a href="#resident-main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2">Skip to content</a>
     <x-offline-banner />
@@ -29,7 +30,7 @@
             </div>
             <x-theme-toggle class="ml-auto size-11 rounded-full text-xl text-foreground hover:bg-accent focus-visible:ring-brand-green md:ml-0" />
             <x-notification-bell :unread="$unread" class="size-11 rounded-full text-xl hover:bg-accent focus-visible:ring-brand-green" />
-            <a href="/profile" aria-label="Open account" class="hidden size-9 items-center justify-center rounded-full bg-accent text-brand-green hover:bg-emerald-100 md:inline-flex">
+            <a href="/profile" aria-label="Open account" class="hidden size-9 items-center justify-center rounded-full bg-accent text-brand-green hover:bg-brand-sky/10 md:inline-flex">
                 <x-lucide-user-round class="size-4" aria-hidden="true" />
             </a>
         </div>

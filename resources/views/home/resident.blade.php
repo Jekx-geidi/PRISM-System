@@ -45,7 +45,7 @@
         @endif
 
         <div aria-disabled="true" title="Service search will be available when appointment booking is configured."
-             class="flex h-11 cursor-not-allowed items-center gap-2 rounded-xl bg-emerald-950/6 px-3 text-sm text-slate-600 dark:bg-emerald-50/10 dark:text-slate-300">
+             class="flex h-11 cursor-not-allowed items-center gap-2 rounded-xl bg-brand-ink/6 px-3 text-sm text-slate-600 dark:bg-sky-50/10 dark:text-slate-300">
             <x-lucide-search class="size-4 text-brand-green" aria-hidden="true" />
             Search barangay services…
         </div>
@@ -53,8 +53,8 @@
         <section class="relative grid min-h-44 content-end overflow-hidden rounded-2xl bg-brand-deep p-4 text-white shadow-sm">
             <img src="/images/barangay-hall.jpg" alt="Barangay Paknaan hall" class="absolute inset-0 h-full w-full object-cover opacity-45">
             <div class="absolute inset-0 bg-linear-to-r from-brand-deep via-brand-deep/80 to-brand-deep/15"></div>
-            <span class="absolute top-4 right-3 grid size-24 place-items-center sm:right-8 sm:size-32">
-                <x-brand-mark :size="120" variant="paknaan" class="size-full" />
+            <span class="absolute top-4 right-4 grid size-16 place-items-center sm:right-8 sm:size-20">
+                <x-brand-mark :size="80" variant="paknaan" class="size-full" />
             </span>
             <div class="relative">
                 <p class="text-xs font-semibold tracking-wide text-brand-lime uppercase">Serbisyo para sa tanan</p>

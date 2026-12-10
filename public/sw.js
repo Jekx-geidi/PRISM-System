@@ -5,7 +5,7 @@
  * - navigation failures fall back to the generic offline page;
  * - on logout the page posts {type: 'clear-caches'} and all caches are deleted.
  */
-const VERSION = 'prism-v1';
+const VERSION = 'prism-v2';
 const SHELL = ['/offline.html', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

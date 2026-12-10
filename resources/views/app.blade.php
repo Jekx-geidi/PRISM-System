@@ -34,7 +34,7 @@
         <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
         <link rel="manifest" href="/manifest.webmanifest">
-        <meta name="theme-color" content="#010c0b">
+        <meta name="theme-color" content="#0b153f">
 
         @fonts
 
@@ -45,6 +45,7 @@
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
+        <x-app-splash />
         <x-inertia::app />
     </body>
 </html>
